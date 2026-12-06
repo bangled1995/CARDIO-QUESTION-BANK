@@ -515,6 +515,38 @@ try {
     );
   }
 
+  const fullBankIp = '192.0.2.40';
+  const fullBankGuest = issuePublicGuestToken(fullBankIp);
+  const fullBankInput = {
+    preset: 'custom',
+    mode: 'tutor',
+    banks: status.catalogOverview.banks.map(({ bankKey }) => bankKey),
+    deckFilter: 'unanswered',
+    questionCount: 40,
+  } as const;
+  const firstBlock = createPublicGuestSession(fullBankGuest.guestToken, fullBankIp, {
+    ...fullBankInput,
+    priorAttemptedIds: [],
+  });
+  const answeredQuestionId = firstBlock.questions[0].id;
+  submitPublicGuestSessionAnswer(fullBankGuest.guestToken, firstBlock.session.sessionId, {
+    questionId: answeredQuestionId,
+    selectedIndex: 0,
+  });
+  completePublicGuestSession(fullBankGuest.guestToken, firstBlock.session.sessionId);
+  const nextBlock = createPublicGuestSession(fullBankGuest.guestToken, fullBankIp, {
+    ...fullBankInput,
+    priorAttemptedIds: [answeredQuestionId],
+  });
+  record(
+    'PG-FULL-BANK',
+    'Full-bank practice continues with unanswered questions',
+    firstBlock.questions.length === 40 &&
+      nextBlock.questions.length === 40 &&
+      nextBlock.questions.every(({ id }) => id !== answeredQuestionId),
+    'Two 40-question blocks; the answered question was excluded from the next block.'
+  );
+
   const failed = results.filter((r) => !r.passed);
   console.log(`\nSummary: ${results.length - failed.length}/${results.length} checks passed.`);
   if (failed.length > 0) {

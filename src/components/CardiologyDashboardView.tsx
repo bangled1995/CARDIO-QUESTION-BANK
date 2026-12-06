@@ -47,9 +47,9 @@ export const CardiologyDashboardView: React.FC = () => {
   const overallAccuracyPct =
     totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : null;
 
-  const handleStartQuickPractice = () => {
+  const handleStartPractice = () => {
     launchQBankWithFilter({
-      autoStartQuickPractice: true,
+      autoStartFullBank: true,
       practiceTab: 'quick',
     });
   };
@@ -105,7 +105,7 @@ export const CardiologyDashboardView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
-              onClick={handleStartQuickPractice}
+              onClick={handleStartPractice}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#9F1239] hover:bg-[#881337] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#9F1239]"
             >
               <Play className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -150,7 +150,7 @@ export const CardiologyDashboardView: React.FC = () => {
           </div>
 
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Start practice opens a mixed 20-question tutor block with immediate explanations.
+            Work through unanswered questions across all nine banks at your own pace, with immediate explanations.
           </p>
         </div>
       </section>

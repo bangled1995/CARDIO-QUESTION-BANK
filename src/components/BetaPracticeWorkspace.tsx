@@ -501,6 +501,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
   const [loading, setLoading] = useState(false);
   const [submittingAnswer, setSubmittingAnswer] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fullBankPractice, setFullBankPractice] = useState(false);
   const [questionStartMs, setQuestionStartMs] = useState<number>(Date.now());
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
@@ -650,7 +651,8 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
   const startSessionWithPayload = useCallback(
     async (
       payload: BetaPracticeSessionCreateInput,
-      overrideQuestionCount?: number
+      overrideQuestionCount?: number,
+      launchFullBank = false
     ) => {
       if (!canPractice) return;
       const channel: 'auth' | 'guest' = useAuthenticatedBeta ? 'auth' : 'guest';
@@ -661,9 +663,6 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
 
       setError(null);
       setLoading(true);
-      setCompletionReport(null);
-      setFocusedReviewIdx(null);
-      setReviewFilter('all');
       try {
         const res = await practiceFetch(channel, '/sessions', {
           method: 'POST',
@@ -675,6 +674,10 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
           setError(data.error || 'Unable to start educational practice session.');
           return;
         }
+        setCompletionReport(null);
+        setFocusedReviewIdx(null);
+        setReviewFilter('all');
+        setFullBankPractice(launchFullBank);
         setSessionChannel(channel);
         setSessionPayload(data);
         setCurrentIdx(0);
@@ -699,6 +702,17 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
     [canPractice, practiceFetch, useAuthenticatedBeta]
   );
 
+  const startFullBankPractice = useCallback(() => {
+    void startSessionWithPayload({
+      preset: 'custom',
+      mode: 'tutor',
+      banks: ALL_BANK_KEYS,
+      deckFilter: 'unanswered',
+      questionCount: 40,
+      priorAttemptedIds,
+    }, undefined, true);
+  }, [priorAttemptedIds, startSessionWithPayload]);
+
   const restoreActiveBetaSession = useCallback(() => {
     if (!activeBetaSession || !activeBetaSession.payload) return;
     const restored = activeBetaSession.payload as UnifiedExamSessionPayload & {
@@ -712,6 +726,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
     setCompletionReport(null);
     setFocusedReviewIdx(null);
     setSessionChannel(activeBetaSession.sessionChannel || 'guest');
+    setFullBankPractice(Boolean(activeBetaSession.fullBankPractice));
     setSessionPayload(restored);
     setCurrentIdx(Math.min(activeBetaSession.currentIdx || 0, restored.questions.length - 1));
     if (restored.session.deadlineIso) {
@@ -736,11 +751,12 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
         answeredCount: sessionPayload.session.answeredCount,
         currentIdx,
         sessionChannel,
+        fullBankPractice,
         payload: sessionPayload,
         updatedAtMs: Date.now(),
       });
     }
-  }, [completionReport, currentIdx, saveActiveBetaSession, sessionChannel, sessionPayload]);
+  }, [completionReport, currentIdx, fullBankPractice, saveActiveBetaSession, sessionChannel, sessionPayload]);
 
   // Handle cross-view launch filters (Home 1-click Start practice, Resume, Modality -> Practice Bank)
   useEffect(() => {
@@ -752,11 +768,15 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
       return;
     }
 
-    if (qbankLaunchFilter.autoStartQuickPractice) {
+    if (qbankLaunchFilter.autoStartFullBank || qbankLaunchFilter.autoStartQuickPractice) {
       clearQBankLaunchFilter();
       if (!autoLaunchHandledRef.current && canPractice) {
         autoLaunchHandledRef.current = true;
-        void startSessionWithPayload(buildSessionRequestPayload({ preset: 'quick_20' }));
+        if (qbankLaunchFilter.autoStartFullBank) {
+          startFullBankPractice();
+        } else {
+          void startSessionWithPayload(buildSessionRequestPayload({ preset: 'quick_20' }));
+        }
       }
       return;
     }
@@ -803,6 +823,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
     clearQBankLaunchFilter,
     qbankLaunchFilter,
     restoreActiveBetaSession,
+    startFullBankPractice,
     startSessionWithPayload,
   ]);
 
@@ -1376,6 +1397,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
 
     return (
       <div className="space-y-6">
+        {error && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}
         {completionReport.completedReason === 'timer_expired' && (
           <div className="rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 px-4 py-3 text-xs text-rose-900 dark:text-rose-200 flex items-center gap-2">
             <Timer className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -1394,10 +1416,21 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
                 {completionReport.elapsedSeconds % 60}s · Educational Beta (unvalidated)
               </p>
               <h1 className="font-display text-xl font-bold text-[#0B1F3A] dark:text-white mt-0.5">
-                {completionReport.title}
+                {fullBankPractice ? 'Full bank practice · Block review' : completionReport.title}
               </h1>
             </div>
-            <button
+            <div className="flex flex-wrap gap-2">
+              {fullBankPractice && (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={startFullBankPractice}
+                  className="min-h-[40px] px-4 py-2 rounded-lg bg-[#9F1239] text-white text-xs font-semibold disabled:opacity-50"
+                >
+                  {loading ? 'Starting…' : 'Continue with unanswered questions'}
+                </button>
+              )}
+              <button
               type="button"
               onClick={() => {
                 setCompletionReport(null);
@@ -1408,7 +1441,8 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>New practice session</span>
-            </button>
+              </button>
+            </div>
           </div>
 
           {/* Explicit Correct / Incorrect / Unanswered + Dual Denominator Metrics */}
@@ -1578,11 +1612,11 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1B30] p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold text-[#9F1239] dark:text-rose-400">
-              {sessionPayload.session.title} ·{' '}
+              {fullBankPractice ? 'Full bank practice' : sessionPayload.session.title} ·{' '}
               {isTimed ? 'Timed practice' : 'Tutor mode'}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
-              Question {currentIdx + 1} of {sessionPayload.questions.length} · Answered{' '}
+              {fullBankPractice ? 'Current block · ' : ''}Question {currentIdx + 1} of {sessionPayload.questions.length} · Answered{' '}
               {sessionPayload.session.answeredCount} · Unanswered{' '}
               {Math.max(0, sessionPayload.questions.length - sessionPayload.session.answeredCount)}
             </p>
@@ -2223,6 +2257,17 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={startFullBankPractice}
+              className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1B30] hover:border-[#9F1239] p-4 space-y-1.5 disabled:opacity-50"
+            >
+              <div className="text-sm font-bold text-[#0B1F3A] dark:text-white">Full bank practice</div>
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                Continue through unanswered questions across all nine banks.
+              </p>
+            </button>
             {quickPresets
               .filter((p) => p.id !== 'quick_20')
               .map((p) => (

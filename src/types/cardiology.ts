@@ -679,6 +679,7 @@ export interface BetaPracticeResumeRecord {
   answeredCount: number;
   currentIdx: number;
   sessionChannel: 'auth' | 'guest';
+  fullBankPractice?: boolean;
   /** Sanitized UnifiedExamSessionPayload (never contains unsubmitted answer keys) */
   payload: unknown;
   updatedAtMs: number;
@@ -697,6 +698,7 @@ export interface CardiologyQBankFilterLaunch {
   mode?: 'tutor' | 'exam';
   sessionSize?: number;
   autoStartQuickPractice?: boolean;
+  autoStartFullBank?: boolean;
   resumeBetaSession?: boolean;
   practiceTab?: 'quick' | 'timed' | 'custom';
 }
