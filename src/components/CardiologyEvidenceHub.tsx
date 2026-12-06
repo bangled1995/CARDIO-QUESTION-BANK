@@ -384,7 +384,9 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="font-display text-sm font-bold text-[#0B1F3A] dark:text-white">
-                    {trial.name}
+                    <a href={trial.officialUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      {trial.name}<span className="sr-only"> (original publication, opens in a new tab)</span>
+                    </a>
                   </h2>
                   <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
                     {trial.journal} · {trial.publicationYear}
@@ -394,6 +396,15 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
                 <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                   {trial.mainResults}
                 </p>
+                <details className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                  <summary className="cursor-pointer font-semibold">Study details</summary>
+                  <dl className="space-y-2">
+                    <div><dt className="font-semibold">Population</dt><dd>{trial.studyPopulation}</dd></div>
+                    <div><dt className="font-semibold">Intervention and comparator</dt><dd>{trial.intervention} Compared with {trial.comparator}</dd></div>
+                    <div><dt className="font-semibold">Primary outcome</dt><dd>{trial.primaryOutcome}</dd></div>
+                    <div><dt className="font-semibold">Limitations</dt><dd>{trial.importantLimitations}</dd></div>
+                  </dl>
+                </details>
                 {trial.clinicalImplications && (
                   <p className="text-xs text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2">
                     <strong className="text-[#0B1F3A] dark:text-white">Practice impact: </strong>

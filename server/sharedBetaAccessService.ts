@@ -2152,6 +2152,16 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
 }
 
 const QUESTION_CLINICAL_MEDIA: Record<string, NonNullable<UnifiedSanitizedQuestion['clinicalMedia']>> = {
+  cardio_echo_q_001: [
+    { kind: 'video', src: '/clinical-examples/echo-01.mp4', label: 'Resting short-axis cine · Cotrim et al.' },
+  ],
+  cardio_angio_q_009: [
+    { kind: 'video', src: '/clinical-examples/angio-09.mp4', label: 'Selective coronary cine · Separham and Aliakbarzadeh' },
+  ],
+  cardio_angio_q_010: [
+    { kind: 'video', src: '/clinical-examples/angio-05a.mp4', label: 'First coronary projection · Kuno et al.' },
+    { kind: 'video', src: '/clinical-examples/angio-05b.mp4', label: 'Second coronary projection · Kuno et al.' },
+  ],
   'ECG-EXP-048': [
     { kind: 'image', src: 'https://litfl.com/wp-content/uploads/2018/08/ECG-Atrial-Fibrillation-coarse-flutter-waves-1024x497.jpg', label: '12-lead ECG A · Life in the Fast Lane' },
     { kind: 'image', src: 'https://litfl.com/wp-content/uploads/2018/08/ECG-Atrial-Flutter-with-2-1-Block-1--1024x522.jpg', label: '12-lead ECG B · Life in the Fast Lane' },

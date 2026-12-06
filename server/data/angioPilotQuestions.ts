@@ -499,21 +499,21 @@ export const ANGIO_PILOT_QUESTIONS: AngioPilotQuestionRecord[] = [
     angioDomain: 'angio_anatomy_interpretation',
     angioCurriculumCategory: 'Coronary anomalies & collaterals',
     difficulty: 'Specialist / Board Examination',
-    questionType: 'Visual cine pattern recognition (awaiting specialist frame verification)',
+    questionType: 'Visual cine pattern recognition',
     mediaBasedQuestion: true,
     linkedAngioCaseId: 'cardio_angio_case_009',
     linkedAngioCaseCode: 'ANGIO-CASE-009',
     mediaCalibrationStatus: 'uncalibrated_qualitative_only',
     attributionRevealsDiagnosis: true,
     examinationSuitability: 'teaching_only_attribution_reveals_diagnosis',
-    draftCompletenessStatus: 'incomplete_template',
-    requiresVisualFrameVerification: true,
+    draftCompletenessStatus: 'complete_draft',
+    requiresVisualFrameVerification: false,
     specialistVisualVerified: false,
     scenarioDisclosure:
-      'Incomplete visual question template linked to authentic clinical cine loop (ANGIO-CASE-009); awaiting consultant interventional cardiologist key-frame selection and annotation confirmation prior to completion.',
-    diagnosticTitle: 'ALCAPA with Giant Dilated RCA and Retrograde Collaterals (Template)',
+      'Source: Separham and Aliakbarzadeh, Additional file 1 (doi:10.1186/1752-1947-6-12). This item requires no calibrated measurement.',
+    diagnosticTitle: 'ALCAPA with Giant Dilated RCA and Retrograde Collaterals',
     clinicalVignette:
-      '[INCOMPLETE VISUAL TEMPLATE — SPECIALIST FRAME REVIEW REQUIRED] A young adult survivor of aborted sudden cardiac arrest undergoes selective right coronary angiography (ANGIO-CASE-009). Qualitative inspection demonstrates a markedly ectatic, tortuous right coronary artery supplying extensive intercoronary collaterals filling the left coronary tree retrogradely with late contrast washout into the pulmonary trunk. Which congenital coronary anomaly accounts for this classic angiographic physiology?',
+      'Review the selective right coronary cine from an 85-year-old survivor of ventricular fibrillation. Which congenital coronary anomaly accounts for the pattern of contrast filling?',
     options: [
       'Isolated myocardial bridging of the mid-LAD',
       'Benign retro-aortic anomalous left circumflex from the right sinus',
@@ -534,18 +534,18 @@ export const ANGIO_PILOT_QUESTIONS: AngioPilotQuestionRecord[] = [
     pathophysiology:
       'After neonatal pulmonary vascular resistance falls, retrograde flow from the high-pressure RCA into the low-pressure pulmonary artery creates a coronary steal syndrome.',
     clinicalManagementImplications:
-      'Surgical establishment of a dual-coronary system (direct aortic reimplantation or Takeuchi tunnel) is indicated even in asymptomatic adults with ALCAPA because of sudden death risk.',
+      'The current ACC/AHA adult congenital guideline recommends surgery in adults with ALCAPA to improve cardiac function and reduce myocardial ischaemia risk. Operative planning is individualised.',
     examinationPearl:
       'Adult ALCAPA classic triad on angiography: giant dilated tortuous RCA + rich septal/epicardial collaterals + late blush into the pulmonary artery.',
     commonExaminationTrap:
       'Mistaking retrograde filling of the LCA from a dilated RCA for chronic total occlusion of the left main without tracking late contrast washout into the pulmonary trunk.',
     guidelineReferences: [
       {
-        guidelineId: 'esc-2024-ccs',
-        title: '2024 ESC Guidelines for Chronic Coronary Syndromes',
-        organization: 'ESC',
-        year: '2024',
-        citationNote: 'Congenital coronary anomalies in adults.',
+        guidelineId: 'acc-aha-2025-achd',
+        title: '2025 ACC/AHA Guideline for the Management of Adults With Congenital Heart Disease',
+        organization: 'ACC/AHA',
+        year: '2025',
+        citationNote: 'Section 4.5.2; doi:10.1016/j.jacc.2025.09.006.',
       },
     ],
   }),
@@ -557,21 +557,21 @@ export const ANGIO_PILOT_QUESTIONS: AngioPilotQuestionRecord[] = [
     angioDomain: 'angio_anatomy_interpretation',
     angioCurriculumCategory: 'Coronary anatomy & projections',
     difficulty: 'Specialist / Board Examination',
-    questionType: 'Multi-view orthogonal cine interpretation (awaiting specialist verification)',
+    questionType: 'Multi-view cine interpretation',
     mediaBasedQuestion: true,
     linkedAngioCaseId: 'cardio_angio_case_005',
     linkedAngioCaseCode: 'ANGIO-CASE-005',
     mediaCalibrationStatus: 'uncalibrated_qualitative_only',
     attributionRevealsDiagnosis: true,
     examinationSuitability: 'teaching_only_attribution_reveals_diagnosis',
-    draftCompletenessStatus: 'incomplete_template',
-    requiresVisualFrameVerification: true,
+    draftCompletenessStatus: 'complete_draft',
+    requiresVisualFrameVerification: false,
     specialistVisualVerified: false,
     scenarioDisclosure:
-      'Incomplete visual question template linked to multi-view clinical cine loops (ANGIO-CASE-005); awaiting consultant interventional cardiologist confirmation of orthogonal projection annotations.',
-    diagnosticTitle: 'Orthogonal Multi-View Assessment of Eccentric LAD Stenosis (Template)',
+      'Source: Kuno et al., doi:10.1155/2016/2097174. This item tests the principle of complementary views without requiring exact gantry angles or numeric stenosis grading.',
+    diagnosticTitle: 'Multi-View Assessment of Eccentric LAD Stenosis',
     clinicalVignette:
-      '[INCOMPLETE VISUAL TEMPLATE — SPECIALIST FRAME REVIEW REQUIRED] Review the paired orthogonal left coronary cine acquisitions (ANGIO-CASE-005: View A LAO Caudal and View B LAO Cranial). Why is evaluating an intermediate epicardial coronary lesion in at least two orthogonal angiographic projections (separated by ~90°) mandatory before judging severity?',
+      'Compare these two projections of the left coronary system. Why can a second suitably angled projection improve assessment of an eccentric coronary narrowing?',
     options: [
       'Because single-plane angiography always overestimates stenosis severity in concentric plaques',
       'Because orthogonal projections directly measure translesional hyperaemic pressure gradients without a pressure wire',
@@ -581,13 +581,13 @@ export const ANGIO_PILOT_QUESTIONS: AngioPilotQuestionRecord[] = [
     ],
     correctIndex: 4,
     correctAnswerExplanation:
-      'Coronary angiography is a 2D luminogram of a 3D lumen. Eccentric slit-like plaques can appear nearly normal when viewed en face along their broad axis yet critically narrowed when viewed perpendicular (orthogonal) to that axis; orthogonal views also overcome vessel overlap and foreshortening.',
+      'Coronary angiography is a 2D luminogram of a 3D lumen. Eccentric slit-like plaques can appear nearly normal when viewed en face along their broad axis yet critically narrowed when viewed perpendicular (orthogonal) to that axis; suitably chosen views also reduce vessel overlap and foreshortening.',
     incorrectOptionExplanations: {
       '0': 'Single-plane views can either underestimate or overestimate eccentric plaques depending on orientation.',
       '1': 'Angiographic views alone cannot directly measure physiological pressure gradients (FFR/iFR).',
       '2': 'Contrast viscosity does not vary with C-arm gantry angle.',
       '3': 'Orthogonal angiographic views complement but do not replace IVUS/OCT for complex or left main PCI optimisation.',
-      '4': 'Correct — at least two orthogonal projections are required to unmask eccentric luminal narrowing and eliminate foreshortening.',
+      '4': 'Correct — a complementary projection can reveal eccentric narrowing and reduce foreshortening or overlap.',
     },
     pathophysiology:
       'Atherosclerotic plaques frequently remodel eccentrically, producing crescentic or elliptical lumens whose minimum diameter is only visible when the X-ray beam is aligned along the narrowest chord.',

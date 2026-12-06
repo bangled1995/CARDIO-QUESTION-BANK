@@ -87,7 +87,7 @@ const ECHO_SECTIONS: {
 ];
 
 export function CardiologyEchoMasterclassView() {
-  const { user, isAdmin, setActiveModule } = useCardiology();
+  const { user, isAdmin, setActiveModule, launchQBankWithFilter } = useCardiology();
 
   const [activeSection, setActiveSection] = useState<EchoSectionId>('measurement-lab');
   const [pendingExamModeId, setPendingExamModeId] = useState<EchoExamModeId | null>(null);
@@ -317,7 +317,13 @@ export function CardiologyEchoMasterclassView() {
             <button
               key={sec.id}
               type="button"
-              onClick={() => setActiveSection(sec.id)}
+              onClick={() => {
+                if (sec.id === 'question-bank' && !isAdmin) {
+                  launchQBankWithFilter({ bank: 'echo', practiceTab: 'custom' });
+                } else {
+                  setActiveSection(sec.id);
+                }
+              }}
               className={`inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 active
                   ? 'bg-[#0B1F3A] dark:bg-[#9F1239] text-white'

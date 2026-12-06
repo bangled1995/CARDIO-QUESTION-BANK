@@ -64,7 +64,7 @@ const ANGIO_SECTIONS: {
 ];
 
 export const CardiologyAngioMasterclassView: React.FC = () => {
-  const { user, isAdmin, setActiveModule } = useCardiology();
+  const { user, isAdmin, setActiveModule, launchQBankWithFilter } = useCardiology();
   const [activeSection, setActiveSection] = useState<AngioSectionId>('anatomy-explorer');
 
   // Case Library state (0 published for learners until specialist review; verified Admin Preview available)
@@ -219,7 +219,13 @@ export const CardiologyAngioMasterclassView: React.FC = () => {
               <button
                 key={sec.id}
                 type="button"
-                onClick={() => setActiveSection(sec.id)}
+                onClick={() => {
+                  if (sec.id === 'question-bank' && !isAdmin) {
+                    launchQBankWithFilter({ bank: 'angio', practiceTab: 'custom' });
+                  } else {
+                    setActiveSection(sec.id);
+                  }
+                }}
                 className={`min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F1239] ${
                   active
                     ? 'bg-[#0B1F3A] dark:bg-[#9F1239] text-white'

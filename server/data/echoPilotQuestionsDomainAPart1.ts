@@ -22,10 +22,10 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'Standard views and anatomy',
     title: 'PSAX Papillary Muscle Level: Baseline Circular LV Geometry and Mid-Ventricular Landmarks',
     linkedEchoCaseId: 'echo_case_pilot_001',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually confirm parasternal short-axis papillary-muscle plane quality, circular resting LV septal curvature, and absence of resting D-shaping before moving from incomplete_template to complete_draft.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Cotrim et al., Additional file 1. This question asks about the structures assessable in this view and requires no calibrated measurement.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Echocardiography principles',
     subcategory: 'Parasternal short-axis papillary muscle anatomy',
     difficulty: 'Foundation',
@@ -50,26 +50,26 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     ],
     correctIndex: 0,
     optionExplanations: [
-      'Correct: The PSAX papillary muscle plane displays the 6 mid-LV segments, both papillary muscles, and interventricular septal curvature—enabling assessment of circular LV geometry versus systolic (RV pressure overload) or diastolic (RV volume overload) D-shaped septal flattening.',
+      'Correct: The PSAX papillary muscle plane displays the 6 mid-LV segments, both papillary muscles, and interventricular septal curvature—enabling assessment of circular LV geometry versus systolic (RV pressure overload) or diastolic-only (suggesting RV volume overload) D-shaped septal flattening.',
       'Incorrect: Direct mitral valve planimetry must be performed more basally at the PSAX mitral leaflet-tip level, not at the papillary muscle level.',
       'Incorrect: Aortic valve cusp morphology is assessed at the basal PSAX great vessels/aortic valve plane.',
       'Incorrect: IVC calibre and collapse require the subcostal IVC window.',
       'Incorrect: Descending thoracic aortic diastolic flow reversal is evaluated from the suprasternal notch window.',
     ],
     correctAnswerExplanation:
-      'The parasternal short-axis papillary muscle view visualises the six mid-ventricular LV segments (anterior, anteroseptal, inferoseptal, inferior, inferolateral, anterolateral), both papillary muscles, and the crescentic right ventricle. Evaluating septal curvature across the cardiac cycle detects systolic D-shaping (RV pressure overload) versus predominantly diastolic D-shaping (RV volume overload) and provides the baseline comparator before exercise provocation.',
+      'The parasternal short-axis papillary muscle view visualises the six mid-ventricular LV segments (anterior, anteroseptal, inferoseptal, inferior, inferolateral, anterolateral), both papillary muscles, and the crescentic right ventricle. Evaluating septal curvature across the cardiac cycle detects systolic D-shaping (suggesting increased RV pressure) versus predominantly diastolic D-shaping (RV volume overload) and provides the baseline comparator before exercise provocation.',
     pathophysiology:
       'Under normal resting trans-septal pressure gradients (LV pressure > RV pressure throughout the cycle), the interventricular septum bows convexly into the RV, preserving a circular LV cross-section (eccentricity index ≈ 1.0).',
     diagnosticReasoningPathway:
       'Step 1: Identify PSAX papillary muscle plane by paired anterolateral and posteromedial papillary muscles. Step 2: Assess resting septal curvature and regional thickening. Step 3: Compare resting circularity against stress/exercise images when evaluating latent PH.',
     clinicalManagementImplications:
-      'Normal resting PSAX septal curvature does not exclude exercise-induced pulmonary hypertension or chronic thromboembolic pulmonary disease (CTEPD); provocation imaging is needed when exertional symptoms persist.',
+      'Normal resting PSAX septal curvature does not exclude exercise-induced pulmonary hypertension or chronic thromboembolic pulmonary disease (CTEPD); persistent dyspnoea after pulmonary embolism warrants evaluation for chronic thromboembolic disease.',
     examinationPearl:
       'Systolic D-shaping = RV pressure overload (PH, acute PE, PS); isolated diastolic D-shaping with systolic re-rounding = RV volume overload (ASD, severe TR/PR).',
     commonExaminationTrap:
       'Mistaking an obliquely sliced oval PSAX plane for true septal flattening, or attempting mitral orifice planimetry at the papillary muscle level.',
     guidelineComparisonNotes:
-      'ASE/EACVI 2015 Chamber Quantification and ASE 2025 Right Heart guidelines endorse the PSAX papillary muscle plane for LV eccentricity index measurement (EI >1.1 abnormal).',
+      'ASE/EACVI 2015 Chamber Quantification and ASE 2025 Right Heart guidelines endorse the PSAX papillary muscle plane for LV eccentricity index measurement (interpret eccentricity at end systole and end diastole).',
     limitationsOfSingleViewOrData:
       'A single resting uncalibrated 2D PSAX loop cannot quantify pulmonary artery pressures, RV longitudinal function (TAPSE/S′), or exercise-provoked RV dilatation.',
     guidelineIds: ['ase-eacvi-2015-chamber-quantification', 'ase-2025-right-heart-ph'],
