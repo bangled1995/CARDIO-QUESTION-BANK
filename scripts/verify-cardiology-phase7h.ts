@@ -291,7 +291,7 @@ try {
     `preSubmissionClean=${preSubmissionClean}, crossUserBlocked=${crossUserBlocked}`
   );
 
-  // 11. Practice grading & "Unvalidated Educational Beta Practice Result" completion labeling
+  // 11. Practice grading & "Educational Practice Result" completion labeling
   const ansA = submitBetaSessionAnswer('uid-learner-a', sessionA.session.sessionId, {
     questionId: firstQ.id,
     selectedIndex: 0,
@@ -301,7 +301,7 @@ try {
     '7H-11',
     'Beta practice grading reveals feedback post-submission and labels results as Unvalidated Beta Practice',
     Boolean(ansA.feedback) &&
-      compA.resultLabel === 'Unvalidated Educational Beta Practice Result' &&
+      compA.resultLabel === 'Educational Practice Result' &&
       compA.scoredLearnerExamsEnabled === false,
     `resultLabel=${compA.resultLabel}, scorePct=${compA.scorePct}%`
   );

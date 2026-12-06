@@ -8,10 +8,10 @@ import type { UnifiedBankKey, UnifiedDeckFilter, UnifiedExamMode, UnifiedExamPre
 import type { CardiologyQuestionDifficulty, CardiologyTopic } from './cardiology.ts';
 
 export const EDUCATIONAL_BETA_NOTICE =
-  'Cardiology Masterclass is an educational question bank intended for postgraduate cardiology learning and examination preparation. Beta content may not have undergone independent specialist clinical validation and should not replace clinical judgement or current clinical guidelines.' as const;
+  'Cardiology Masterclass is a postgraduate study resource. Some questions still need independent clinical validation. Practice scores are for self-assessment. Consult the current guideline for clinical decisions.' as const;
 
 export const SHARED_APP_HOSTING_URL =
-  'https://ais-pre-ksfieqyvkphwkyakjm3zuv-816194844474.asia-east1.run.app' as const;
+  'https://cardiology-masterclass.onrender.com' as const;
 
 export type BetaUserRole =
   | 'PRIMARY_ADMINISTRATOR'

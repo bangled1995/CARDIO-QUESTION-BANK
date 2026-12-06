@@ -644,7 +644,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       hasLinkedMedia: linkedIds.length > 0,
       linkedAssetIds: linkedIds,
       scenarioDisclosure:
-        'Educational Beta Draft vignette (unvalidated postgraduate practice item; not an official board examination).',
+        'Educational practice vignette. Clinical verification is pending.',
       specialistReviewed: false,
       ...(q.reviewNotes ? { reviewNotes: q.reviewNotes } : {}),
       revisionHistory: sanitizeRevisionHistory(q.approvalHistory),
@@ -688,7 +688,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       hasLinkedMedia: linkedAssets.length > 0,
       linkedAssetIds: linkedAssets,
       scenarioDisclosure:
-        'ECG Masterclass Educational Beta Draft linked to de-identified waveform teaching dataset.',
+        'ECG Masterclass Educational Practice linked to de-identified waveform teaching dataset.',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -733,7 +733,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       hasLinkedMedia: Boolean(q.mediaBasedQuestion || linkedEchoAssets.length > 0),
       linkedAssetIds: linkedEchoAssets,
       scenarioDisclosure:
-        'Echocardiography Masterclass Educational Beta Draft (awaiting specialist clinical validation).',
+        'Echocardiography Masterclass Educational Practice (awaiting specialist clinical validation).',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -778,7 +778,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       hasLinkedMedia: Boolean(q.mediaBasedQuestion || linkedAngioAssets.length > 0),
       linkedAssetIds: linkedAngioAssets,
       scenarioDisclosure:
-        q.scenarioDisclosure || 'Coronary Angiography & PCI Educational Beta Draft.',
+        q.scenarioDisclosure || 'Coronary Angiography & PCI Educational Practice.',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -822,7 +822,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       isCompleteDraft: isComplete,
       hasLinkedMedia: Boolean(q.mediaBasedQuestion || linkedCmrAssets.length > 0),
       linkedAssetIds: linkedCmrAssets,
-      scenarioDisclosure: q.scenarioDisclosure || 'Cardiac MRI Educational Beta Draft.',
+      scenarioDisclosure: q.scenarioDisclosure || 'Cardiac MRI Educational Practice.',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -866,7 +866,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       isCompleteDraft: isComplete,
       hasLinkedMedia: Boolean(q.mediaBasedQuestion || linkedCtAssets.length > 0),
       linkedAssetIds: linkedCtAssets,
-      scenarioDisclosure: q.scenarioDisclosure || 'Cardiac CT Educational Beta Draft.',
+      scenarioDisclosure: q.scenarioDisclosure || 'Cardiac CT Educational Practice.',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -911,7 +911,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       hasLinkedMedia: Boolean(q.mediaBasedQuestion || linkedHaemoAssets.length > 0),
       linkedAssetIds: linkedHaemoAssets,
       scenarioDisclosure:
-        q.scenarioDisclosure || 'Invasive Haemodynamics Educational Beta Draft.',
+        q.scenarioDisclosure || 'Invasive Haemodynamics Educational Practice.',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -955,7 +955,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       hasLinkedMedia: linkedIntegratedAssets.length > 0,
       linkedAssetIds: linkedIntegratedAssets,
       scenarioDisclosure:
-        'Integrated Multimodal Clinical Case Educational Beta Draft (awaiting specialist clinical validation).',
+        'Integrated Multimodal Clinical Case Educational Practice (awaiting specialist clinical validation).',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -996,7 +996,7 @@ function buildBetaQuestionIndex(): BetaProtectedQuestionRecord[] {
       hasLinkedMedia: false,
       linkedAssetIds: [],
       scenarioDisclosure:
-        'Evidence & Landmark Trials Educational Beta Draft (awaiting specialist clinical validation).',
+        'Evidence & Landmark Trials Educational Practice (awaiting specialist clinical validation).',
       specialistReviewed: false,
       revisionHistory: sanitizeRevisionHistory((q as { approvalHistory?: unknown }).approvalHistory),
     });
@@ -1715,7 +1715,7 @@ export function redeemBetaInvitation(uid: string, rawToken: string): BetaAuthMeR
     ).length;
     if (user.role !== 'LEARNER' && !isPrimaryAdminEmail(user.email) && activeLearners >= registry.settings.maxBetaLearners) {
       throw new SharedBetaHttpError(
-        'The Shared Learning Beta learner capacity limit has been reached. Please contact the administrator.',
+        'The signed-in learner capacity limit has been reached. Please contact the administrator.',
         429
       );
     }
@@ -2265,7 +2265,7 @@ function assertAuthorizedBetaLearner(uid: string): {
   const permissions = computePermissions(user, registry.settings);
   if (!permissions.canAccessBetaLearning) {
     throw new SharedBetaHttpError(
-      'Shared Learning Beta draft access has not been enabled by the Primary Administrator yet.',
+      'Signed-in practice access is currently paused by the administrator.',
       403
     );
   }
@@ -2680,7 +2680,7 @@ function serializeBetaSession(
     questions,
     recordedAnswers,
     betaNotice: EDUCATIONAL_BETA_NOTICE,
-    resultLabel: 'Unvalidated Educational Beta Practice Result',
+    resultLabel: 'Educational Practice Result',
   };
 }
 
@@ -2780,7 +2780,7 @@ export function submitBetaSessionAnswer(
     recorded: true,
     answeredCount: Object.keys(session.answers).length,
     feedback,
-    resultLabel: 'Unvalidated Educational Beta Practice Result',
+    resultLabel: 'Educational Practice Result',
   };
 }
 
@@ -2943,7 +2943,7 @@ export function completeBetaPracticeSession(
     byCategory: Array.from(byCatMap.values()),
     items,
     betaNotice: EDUCATIONAL_BETA_NOTICE,
-    resultLabel: 'Unvalidated Educational Beta Practice Result',
+    resultLabel: 'Educational Practice Result',
   };
 }
 
@@ -3595,7 +3595,7 @@ export function submitPublicGuestSessionAnswer(
     recorded: true,
     answeredCount: Object.keys(session.answers).length,
     feedback,
-    resultLabel: 'Unvalidated Educational Beta Practice Result',
+    resultLabel: 'Educational Practice Result',
   };
 }
 
@@ -3758,7 +3758,7 @@ export function completePublicGuestSession(
     byCategory: Array.from(byCatMap.values()),
     items,
     betaNotice: EDUCATIONAL_BETA_NOTICE,
-    resultLabel: 'Unvalidated Educational Beta Practice Result',
+    resultLabel: 'Educational Practice Result',
     isGuestSession: true,
   };
 }

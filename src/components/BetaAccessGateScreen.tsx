@@ -212,7 +212,7 @@ export const BetaAccessGateScreen: React.FC = () => {
                 <h1 className="text-xl font-bold font-display">Account Access Suspended</h1>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Your Cardiology Masterclass Shared Learning Beta access is currently suspended.
+                Your access to Cardiology Masterclass is currently suspended.
                 Your historical learning progress, bookmarks, and notes remain preserved and will be
                 restored if an administrator re-enables your account.
               </p>
@@ -230,8 +230,8 @@ export const BetaAccessGateScreen: React.FC = () => {
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Your learner account ({account?.email}) is active, and your private workspace is
-                ready. Shared Learning Beta educational drafts are currently paused by the Primary
-                Administrator. Please check back once the administrator enables Educational Beta Draft Access.
+                ready. Signed-in practice is currently paused by the Primary
+                Administrator. Please check back once the administrator restores access.
               </p>
             </div>
           ) : (
@@ -240,7 +240,7 @@ export const BetaAccessGateScreen: React.FC = () => {
                 <div className="flex items-center gap-2.5 text-[#0B1F3A] dark:text-white">
                   <Clock className="w-6 h-6 text-[#9F1239] dark:text-rose-400 shrink-0" />
                   <h1 className="text-xl font-bold font-display">
-                    {isRejected ? 'Access Request Declined' : 'Shared Learning Beta Access Required'}
+                    {isRejected ? 'Access Request Declined' : 'Signed-in Practice Access Required'}
                   </h1>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">

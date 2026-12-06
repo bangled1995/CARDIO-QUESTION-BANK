@@ -72,7 +72,7 @@ try {
   const status = getPublicGuestStatus();
   const statusJson = JSON.stringify(status);
   const expectedDisclaimer =
-    'Cardiology Masterclass is an educational question bank intended for postgraduate cardiology learning and examination preparation. Beta content may not have undergone independent specialist clinical validation and should not replace clinical judgement or current clinical guidelines.';
+    'Cardiology Masterclass is a postgraduate study resource. Some questions still need independent clinical validation. Practice scores are for self-assessment. Consult the current guideline for clinical decisions.';
   const bankTargets: Record<string, number> = {
     general: 2100,
     ecg: 300,
@@ -195,7 +195,7 @@ try {
       tutorSession.questions.length === 5 &&
       Boolean(gradeRes.feedback && gradeRes.feedback.correctAnswerExplanation.length > 10) &&
       flagRes.flaggedIds.includes(firstQ.id) &&
-      completedTutor.resultLabel === 'Unvalidated Educational Beta Practice Result' &&
+      completedTutor.resultLabel === 'Educational Practice Result' &&
       completedTutor.items.length === 5,
     `preLeak=${tutorPreLeak}, postExplanationLen=${gradeRes.feedback?.correctAnswerExplanation.length ?? 0}, resultLabel="${completedTutor.resultLabel}"`
   );

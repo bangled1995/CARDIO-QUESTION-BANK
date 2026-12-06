@@ -1114,7 +1114,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
         await completeExamSession(
           {
             id: report.sessionId,
-            title: `${report.title} (Educational Beta Practice)`,
+            title: `${report.title} (Educational Practice)`,
             mode:
               report.totalQuestions >= 120
                 ? 'eecc_full'
@@ -2071,7 +2071,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
           </h1>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
             {totalBetaEligible.toLocaleString()} available questions across all nine cardiology
-            banks. Formal scored examinations are disabled.
+            banks. Choose immediate feedback or timed self-assessment.
           </p>
         </div>
 
