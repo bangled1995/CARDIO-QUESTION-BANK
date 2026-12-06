@@ -35,6 +35,12 @@ function clinicalClip(
 
 const ECHO_SOURCE = 'https://link.springer.com/article/10.1186/1476-7120-5-50';
 const ANGIO_SOURCE = 'https://link.springer.com/article/10.1186/1749-8090-5-78';
+const NORMAL_CORONARY_VIEWS = [
+  { artery: 'Right coronary artery (RCA)', recording: 'normal-right-coronary', anatomy: 'Follow contrast from the RCA ostium around the bend and into the distal branches. In a right-dominant heart, trace the posterior descending branch.' },
+  { artery: 'Left main coronary artery (LM)', recording: 'normal-left-coronary', anatomy: 'Start at the catheter tip and follow the short left main trunk to the LAD–circumflex bifurcation.' },
+  { artery: 'Left anterior descending artery (LAD)', recording: 'normal-left-coronary', anatomy: 'Follow the branch that descends toward the apex. Look for diagonal branches heading laterally and septal branches heading toward the septum.' },
+  { artery: 'Left circumflex artery (LCx)', recording: 'normal-left-coronary', anatomy: 'Follow the branch that turns into the left atrioventricular groove. Identify the obtuse marginal branches heading down the lateral wall.' },
+];
 export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }[] = [
   {
     title: 'Echo loops',
@@ -50,7 +56,7 @@ export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }
       },
       {
         title: 'Short-axis echo at peak exercise',
-        observation: 'Look for right ventricular enlargement and a change in the left ventricular shape during exercise.',
+        observation: 'At peak exercise the right ventricle dilates markedly and the left ventricle loses its usual round short-axis contour. Compare with the resting cine from the same patient.',
         src: '/clinical-examples/echo-17.mp4',
         source: ECHO_SOURCE,
         sourceLabel: 'Cotrim et al. · Additional file 2',
@@ -58,30 +64,30 @@ export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }
       },
       {
         title: 'Left ventricular systolic dysfunction in accidental hypothermia',
-        observation: 'Assess inward left ventricular wall motion and cavity size change across the cycle. This single view supports qualitative assessment.',
+        observation: 'The left ventricle shows reduced systolic contraction during severe hypothermia. Watch how little the cavity shrinks in systole. The case report measured an ejection fraction of 25% at presentation.',
         src: '/clinical-examples/echo-05.mp4',
         source: 'https://doi.org/10.1186/1752-1947-6-429',
         sourceLabel: 'Mine et al. · Additional file 1',
         kind: 'video',
       },
       {
-        title: 'Right-sided valvular disease in carcinoid syndrome',
-        observation: 'Inspect the right-sided valve motion. Use the accompanying study for Doppler findings and severity.',
+        title: 'Severe tricuspid regurgitation in carcinoid heart disease',
+        observation: 'The apical four-chamber colour Doppler loop shows a regurgitant jet from the right ventricle into the right atrium. In the published case, thickened and retracted leaflets failed to meet in systole.',
         src: '/clinical-examples/echo-13.mp4',
         source: 'https://link.springer.com/article/10.1186/1476-7120-8-37',
         sourceLabel: 'Aggeli et al. · Additional file 4',
         kind: 'video',
       },
       clinicalClip('echo-02', 'Apical four-chamber view in a stress echo study', 'Identify both ventricles, both atria and the atrioventricular valves.', '10.1186/1476-7120-8-10', 'Pratali et al. · Additional file 1', '2.0', 'other'),
-      clinicalClip('echo-03', 'Apical view in a heart failure tissue Doppler study', 'Identify the mitral annulus and use the source study for tissue Doppler measurements.', '10.1186/1476-7120-6-45', 'Knebel et al. · Additional file 1'),
-      clinicalClip('echo-04', 'Right ventricle in systemic sclerosis · first view', 'Inspect right ventricular free-wall motion and compare with the companion clip.', '10.1186/1476-7120-8-3', 'Schattke et al. · Additional file 1'),
-      clinicalClip('echo-18', 'Right ventricle in systemic sclerosis · companion view', 'Use the two views to practise describing right ventricular motion.', '10.1186/1476-7120-8-3', 'Schattke et al. · Additional file 2'),
-      clinicalClip('echo-08', 'Hypertrophic cardiomyopathy with apical aneurysm', 'Inspect the mid-ventricular cavity and the apex throughout the cardiac cycle.', '10.1186/1476-7120-7-26', 'Efthimiadis et al. · Additional file 1'),
+      clinicalClip('echo-03', 'Tissue Doppler acquisition in an apical four-chamber view', 'Locate the basal interventricular septum and the septal mitral annulus. The recording demonstrates acquisition of a tissue Doppler image.', '10.1186/1476-7120-6-45', 'Knebel et al. · Additional file 1', '2.0', 'other'),
+      clinicalClip('echo-04', 'Right ventricular free-wall strain · control recording', 'Follow the basal, mid and apical free-wall segments as they shorten in systole. Compare with the systemic sclerosis example.', '10.1186/1476-7120-8-3', 'Schattke et al. · Additional file 1', '2.0', 'normal'),
+      clinicalClip('echo-18', 'Right ventricular free-wall strain in systemic sclerosis', 'Compare longitudinal shortening along the right ventricular free wall with the control recording. The study found reduced right ventricular systolic deformation in systemic sclerosis, assessed with segmental strain.', '10.1186/1476-7120-8-3', 'Schattke et al. · Additional file 2'),
+      clinicalClip('echo-08', 'Hypertrophic cardiomyopathy with apical aneurysm', 'Look for mid-ventricular cavity narrowing and the aneurysmal outpouching beyond it at the left ventricular apex.', '10.1186/1476-7120-7-26', 'Efthimiadis et al. · Additional file 1'),
       clinicalClip('echo-10', 'Apical five-chamber view in an exercise echo study', 'Follow the left ventricular outflow tract. Consult the article for the measured exercise gradients.', '10.1186/1476-7120-6-3', 'Cotrim et al. · Additional file 1', '2.0', 'other'),
-      clinicalClip('echo-11', 'Regional wall motion in acute myocardial infarction', 'Compare systolic motion in the visible segments. The article relates wall motion to strain.', '10.1186/1476-7120-8-2', 'Rosendahl et al. · Additional file 1'),
-      clinicalClip('echo-14', 'An aortic bioprosthesis on parasternal long-axis echo', 'Locate the prosthesis and assess motion qualitatively. Consult the article for Doppler data.', '10.1186/1476-7120-9-37', 'Minardi et al. · Additional file 1'),
-      clinicalClip('echo-15', 'Accessory mitral valve tissue', 'Follow the mitral apparatus during the cardiac cycle and note where the accessory tissue moves.', '10.1186/1752-1947-6-292', 'Nikolic et al. · Additional file 1'),
-      clinicalClip('echo-16', 'Echocardiography in infective endocarditis', 'Review valve motion and use the published case to compare the reported findings.', '10.1186/2036-7902-5-1', 'Seif et al. · Additional file 7'),
+      clinicalClip('echo-11', 'Distal septal and apical akinesia after myocardial infarction', 'In this follow-up apical four-chamber view the distal septum and apex are thinned and show little or no inward systolic motion. Compare them with the more basal segments.', '10.1186/1476-7120-8-2', 'Rosendahl et al. · Additional file 1'),
+      clinicalClip('echo-14', 'Normally functioning surgical aortic bioprosthesis', 'Locate the prosthesis and observe leaflet opening in systole. The source identifies this valve as normally functioning and provides the Doppler data.', '10.1186/1476-7120-9-37', 'Minardi et al. · Additional file 1', '2.0', 'other'),
+      clinicalClip('echo-15', 'Accessory mitral valve tissue', 'In this long-axis view, elongated mitral chordae form a mesh that projects from the valve apparatus into the left ventricular cavity.', '10.1186/1752-1947-6-292', 'Nikolic et al. · Additional file 1'),
+      clinicalClip('echo-16', 'Tricuspid vegetation in infective endocarditis', 'In the apical four-chamber view, look for the bulky mobile structure attached to the tricuspid valve. The source reports that transoesophageal echo confirmed multiple vegetations.', '10.1186/2036-7902-5-1', 'Seif et al. · Additional file 7'),
       ...echopediaLoops.map((clip): ClinicalMedia => ({
         ...clip,
         kind: 'video',
@@ -198,9 +204,27 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
             {sections.filter((section) => section.examples.length).map((section) => (
               <div key={section.label} className="space-y-2">
                 {section.label && <h4 className="text-sm font-semibold text-[#0B1F3A] dark:text-white">{section.label} ({section.examples.length})</h4>}
+                  {title === 'Coronary angiograms' && section.label === 'Normal loops' && (
+                    <ul aria-label="Normal angiograms by artery" className="grid gap-3 text-sm sm:grid-cols-2">
+                      {NORMAL_CORONARY_VIEWS.map(({ artery, recording, anatomy }) => (
+                        <li key={artery} className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+                          <a href={`#${recording}`} className="font-semibold underline">{artery}</a>
+                          <p className="text-slate-600 dark:text-slate-300">{anatomy}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 <div className="grid gap-4 sm:grid-cols-2">
                   {section.examples.map((example) => (
-                    <figure key={example.src} className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1B30]">
+                    <figure
+                      key={example.src}
+                      id={section.label === 'Normal loops' && example.src === '/clinical-examples/angio-nazir-4.mp4'
+                        ? 'normal-right-coronary'
+                        : section.label === 'Normal loops' && example.src === '/clinical-examples/angio-nazir-5.mp4'
+                          ? 'normal-left-coronary'
+                          : undefined}
+                      className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1B30]"
+                    >
                       {example.kind === 'video' ? (
                         <video
                           aria-label={example.title}

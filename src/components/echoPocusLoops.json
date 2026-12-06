@@ -33,7 +33,7 @@
   },
   {
     "title": "Hyperdynamic left ventricle · parasternal short-axis",
-    "observation": "Observe the pronounced reduction of cavity size in systole.",
+    "observation": "In this short-axis view, the cavity becomes very small in systole as the walls move briskly inward.",
     "src": "/clinical-examples/echo-pocus-05.mp4",
     "source": "https://doi.org/10.36660/abc.20260222",
     "sourceLabel": "Alcantara et al. · Supplement 2, Video 05",
@@ -41,7 +41,7 @@
   },
   {
     "title": "Hyperdynamic left ventricle · apical four-chamber",
-    "observation": "Compare inward wall motion with the normal apical recording.",
+    "observation": "In this apical view, the walls contract briskly and the left ventricular cavity shrinks markedly in systole.",
     "src": "/clinical-examples/echo-pocus-06.mp4",
     "source": "https://doi.org/10.36660/abc.20260222",
     "sourceLabel": "Alcantara et al. · Supplement 2, Video 06",
@@ -49,7 +49,7 @@
   },
   {
     "title": "Hyperdynamic left ventricle · subcostal four-chamber",
-    "observation": "Follow the change in left ventricular cavity size through the cycle.",
+    "observation": "This subcostal view shows brisk systolic wall motion and a marked reduction in left ventricular cavity size.",
     "src": "/clinical-examples/echo-pocus-07.mp4",
     "source": "https://doi.org/10.36660/abc.20260222",
     "sourceLabel": "Alcantara et al. · Supplement 2, Video 07",
@@ -57,7 +57,7 @@
   },
   {
     "title": "Reduced systolic function · parasternal long-axis",
-    "observation": "Compare ventricular wall excursion with the normal long-axis recording.",
+    "observation": "Inward left ventricular wall excursion is reduced in systole. Compare the long-axis cavity size change with the normal recording.",
     "src": "/clinical-examples/echo-pocus-08.mp4",
     "source": "https://doi.org/10.36660/abc.20260222",
     "sourceLabel": "Alcantara et al. · Supplement 2, Video 08",
@@ -65,7 +65,7 @@
   },
   {
     "title": "Reduced systolic function · parasternal short-axis",
-    "observation": "Review inward motion and thickening around the circumference.",
+    "observation": "The left ventricular cavity remains relatively large in systole because inward motion is reduced around the short-axis view.",
     "src": "/clinical-examples/echo-pocus-09.mp4",
     "source": "https://doi.org/10.36660/abc.20260222",
     "sourceLabel": "Alcantara et al. · Supplement 2, Video 09",
@@ -73,7 +73,7 @@
   },
   {
     "title": "Reduced systolic function · apical four-chamber",
-    "observation": "Inspect global left ventricular contraction in the apical plane.",
+    "observation": "In the apical four-chamber view, both visible left ventricular walls move inward less than in the normal example. The cavity shrinks less during systole.",
     "src": "/clinical-examples/echo-pocus-10.mp4",
     "source": "https://doi.org/10.36660/abc.20260222",
     "sourceLabel": "Alcantara et al. · Supplement 2, Video 10",

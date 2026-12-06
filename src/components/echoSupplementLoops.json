@@ -1,21 +1,21 @@
 [
   {
     "title": "Left ventricular pseudoaneurysm · parasternal long-axis",
-    "observation": "Inspect the discontinuity at the left ventricular apex.",
+    "observation": "There is a break in the apical left ventricular wall. Follow the opening into the cavity outside the expected ventricular border.",
     "src": "/clinical-examples/echo-pseudoaneurysm-1.mp4",
     "source": "https://doi.org/10.1186/1476-7120-7-36",
     "sourceLabel": "Gomes et al. · Additional file 1"
   },
   {
     "title": "Left ventricular pseudoaneurysm · apical four-chamber",
-    "observation": "Find the narrow communication between the ventricle and the adjacent cavity.",
+    "observation": "The apex communicates with a much larger cavity through a narrow neck. Follow this connection in the apical four-chamber view.",
     "src": "/clinical-examples/echo-pseudoaneurysm-2.mp4",
     "source": "https://doi.org/10.1186/1476-7120-7-36",
     "sourceLabel": "Gomes et al. · Additional file 2"
   },
   {
     "title": "Left ventricular pseudoaneurysm · colour Doppler",
-    "observation": "Watch the colour flow across the neck of the pseudoaneurysm.",
+    "observation": "Colour Doppler shows flow crossing the narrow opening between the left ventricle and the pseudoaneurysm. The authors documented flow into the sac in systole and back towards the ventricle in diastole.",
     "src": "/clinical-examples/echo-pseudoaneurysm-3.mp4",
     "source": "https://doi.org/10.1186/1476-7120-7-36",
     "sourceLabel": "Gomes et al. · Additional file 3"
