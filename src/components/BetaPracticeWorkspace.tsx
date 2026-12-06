@@ -179,6 +179,7 @@ const StructuredRationalePanel: React.FC<StructuredRationaleProps> = ({
   questionId,
   learnerSafeCode,
   options,
+  selectedIndex,
   correctIndex,
   status,
   diagnosticTitle,
