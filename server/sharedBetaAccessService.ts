@@ -3211,8 +3211,10 @@ export function getPublicGuestStatus(): PublicGuestStatusResponse {
   return {
     publicGuestAccessEnabled: registry.settings.publicGuestAccessEnabled,
     publicGuestDraftAccessActivatedAtIso: registry.settings.publicGuestDraftAccessActivatedAtIso,
-    publicGuestDraftAccessActivatedBy: registry.settings.publicGuestDraftAccessActivatedBy,
-    sharedAppUrl: registry.settings.sharedAppUrl,
+    sharedAppUrl:
+      process.env.APP_URL?.trim() ||
+      process.env.RENDER_EXTERNAL_URL?.trim() ||
+      registry.settings.sharedAppUrl,
     scoredLearnerExamsEnabled: false,
     overallProductionReady: false,
     persistenceMode: 'starter_tier_limited_preview',

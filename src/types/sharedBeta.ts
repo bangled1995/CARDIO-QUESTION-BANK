@@ -343,7 +343,6 @@ export interface BetaPracticeSessionCreateInput {
 export interface PublicGuestStatusResponse {
   publicGuestAccessEnabled: boolean;
   publicGuestDraftAccessActivatedAtIso: string | null;
-  publicGuestDraftAccessActivatedBy: string | null;
   sharedAppUrl: string;
   scoredLearnerExamsEnabled: false;
   overallProductionReady: false;

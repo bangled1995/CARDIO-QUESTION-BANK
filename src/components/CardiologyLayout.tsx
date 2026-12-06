@@ -85,6 +85,7 @@ export function CardiologyLayout({ children }: { children: React.ReactNode }) {
     authReady,
     isAdmin,
     betaAccess,
+    publicGuestStatus,
     authError,
     signInWithGoogle,
     signInAsAdministrator,
@@ -176,7 +177,7 @@ export function CardiologyLayout({ children }: { children: React.ReactNode }) {
   };
 
   const handleCopyShareLink = async () => {
-    const shareUrl = SHARED_APP_HOSTING_URL;
+    const shareUrl = publicGuestStatus?.sharedAppUrl || SHARED_APP_HOSTING_URL;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareUrl);

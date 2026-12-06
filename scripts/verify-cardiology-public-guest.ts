@@ -90,7 +90,8 @@ try {
   const noLeakedKeysInStatus =
     !statusJson.includes('correctIndex') &&
     !statusJson.includes('correctAnswerExplanation') &&
-    !statusJson.includes('examinationPearl');
+    !statusJson.includes('examinationPearl') &&
+    !('publicGuestDraftAccessActivatedBy' in status);
 
   record(
     'PG-01',
@@ -488,6 +489,31 @@ try {
       unknownAuth.isAuthorizedAdmin === false,
     `primary=${primaryAuth.role}(${primaryAuth.isAuthorizedAdmin}), pending=${pendingAuth.role}(${pendingAuth.isAuthorizedAdmin}), learner=${approvedLearnerAuth.role}(${approvedLearnerAuth.isAuthorizedAdmin}), unknown=${unknownAuth.role}(${unknownAuth.isAuthorizedAdmin})`
   );
+
+  for (const [index, bank] of status.catalogOverview.banks.entries()) {
+    const ip = `192.0.2.${index + 1}`;
+    const { guestToken } = issuePublicGuestToken(ip);
+    const { session, questions } = createPublicGuestSession(guestToken, ip, {
+      preset: 'custom',
+      mode: 'tutor',
+      banks: [bank.bankKey],
+      questionCount: 5,
+    });
+    const { feedback } = submitPublicGuestSessionAnswer(guestToken, session.sessionId, {
+      questionId: questions[0].id,
+      selectedIndex: 0,
+    });
+    const review = completePublicGuestSession(guestToken, session.sessionId);
+    record(
+      `PG-BANK-${index + 1}`,
+      `Guest practice through review for ${bank.bankKey}`,
+      questions.length === 5 &&
+        questions.every((question) => question.bankKey === bank.bankKey) &&
+        Boolean(feedback?.correctAnswerExplanation) &&
+        review.items.length === questions.length,
+      `sessionItems=${questions.length}, reviewItems=${review.items.length}`
+    );
+  }
 
   const failed = results.filter((r) => !r.passed);
   console.log(`\nSummary: ${results.length - failed.length}/${results.length} checks passed.`);
