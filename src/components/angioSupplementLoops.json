@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Right coronary artery dissection",
+    "observation": "Follow the right coronary artery and identify where the contrast column is interrupted.",
+    "src": "/clinical-examples/angio-5-78-s3.mp4",
+    "source": "https://doi.org/10.1186/1749-8090-5-78",
+    "sourceLabel": "Rajab et al. · Additional file 3"
+  },
+  {
+    "title": "Right coronary artery dissection · repeat injection",
+    "observation": "Compare distal contrast filling with the preceding cine.",
+    "src": "/clinical-examples/angio-5-78-s4.mp4",
+    "source": "https://doi.org/10.1186/1749-8090-5-78",
+    "sourceLabel": "Rajab et al. · Additional file 4"
+  },
+  {
+    "title": "Myocardial bridging · first view",
+    "observation": "Compare the distal LAD lumen in systole and diastole.",
+    "src": "/clinical-examples/angio-7-36-s4.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-7-36",
+    "sourceLabel": "Gomes et al. · Additional file 4"
+  },
+  {
+    "title": "Myocardial bridging · companion view",
+    "observation": "Look for cyclic narrowing in the same arterial segment.",
+    "src": "/clinical-examples/angio-7-36-s5.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-7-36",
+    "sourceLabel": "Gomes et al. · Additional file 5"
+  },
+  {
+    "title": "Spontaneous dissection of the mid LAD",
+    "observation": "Follow the caliber of the mid LAD in the published case.",
+    "src": "/clinical-examples/angio-6-24-s1.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-6-24",
+    "sourceLabel": "Arnold et al. · Additional file 1"
+  },
+  {
+    "title": "Mid-LAD dissection after intervention",
+    "observation": "Compare contrast filling with the pre-intervention view.",
+    "src": "/clinical-examples/angio-6-24-s2.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-6-24",
+    "sourceLabel": "Arnold et al. · Additional file 2"
+  },
+  {
+    "title": "Spontaneous dissection of the right coronary artery",
+    "observation": "Trace the long, smooth narrowing towards the posterior descending artery.",
+    "src": "/clinical-examples/angio-6-24-s3.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-6-24",
+    "sourceLabel": "Arnold et al. · Additional file 3"
+  },
+  {
+    "title": "Healed right coronary artery dissection · follow-up",
+    "observation": "Compare the vessel caliber with the presentation cine from the same case.",
+    "src": "/clinical-examples/angio-6-24-s5.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-6-24",
+    "sourceLabel": "Arnold et al. · Additional file 5"
+  },
+  {
+    "title": "Circumflex occlusion after guidewire passage",
+    "observation": "Compare distal filling with the initial cine.",
+    "src": "/clinical-examples/angio-12-9-s2.mp4",
+    "source": "https://doi.org/10.1186/1471-2261-12-9",
+    "sourceLabel": "Tödt et al. · Additional file 2"
+  },
+  {
+    "title": "Circumflex reperfusion after stenting",
+    "observation": "Follow contrast to the distal circumflex branches after intervention.",
+    "src": "/clinical-examples/angio-12-9-s3.mp4",
+    "source": "https://doi.org/10.1186/1471-2261-12-9",
+    "sourceLabel": "Tödt et al. · Additional file 3"
+  }
+]

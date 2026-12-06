@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Left ventricular pseudoaneurysm · parasternal long-axis",
+    "observation": "Inspect the discontinuity at the left ventricular apex.",
+    "src": "/clinical-examples/echo-pseudoaneurysm-1.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-7-36",
+    "sourceLabel": "Gomes et al. · Additional file 1"
+  },
+  {
+    "title": "Left ventricular pseudoaneurysm · apical four-chamber",
+    "observation": "Find the narrow communication between the ventricle and the adjacent cavity.",
+    "src": "/clinical-examples/echo-pseudoaneurysm-2.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-7-36",
+    "sourceLabel": "Gomes et al. · Additional file 2"
+  },
+  {
+    "title": "Left ventricular pseudoaneurysm · colour Doppler",
+    "observation": "Watch the colour flow across the neck of the pseudoaneurysm.",
+    "src": "/clinical-examples/echo-pseudoaneurysm-3.mp4",
+    "source": "https://doi.org/10.1186/1476-7120-7-36",
+    "sourceLabel": "Gomes et al. · Additional file 3"
+  }
+]

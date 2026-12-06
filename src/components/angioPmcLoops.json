@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Right coronary artery without significant obstruction",
+    "observation": "Identify the main trunk and follow its branches as they fill.",
+    "src": "/clinical-examples/angio-nazir-4.mp4",
+    "section": "normal",
+    "source": "https://doi.org/10.1186/s12968-022-00858-0",
+    "sourceLabel": "Nazir et al. · Additional file 4"
+  },
+  {
+    "title": "Left coronary artery without significant obstruction",
+    "observation": "Trace the left main bifurcation into the LAD and circumflex.",
+    "src": "/clinical-examples/angio-nazir-5.mp4",
+    "section": "normal",
+    "source": "https://doi.org/10.1186/s12968-022-00858-0",
+    "sourceLabel": "Nazir et al. · Additional file 5"
+  },
+  {
+    "title": "Proximal circumflex occlusion",
+    "observation": "Trace contrast from the left main and locate the abrupt interruption in circumflex filling.",
+    "src": "/clinical-examples/angio-nazir-1.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s12968-022-00858-0",
+    "sourceLabel": "Nazir et al. · Additional file 1"
+  },
+  {
+    "title": "Severe mid-LAD stenosis",
+    "observation": "Find the focal reduction in caliber along the mid LAD.",
+    "src": "/clinical-examples/angio-nazir-2.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s12968-022-00858-0",
+    "sourceLabel": "Nazir et al. · Additional file 2"
+  },
+  {
+    "title": "Severe distal left main disease",
+    "observation": "Inspect the left main immediately before it bifurcates.",
+    "src": "/clinical-examples/angio-nazir-3.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s12968-022-00858-0",
+    "sourceLabel": "Nazir et al. · Additional file 3"
+  },
+  {
+    "title": "Mid-LAD aneurysm at a stented segment",
+    "observation": "Inspect the contrast-filled outpouching relative to the stent.",
+    "src": "/clinical-examples/angio-sharma-1.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s12872-022-02503-1",
+    "sourceLabel": "Sharma et al. · Additional file 1"
+  },
+  {
+    "title": "Giant LAD aneurysm · first projection",
+    "observation": "Follow the proximal LAD and inspect the aneurysm along the stented segment.",
+    "src": "/clinical-examples/angio-sharma-4.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s12872-022-02503-1",
+    "sourceLabel": "Sharma et al. · Additional file 4"
+  },
+  {
+    "title": "Multiple small right coronary artery aneurysms",
+    "observation": "Look for multiple focal dilatations and compare them with the neighboring vessel.",
+    "src": "/clinical-examples/angio-sharma-6.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s12872-022-02503-1",
+    "sourceLabel": "Sharma et al. · Additional file 6"
+  },
+  {
+    "title": "Catheter-associated left main dissection",
+    "observation": "Inspect the left main contour in the right anterior oblique cranial projection.",
+    "src": "/clinical-examples/angio-varlamos-3.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s13256-022-03677-0",
+    "sourceLabel": "Varlamos et al. · Additional file 3"
+  },
+  {
+    "title": "Left coronary system before dissection",
+    "observation": "Trace the left main and its branches in the initial right anterior oblique caudal view.",
+    "src": "/clinical-examples/angio-varlamos-1.mp4",
+    "section": "normal",
+    "source": "https://doi.org/10.1186/s13256-022-03677-0",
+    "sourceLabel": "Varlamos et al. · Additional file 1"
+  },
+  {
+    "title": "True and false lumens in left main dissection",
+    "observation": "Compare the two contrast channels in the left anterior oblique caudal projection.",
+    "src": "/clinical-examples/angio-varlamos-6.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s13256-022-03677-0",
+    "sourceLabel": "Varlamos et al. · Additional file 6"
+  },
+  {
+    "title": "Left coronary flow after left main intervention",
+    "observation": "Inspect circumflex filling in the final right anterior oblique caudal recording.",
+    "src": "/clinical-examples/angio-varlamos-9.mp4",
+    "section": "pathological",
+    "source": "https://doi.org/10.1186/s13256-022-03677-0",
+    "sourceLabel": "Varlamos et al. · Additional file 9"
+  }
+]

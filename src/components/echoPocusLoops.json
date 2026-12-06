@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Normal parasternal long-axis · companion recording",
+    "observation": "Identify the aortic root, mitral valve and left ventricle.",
+    "src": "/clinical-examples/echo-pocus-01.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 01",
+    "section": "normal"
+  },
+  {
+    "title": "Normal parasternal short-axis · companion recording",
+    "observation": "Compare wall thickening around the ventricle.",
+    "src": "/clinical-examples/echo-pocus-02.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 02",
+    "section": "normal"
+  },
+  {
+    "title": "Normal apical four-chamber · companion recording",
+    "observation": "Compare chamber proportions and atrioventricular valve movement.",
+    "src": "/clinical-examples/echo-pocus-03.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 03",
+    "section": "normal"
+  },
+  {
+    "title": "Normal subcostal four-chamber · companion recording",
+    "observation": "Find the atrial septum and compare its orientation with the apical view.",
+    "src": "/clinical-examples/echo-pocus-04.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 04",
+    "section": "normal"
+  },
+  {
+    "title": "Hyperdynamic left ventricle · parasternal short-axis",
+    "observation": "Observe the pronounced reduction of cavity size in systole.",
+    "src": "/clinical-examples/echo-pocus-05.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 05",
+    "section": "pathological"
+  },
+  {
+    "title": "Hyperdynamic left ventricle · apical four-chamber",
+    "observation": "Compare inward wall motion with the normal apical recording.",
+    "src": "/clinical-examples/echo-pocus-06.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 06",
+    "section": "pathological"
+  },
+  {
+    "title": "Hyperdynamic left ventricle · subcostal four-chamber",
+    "observation": "Follow the change in left ventricular cavity size through the cycle.",
+    "src": "/clinical-examples/echo-pocus-07.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 07",
+    "section": "pathological"
+  },
+  {
+    "title": "Reduced systolic function · parasternal long-axis",
+    "observation": "Compare ventricular wall excursion with the normal long-axis recording.",
+    "src": "/clinical-examples/echo-pocus-08.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 08",
+    "section": "pathological"
+  },
+  {
+    "title": "Reduced systolic function · parasternal short-axis",
+    "observation": "Review inward motion and thickening around the circumference.",
+    "src": "/clinical-examples/echo-pocus-09.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 09",
+    "section": "pathological"
+  },
+  {
+    "title": "Reduced systolic function · apical four-chamber",
+    "observation": "Inspect global left ventricular contraction in the apical plane.",
+    "src": "/clinical-examples/echo-pocus-10.mp4",
+    "source": "https://doi.org/10.36660/abc.20260222",
+    "sourceLabel": "Alcantara et al. · Supplement 2, Video 10",
+    "section": "pathological"
+  }
+]

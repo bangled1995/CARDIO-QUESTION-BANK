@@ -235,12 +235,12 @@ export const CardiologyAngioMasterclassView: React.FC = () => {
       </div>
 
       {/* Section Content */}
-      {activeSection === 'anatomy-explorer' && <><CoronaryAnatomyExplorer /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-01.mp4', '/clinical-examples/angio-02.mp4', '/clinical-examples/angio-09.mp4', '/clinical-examples/angio-10.mp4']} /></>}
+      {activeSection === 'anatomy-explorer' && <><CoronaryAnatomyExplorer /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-01.mp4', '/clinical-examples/angio-02.mp4', '/clinical-examples/angio-nazir-4.mp4', '/clinical-examples/angio-nazir-5.mp4', '/clinical-examples/angio-09.mp4', '/clinical-examples/angio-10.mp4']} /></>}
 
       {activeSection === 'standard-projections' && <><AngioProjectionsGuide /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-01.mp4', '/clinical-examples/angio-02.mp4', '/clinical-examples/angio-05a.mp4', '/clinical-examples/angio-05b.mp4']} /></>}
 
       {activeSection === 'case-library' && <ClinicalMediaGallery group="Coronary angiograms" />}
-      {activeSection === 'lesion-interpretation' && <ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-04.mp4', '/clinical-examples/angio-06.mp4', '/clinical-examples/angio-08.mp4']} />}
+      {activeSection === 'lesion-interpretation' && <ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-04.mp4', '/clinical-examples/angio-06.mp4', '/clinical-examples/angio-08.mp4', '/clinical-examples/angio-nazir-2.mp4', '/clinical-examples/angio-nazir-3.mp4', '/clinical-examples/angio-7-36-s4.mp4']} />}
 
       {activeSection === 'case-library' && (
         <div className="space-y-5">
@@ -466,7 +466,7 @@ export const CardiologyAngioMasterclassView: React.FC = () => {
 
       {activeSection === 'ivus-oct' && <IvusOctLearningCentre />}
 
-      {activeSection === 'pci-revasc' && <><PciRevascularisationCentre /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-06.mp4']} /></>}
+      {activeSection === 'pci-revasc' && <><PciRevascularisationCentre /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-06.mp4', '/clinical-examples/angio-12-9-s2.mp4', '/clinical-examples/angio-12-9-s3.mp4', '/clinical-examples/angio-6-24-s1.mp4', '/clinical-examples/angio-6-24-s2.mp4']} /></>}
 
       {activeSection === 'question-bank' && <AngioQuestionBankView />}
 

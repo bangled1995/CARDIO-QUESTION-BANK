@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Parasternal long-axis",
+    "observation": "Trace the left ventricle, mitral valve and aortic root.",
+    "src": "/clinical-examples/echopedia-01.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:PLAXnormal_(CardioNetworks_ECHOpedia).webm",
+    "sourceLabel": "CardioNetworks ECHOpedia · Vdbilt",
+    "kind": "video",
+    "licenseVersion": "3.0",
+    "shareAlike": true,
+    "section": "normal"
+  },
+  {
+    "title": "Parasternal short-axis · papillary muscle level",
+    "observation": "Identify the papillary muscles and follow radial wall motion.",
+    "src": "/clinical-examples/echopedia-02.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:SAXPAP_normal_(CardioNetworks_ECHOpedia).webm",
+    "sourceLabel": "CardioNetworks ECHOpedia · Vdbilt",
+    "kind": "video",
+    "licenseVersion": "3.0",
+    "shareAlike": true,
+    "section": "normal"
+  },
+  {
+    "title": "Apical four-chamber",
+    "observation": "Identify all four chambers and both atrioventricular valves.",
+    "src": "/clinical-examples/echopedia-03.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:A4C_normal_(CardioNetworks_ECHOpedia).webm",
+    "sourceLabel": "CardioNetworks ECHOpedia · Vdbilt",
+    "kind": "video",
+    "licenseVersion": "3.0",
+    "shareAlike": true,
+    "section": "normal"
+  },
+  {
+    "title": "Subcostal four-chamber",
+    "observation": "Use the liver as the acoustic window and identify the atrial septum.",
+    "src": "/clinical-examples/echopedia-04.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Subcostal_normal_(CardioNetworks_ECHOpedia).webm",
+    "sourceLabel": "CardioNetworks ECHOpedia · Vdbilt",
+    "kind": "video",
+    "licenseVersion": "3.0",
+    "shareAlike": true,
+    "section": "normal"
+  }
+]

@@ -805,15 +805,14 @@ export function CardiologyEchoMasterclassView() {
       {activeSection === 'case-library' && <ClinicalMediaGallery group="Echo loops" />}
       {activeSection === 'standard-views' && (
         <ClinicalMediaGallery group="Echo loops" clips={[
-          '/clinical-examples/echo-01.mp4', '/clinical-examples/echo-02.mp4',
-          '/clinical-examples/echo-05.mp4', '/clinical-examples/echo-08.mp4',
-          '/clinical-examples/echo-10.mp4',
+          '/clinical-examples/echopedia-01.webm', '/clinical-examples/echopedia-02.webm',
+          '/clinical-examples/echopedia-03.webm', '/clinical-examples/echopedia-04.webm',
         ]} />
       )}
       {activeSection === 'doppler-interpretation' && (
         <ClinicalMediaGallery group="Echo loops" clips={[
           '/clinical-examples/echo-03.mp4', '/clinical-examples/echo-10.mp4',
-          '/clinical-examples/echo-14.mp4',
+          '/clinical-examples/echo-14.mp4', '/clinical-examples/echo-pseudoaneurysm-3.mp4',
         ]} />
       )}
 
