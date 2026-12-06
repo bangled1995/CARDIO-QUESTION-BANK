@@ -103,7 +103,7 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       "A 56-year-old woman has persistent exertional dyspnoea six months after an acute pulmonary embolism. Review the resting echo loop. Alongside a complete right-heart echocardiographic assessment, what is the first-line screening investigation for chronic thromboembolic pulmonary hypertension?",
     options: [
       'Stop anticoagulation immediately because normal resting PSAX rules out chronic thromboembolic disease',
-      'Ventilation–perfusion (V/Q) lung scintigraphy combined with complete resting/stress right-heart echocardiographic assessment and referral to a PH/CTEPH centre if mismatched defects are present',
+      'Ventilation–perfusion (V/Q) lung scintigraphy, with referral to a PH/CTEPH centre if mismatched perfusion defects are identified',
       'High-dose dobutamine stress echocardiography to assess inferior wall viability',
       'Coronary artery calcium scoring alone',
       '24-hour Holter ECG monitoring as the sole follow-up test',
@@ -111,7 +111,7 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     correctIndex: 1,
     optionExplanations: [
       'Incorrect: Normal resting mid-LV PSAX geometry never excludes early CTEPH or chronic thromboembolic pulmonary disease (CTEPD) without resting PH.',
-      'Correct: Per 2022 ESC/ERS PH Guidelines, V/Q scintigraphy is the first-line screening test for CTEPH (sensitivity ~96–97%, superior to routine CTPA for distal segmental webs) and should be paired with full right-heart TTE and exercise haemodynamic evaluation when exertional dyspnoea persists.',
+      'Correct: Per 2022 ESC/ERS PH Guidelines, V/Q scintigraphy is the first-line screening test for CTEPH (sensitivity ~96–97%, superior to routine CTPA for distal segmental webs) and complements a complete resting right-heart TTE. Additional exercise testing depends on the clinical findings.',
       'Incorrect: Dobutamine stress echo evaluates ischaemia/viability or classical LF-LG AS, not CTEPH screening.',
       'Incorrect: Coronary calcium scoring does not evaluate pulmonary vascular perfusion defects.',
       'Incorrect: Arrhythmia monitoring does not investigate persistent post-PE pulmonary vascular obstruction.',
