@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCardiology } from '../context/CardiologyContext';
 import type { CardiologyModuleId, CardiologyPracticeBankKey } from '../types/cardiology';
+import { ClinicalMediaGallery } from './ClinicalMediaGallery';
 
 export interface VisualCaseModalityCard {
   moduleId: CardiologyModuleId;
@@ -117,12 +118,14 @@ export const CardiologyVisualCasesHub: React.FC = () => {
           Visual Cases
         </h1>
         <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-          Open an interactive viewer or learning laboratory for each cardiology modality, or jump
-          directly into its corresponding practice bank.
+          View clinical recordings below or jump to the{' '}
+          <a href="#visual-case-modules" className="underline">viewers and practice banks</a>.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <ClinicalMediaGallery />
+
+      <div id="visual-case-modules" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {VISUAL_CASE_MODALITIES.map((mod) => {
           const Icon = mod.icon;
           const bankCount = getBankCount(mod.bankKey);
