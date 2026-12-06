@@ -1,5 +1,6 @@
 import type { CardiologyGuidelineRecord } from '../types/cardiology.ts';
 import { PHASE6_ADDITIONAL_GUIDELINES } from './cardiologyGuidelinesPhase6Expansion.ts';
+import { RECENT_GUIDELINES } from './cardiologyCurrentGuidelines.ts';
 
 export const CARDIOLOGY_GUIDELINES_VERIFIED_DATE = '2026-11-29';
 
@@ -9,6 +10,7 @@ export const CARDIOLOGY_GUIDELINES_VERIFIED_DATE = '2026-11-29';
  * Superseded documents are explicitly marked so obsolete guidance is never presented as current standard.
  */
 export const CARDIOLOGY_GUIDELINES_REGISTRY: readonly CardiologyGuidelineRecord[] = [
+  ...RECENT_GUIDELINES,
   {
     id: 'esc-2023-acs',
     title: '2023 ESC Guidelines for the management of acute coronary syndromes',
@@ -103,6 +105,7 @@ export const CARDIOLOGY_GUIDELINES_REGISTRY: readonly CardiologyGuidelineRecord[
     importantExceptions:
       'SGLT2i eGFR thresholds and volume/potassium monitoring apply; verify current renal and hypotension contraindications before uptitration.',
     superseded: false,
+    supersededById: 'esc-2026-hf',
     verificationStatus: 'verified',
     dateLastVerified: CARDIOLOGY_GUIDELINES_VERIFIED_DATE,
   },
@@ -445,6 +448,7 @@ export const CARDIOLOGY_GUIDELINES_REGISTRY: readonly CardiologyGuidelineRecord[
     importantExceptions:
       'Distinguish formal 2018 guideline thresholds from subsequent ACC Expert Consensus Decision Pathways.',
     superseded: false,
+    supersededById: 'acc-aha-2026-dyslipidemia',
     verificationStatus: 'verified',
     dateLastVerified: CARDIOLOGY_GUIDELINES_VERIFIED_DATE,
   },
@@ -1330,7 +1334,11 @@ export const CARDIOLOGY_GUIDELINES_REGISTRY: readonly CardiologyGuidelineRecord[
     verificationStatus: 'verified',
     dateLastVerified: '2026-12-02',
   },
-  ...PHASE6_ADDITIONAL_GUIDELINES,
+  ...PHASE6_ADDITIONAL_GUIDELINES.map((guideline) => {
+    if (guideline.id === 'esc-2021-hf') return { ...guideline, supersededById: 'esc-2026-hf' };
+    if (guideline.id === 'aha-acc-2024-perioperative') return { ...guideline, supersededById: 'aha-acc-2026-perioperative' };
+    return guideline;
+  }),
 ];
 
 export const CARDIOLOGY_GUIDELINE_BY_ID: Record<string, CardiologyGuidelineRecord> =

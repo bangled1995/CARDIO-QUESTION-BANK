@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import echopediaLoops from './echopediaLoops.json';
 import echoSupplementLoops from './echoSupplementLoops.json';
 import echoPocusLoops from './echoPocusLoops.json';
@@ -23,7 +24,7 @@ function clinicalClip(
   observation: string,
   doi: string,
   sourceLabel: string,
-  licenseVersion: '2.0' | '3.0' = '2.0',
+  licenseVersion: NonNullable<ClinicalMedia['licenseVersion']> = '2.0',
   section: ClinicalMedia['section'] = 'pathological'
 ): ClinicalMedia {
   return {
@@ -41,6 +42,11 @@ const NORMAL_CORONARY_VIEWS = [
   { artery: 'Left anterior descending artery (LAD)', recording: 'normal-left-coronary', anatomy: 'Follow the branch that descends toward the apex. Look for diagonal branches heading laterally and septal branches heading toward the septum.' },
   { artery: 'Left circumflex artery (LCx)', recording: 'normal-left-coronary', anatomy: 'Follow the branch that turns into the left atrioventricular groove. Identify the obtuse marginal branches heading down the lateral wall.' },
 ];
+const ECHO_CASE_LINKS: Record<string, { id: string; title: string }> = {
+  '/clinical-examples/echo-05.mp4': { id: 'echo-heart-failure', title: 'Heart failure' },
+  '/clinical-examples/echo-lv-thrombus.mp4': { id: 'echo-lv-thrombus', title: 'LV thrombus' },
+  '/clinical-examples/echo-16.mp4': { id: 'echo-endocarditis', title: 'Infective endocarditis' },
+};
 export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }[] = [
   {
     title: 'Echo loops',
@@ -101,6 +107,30 @@ export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }
         section: clip.section === 'normal' ? 'normal' : 'pathological',
         licenseStatement: 'https://journals.cardiol.br/en/article/positioning-statement-on-the-use-of-point-of-care-ultrasound-in-cardiovascular-medicine-2026/',
       })),
+      {
+        title: 'Aortic regurgitation · colour Doppler',
+        observation: 'In the parasternal long-axis view, follow the diastolic jet from the aortic valve back into the left ventricular outflow tract. The source describes mild regurgitation. Confirm severity with additional Doppler views and measurements.',
+        src: '/clinical-examples/echo-ar.webm',
+        source: 'https://commons.wikimedia.org/wiki/File:30_Aortic_dissection_E00244_(CardioNetworks_ECHOpedia).webm',
+        sourceLabel: 'CardioNetworks ECHOpedia · Secretariat',
+        kind: 'video',
+        licenseVersion: '3.0',
+        shareAlike: true,
+        section: 'pathological',
+      },
+      {
+        title: 'Mitral regurgitation · colour Doppler',
+        observation: 'Look for systolic flow from the left ventricle into the left atrium through the mitral valve. The source describes severe regurgitation in a case of prosthetic aortic valve infection. Jet direction and colour area alone cannot establish severity.',
+        src: '/clinical-examples/echo-mr.webm',
+        source: 'https://commons.wikimedia.org/wiki/File:Abscess_of_aortic_valve_prosthesis_E00845_(CardioNetworks_ECHOpedia).webm',
+        sourceLabel: 'CardioNetworks ECHOpedia · Secretariat',
+        kind: 'video',
+        licenseVersion: '3.0',
+        shareAlike: true,
+        section: 'pathological',
+      },
+      clinicalClip('echo-pr', 'Pulmonary regurgitation in carcinoid heart disease', 'In the short-axis view, track the diastolic jet from the pulmonary artery back into the right ventricular outflow tract. The authors report severe pulmonary regurgitation.', '10.1186/1476-7120-8-37', 'Aggeli et al. · Additional file 5'),
+      clinicalClip('echo-lv-thrombus', 'Left ventricular apical thrombus in severe systolic heart failure', 'Look near the apex for a discrete echogenic mass adjacent to the endocardium. The case also shows poor global left ventricular contraction. Compare more than one view to distinguish a thrombus from trabeculation or artefact.', '10.7759/cureus.78742', 'Chaaban et al. · Video 1 (timestamp removed)', '4.0'),
     ],
   },
   {
@@ -177,11 +207,12 @@ export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }
 ];
 
 export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?: string[] } = {}) {
+  const headingId = useId();
   const groups = group ? CLINICAL_MEDIA_GROUPS.filter(({ title }) => title === group) : CLINICAL_MEDIA_GROUPS;
   return (
-    <section aria-labelledby="clinical-media-heading" className="space-y-5">
+    <section aria-labelledby={headingId} className="space-y-5">
       <header>
-        <h2 id="clinical-media-heading" className="text-lg font-bold text-[#0B1F3A] dark:text-white">
+        <h2 id={headingId} className="text-lg font-bold text-[#0B1F3A] dark:text-white">
           Clinical recordings
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-300">
@@ -201,6 +232,13 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
         return (
           <section key={title} aria-label={title} className="space-y-2">
             <h3 className="text-sm font-semibold text-[#0B1F3A] dark:text-white">{title}</h3>
+            {title === 'Echo loops' && !clips && (
+              <nav aria-label="Featured echo findings" className="flex flex-wrap gap-x-4 gap-y-2 py-2 text-sm">
+                {Object.values(ECHO_CASE_LINKS).map(({ id, title: caseTitle }) => (
+                  <a key={id} href={`#${id}`} className="font-medium underline underline-offset-2">{caseTitle}</a>
+                ))}
+              </nav>
+            )}
             {sections.filter((section) => section.examples.length).map((section) => (
               <div key={section.label} className="space-y-2">
                 {section.label && <h4 className="text-sm font-semibold text-[#0B1F3A] dark:text-white">{section.label} ({section.examples.length})</h4>}
@@ -218,12 +256,12 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
                   {section.examples.map((example) => (
                     <figure
                       key={example.src}
-                      id={section.label === 'Normal loops' && example.src === '/clinical-examples/angio-nazir-4.mp4'
+                      id={clips ? undefined : section.label === 'Normal loops' && example.src === '/clinical-examples/angio-nazir-4.mp4'
                         ? 'normal-right-coronary'
                         : section.label === 'Normal loops' && example.src === '/clinical-examples/angio-nazir-5.mp4'
                           ? 'normal-left-coronary'
-                          : undefined}
-                      className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1B30]"
+                          : ECHO_CASE_LINKS[example.src]?.id}
+                      className="scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1B30]"
                     >
                       {example.kind === 'video' ? (
                         <video

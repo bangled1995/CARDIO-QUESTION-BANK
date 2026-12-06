@@ -9,7 +9,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useCardiology } from '../context/CardiologyContext';
-import { CARDIOLOGY_GUIDELINES_REGISTRY } from '../data/cardiologyGuidelinesRegistry';
+import { CARDIOLOGY_GUIDELINES_REGISTRY, CARDIOLOGY_GUIDELINE_BY_ID } from '../data/cardiologyGuidelinesRegistry';
 import { CARDIOLOGY_GUIDELINE_COMPARISONS } from '../data/cardiologyGuidelineComparisons';
 import { CARDIOLOGY_TRIALS_REGISTRY } from '../data/cardiologyTrialsRegistry';
 import { CLASSIFICATION_NON_INTERCHANGEABILITY_NOTE } from '../utils/evidenceGovernance';
@@ -17,6 +17,8 @@ import { TrialStatisticsLabView } from './evidence/TrialStatisticsLabView';
 import { EchoCalculationLaboratory } from './echo/EchoCalculationLaboratory';
 import { CoronaryPhysiologyLab } from './angio/CoronaryPhysiologyLab';
 import { HaemodynamicCardiacOutputPhLab } from './haemodynamics/HaemodynamicCardiacOutputPhLab';
+import { GuidelineTopicComparison } from './evidence/GuidelineTopicComparison';
+import type { CardiologyGuidelineRecord } from '../types/cardiology';
 
 export type EvidenceHubTab = 'guidelines' | 'comparisons' | 'trials' | 'calculators';
 type CalculatorGroup =
@@ -39,9 +41,7 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
 
   // Guidelines filters
   const [guidelineQuery, setGuidelineQuery] = useState('');
-  const [regionFilter, setRegionFilter] = useState<
-    'ALL' | 'European' | 'American' | 'Joint International'
-  >('ALL');
+  const [regionFilter, setRegionFilter] = useState<'ALL' | CardiologyGuidelineRecord['region']>('ALL');
   const [showSuperseded, setShowSuperseded] = useState(false);
 
   // Comparisons filter
@@ -53,7 +53,7 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
   const filteredGuidelines = useMemo(() => {
     const q = guidelineQuery.trim().toLowerCase();
     return CARDIOLOGY_GUIDELINES_REGISTRY.filter((g) => {
-      if (!showSuperseded && g.superseded) return false;
+      if (!showSuperseded && (g.superseded || g.supersededById)) return false;
       if (regionFilter !== 'ALL' && g.region !== regionFilter) return false;
       if (!q) return true;
       return (
@@ -98,12 +98,12 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
     {
       id: 'guidelines',
       label: 'Guidelines',
-      count: `${CARDIOLOGY_GUIDELINES_REGISTRY.filter((g) => !g.superseded).length}`,
+      count: `${CARDIOLOGY_GUIDELINES_REGISTRY.filter((g) => !g.superseded && !g.supersededById).length}`,
       icon: FileText,
     },
     {
       id: 'comparisons',
-      label: 'ESC vs ACC/AHA',
+      label: 'Guideline Comparisons',
       count: `${CARDIOLOGY_GUIDELINE_COMPARISONS.length}`,
       icon: Scale,
     },
@@ -129,8 +129,7 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
             Evidence
           </h1>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-            Search current ESC and ACC/AHA guidelines, side-by-side guideline comparisons, landmark
-            cardiology trials, and working clinical calculators.
+            Search European, American, Malaysian and joint international guidance. Compare documents by topic and explore landmark trials and calculators.
           </p>
         </div>
 
@@ -204,7 +203,7 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
                 value={regionFilter}
                 onChange={(e) =>
                   setRegionFilter(
-                    e.target.value as 'ALL' | 'European' | 'American' | 'Joint International'
+                    e.target.value as typeof regionFilter
                   )
                 }
                 className="min-h-[40px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1B30] text-xs"
@@ -212,6 +211,7 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
                 <option value="ALL">All regions</option>
                 <option value="European">European (ESC / EACVI / EHRA)</option>
                 <option value="American">American (ACC / AHA / ASE)</option>
+                <option value="Malaysian">Malaysian (MOH / NHAM)</option>
                 <option value="Joint International">Joint international</option>
               </select>
 
@@ -241,7 +241,7 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                       {g.organization} · {g.publicationYear} · {g.region}
-                      {g.superseded ? ' · Superseded' : ''}
+                      {g.superseded || g.supersededById ? ' · Superseded' : ''}
                     </p>
                     <h2 className="mt-0.5 text-sm font-bold text-[#0B1F3A] dark:text-white leading-snug">
                       {g.title}
@@ -276,6 +276,8 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
       {/* ESC vs ACC/AHA COMPARISONS */}
       {activeTab === 'comparisons' && (
         <div className="space-y-4">
+          <GuidelineTopicComparison />
+          <h2 className="font-semibold">Focused ESC and ACC/AHA comparisons</h2>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search
@@ -310,6 +312,10 @@ export const CardiologyEvidenceHub: React.FC<CardiologyEvidenceHubProps> = ({
                   <h2 className="font-display text-base font-bold text-[#0B1F3A] dark:text-white">
                     {item.topicTitle}
                   </h2>
+                  {[item.escGuidelineId, item.accAhaGuidelineId].some((id) => {
+                    const guideline = CARDIOLOGY_GUIDELINE_BY_ID[id];
+                    return guideline?.superseded || guideline?.supersededById;
+                  }) && <p className="mt-1 text-xs font-medium text-amber-800 dark:text-amber-300">Historical comparison. Consult the newer edition above for current guidance.</p>}
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {item.categories.join(' · ')}
                   </p>

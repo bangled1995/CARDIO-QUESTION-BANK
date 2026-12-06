@@ -810,10 +810,39 @@ export function CardiologyEchoMasterclassView() {
         ]} />
       )}
       {activeSection === 'doppler-interpretation' && (
-        <ClinicalMediaGallery group="Echo loops" clips={[
-          '/clinical-examples/echo-03.mp4', '/clinical-examples/echo-10.mp4',
-          '/clinical-examples/echo-14.mp4', '/clinical-examples/echo-pseudoaneurysm-3.mp4',
-        ]} />
+        <div className="space-y-6">
+          <section aria-labelledby="normal-valve-doppler" className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0D1B30]">
+            <h2 id="normal-valve-doppler" className="font-semibold">Normal valve Doppler</h2>
+            <details>
+              <summary className="cursor-pointer font-medium">Play normal aortic, mitral and tricuspid colour Doppler</summary>
+              <iframe
+                className="mt-3 aspect-video w-full max-w-2xl rounded-lg bg-black"
+                title="Normal adult echocardiography and colour Doppler"
+                src="https://www.youtube-nocookie.com/embed/uHfSV49MmDw"
+                loading="lazy"
+                allowFullScreen
+              />
+              <a href="https://www.youtube.com/watch?v=uHfSV49MmDw" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm underline">Open original recording · Ultrasound videos</a>
+            </details>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-600 dark:text-slate-300">
+              <li>Mitral and tricuspid valves. Follow forward flow from the atrium to the ventricle during diastole.</li>
+              <li>Aortic valve. Follow flow from the left ventricular outflow tract into the aorta during systole. Check for reverse flow during diastole.</li>
+              <li>Use the colour map and the cardiac cycle to identify flow direction. Compare the example with the pathological recordings below.</li>
+            </ul>
+          </section>
+          <h2 className="font-semibold">Pathological valve Doppler</h2>
+          <ClinicalMediaGallery group="Echo loops" clips={[
+            '/clinical-examples/echo-ar.webm', '/clinical-examples/echo-mr.webm',
+            '/clinical-examples/echo-13.mp4', '/clinical-examples/echo-pr.mp4',
+          ]} />
+          <details>
+            <summary className="cursor-pointer font-medium">Other Doppler teaching recordings</summary>
+            <ClinicalMediaGallery group="Echo loops" clips={[
+              '/clinical-examples/echo-03.mp4', '/clinical-examples/echo-10.mp4',
+              '/clinical-examples/echo-14.mp4', '/clinical-examples/echo-pseudoaneurysm-3.mp4',
+            ]} />
+          </details>
+        </div>
       )}
 
       {/* SECTION 3B: PHASE 4D ECHO QUESTION BANK */}

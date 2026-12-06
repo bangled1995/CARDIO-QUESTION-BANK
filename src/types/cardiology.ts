@@ -400,7 +400,7 @@ export interface CardiologyGuidelineRecord {
   id: string;
   title: string;
   organization: string;
-  region: 'European' | 'American' | 'Joint International';
+  region: 'European' | 'American' | 'Malaysian' | 'Joint International';
   documentType:
     | 'Clinical Practice Guideline'
     | 'Focused Update'

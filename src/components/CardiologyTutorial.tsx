@@ -39,7 +39,7 @@ const steps: { title: string; module: CardiologyModuleId; intro: string; items: 
     title: 'Evidence', module: 'evidence-masterclass', intro: 'Use the evidence section when a rationale raises a question about a recommendation.',
     items: [
       { label: 'Guidelines', detail: 'Find a guideline by topic and open the source for the full recommendation.' },
-      { label: 'ESC vs ACC/AHA', detail: 'Compare recommendations and check which patient population each applies to.' },
+      { label: 'Guideline Comparisons', detail: 'Choose a topic to compare European, American, Malaysian and joint guidance, including which patients each document applies to.' },
       { label: 'Landmark Trials', detail: 'Check who was studied, what was compared and which outcomes were measured.' },
       { label: 'Calculators', detail: 'Practise the calculations used in trials, echo, coronary physiology and haemodynamics.' },
     ],

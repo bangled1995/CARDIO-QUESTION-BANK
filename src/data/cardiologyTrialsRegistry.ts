@@ -2,6 +2,7 @@ import type { CardiologyStudyDesign, CardiologyTrialRecord } from '../types/card
 import { CARDIOLOGY_GUIDELINES_VERIFIED_DATE } from './cardiologyGuidelinesRegistry.ts';
 import { CARDIOLOGY_TRIALS_PHASE6_PART_1 } from './cardiologyTrialsPhase6Part1.ts';
 import { CARDIOLOGY_TRIALS_PHASE6_PART_2 } from './cardiologyTrialsPhase6Part2.ts';
+import { RECENT_TRIALS } from './cardiologyCurrentTrials.ts';
 
 const PRIOR_STUDY_DESIGN_MAP: Record<string, CardiologyStudyDesign> = {
   'study-ce-marc': 'Diagnostic Accuracy Study',
@@ -1631,6 +1632,7 @@ const BASE_CARDIOLOGY_TRIALS_REGISTRY: readonly CardiologyTrialRecord[] = [
 ];
 
 export const CARDIOLOGY_TRIALS_REGISTRY: readonly CardiologyTrialRecord[] = [
+  ...RECENT_TRIALS,
   ...BASE_CARDIOLOGY_TRIALS_REGISTRY.map((t) => ({
     ...t,
     studyDesign: t.studyDesign ?? PRIOR_STUDY_DESIGN_MAP[t.id] ?? ('RCT (Superiority)' as CardiologyStudyDesign),
