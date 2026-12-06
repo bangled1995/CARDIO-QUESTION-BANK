@@ -1,0 +1,8 @@
+{
+  "name": "Cardiology",
+  "description": "Cardiology Masterclass — Advanced Cardiology Training | ESC · ACC · AHA Board Review for EECC and cardiovascular board preparation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

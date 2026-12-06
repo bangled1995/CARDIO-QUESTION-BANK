@@ -1,0 +1,1299 @@
+CARDIOLOGY MASTERCLASS — PHASE 5B: CARDIAC MAGNETIC RESONANCE MASTERCLASS
+
+Proceed with Phase 5B only.
+
+The existing Cardiology Masterclass application has completed Phases 1–5A, with 200 reported passing automated verification checks across 11 verification suites.
+
+Develop a comprehensive Cardiac Magnetic Resonance (CMR) Masterclass module for postgraduate cardiology trainees.
+
+Reuse existing application infrastructure, clinical media viewers, specialist governance, protected streaming, calculation engines, question-bank architecture and administrative workflows.
+
+Do not rebuild the application.
+
+1. PRIMARY OBJECTIVE
+
+Create a specialist-level CMR learning environment suitable for:
+
+* European Exam in Core Cardiology (EECC).
+* Cardiology fellowship examinations.
+* EACVI CMR educational assessments.
+* SCMR educational assessments.
+* American cardiovascular disease board-style examinations.
+* Advanced multimodality cardiovascular imaging training.
+
+The final CMR curriculum target is 75 original questions.
+
+For Phase 5B, implement the learning infrastructure, interactive viewer, deterministic calculation laboratory, up to 15 authentic clinical cases and an initial 30-item question pilot.
+
+Do not generate the remaining 45 questions.
+
+2. APPLICATION ISOLATION
+
+Preserve the dedicated Cardiology Firestore database:
+
+ai-studio-cardiology-1285fbc8-2fc8-46d6-a8f5-d710ed248cdb
+
+Preserve:
+
+* cardio_* Firestore namespaces.
+* cm_* browser storage namespaces.
+* Existing Google/Firebase authentication.
+* Existing administrator roles.
+* General cardiology question-bank infrastructure.
+* All 20 authentic ECG recordings.
+* All 60 ECG question items.
+* All 19 authentic echocardiography cases.
+* All 20 echo cine loops.
+* All 60 echo question items.
+* All 10 authentic coronary angiography cases.
+* All 12 angiography media assets.
+* All 30 angiography question items.
+* Existing 45 guideline registry entries.
+* Existing 38 landmark trial registry entries.
+* Existing 17 guideline comparisons.
+* Existing examination centres and adaptive learning.
+* Existing clinical calculation engines.
+* Existing specialist governance.
+
+Never access or modify Nephrology Masterclass.
+
+Do not enable paid billing.
+
+Do not require GEMINI_API_KEY for standard CMR learning, calculations or question practice.
+
+Do not automatically publish clinical content.
+
+Preserve the documented Firebase Starter Tier IAM limitations.
+
+3. CMR MASTERCLASS NAVIGATION
+
+Create a dedicated navigation entry:
+
+Cardiac MRI Masterclass
+
+Include ten sections:
+
+1. CMR Learning Centre.
+2. Standard Imaging Planes and Sequences.
+3. CMR Clinical Case Library.
+4. Interactive CMR Interpretation.
+5. Ventricular Quantification Laboratory.
+6. Tissue Characterisation and Mapping.
+7. Late Gadolinium Enhancement and Viability.
+8. Stress Perfusion and Advanced CMR.
+9. CMR Question Bank.
+10. Performance and Readiness Dashboard.
+
+Display honest empty states whenever clinical media or published questions are unavailable.
+
+4. CMR PHYSICS AND SEQUENCE CURRICULUM
+
+Develop educational modules covering:
+
+* Basic magnetic resonance principles.
+* T1 and T2 relaxation.
+* Proton density.
+* Magnetic field strength.
+* Signal intensity and contrast.
+* ECG gating.
+* Respiratory motion compensation.
+* Breath-holding.
+* Spatial and temporal resolution.
+* Signal-to-noise ratio.
+* Partial volume effects.
+* Common CMR artefacts.
+
+Teach the clinical applications of:
+
+* Balanced steady-state free precession cine imaging.
+* Spoiled gradient echo imaging.
+* Black-blood imaging.
+* T2-weighted imaging.
+* STIR imaging.
+* First-pass perfusion.
+* Early gadolinium enhancement.
+* Late gadolinium enhancement.
+* Phase-sensitive inversion recovery.
+* Native T1 mapping.
+* Post-contrast T1 mapping.
+* T2 mapping.
+* T2* mapping.
+* Phase-contrast velocity mapping.
+* Myocardial tagging and feature tracking.
+
+For each sequence explain:
+
+* What it measures.
+* Expected image appearance.
+* Principal clinical indications.
+* Important limitations.
+* Common interpretation errors.
+* Relevant artefacts.
+
+Do not fabricate clinical MRI images.
+
+5. STANDARD CMR IMAGING PLANES
+
+Develop an interactive anatomical orientation guide covering:
+
+* Two-chamber long-axis view.
+* Three-chamber long-axis view.
+* Four-chamber long-axis view.
+* Short-axis basal slice.
+* Short-axis mid-ventricular slice.
+* Short-axis apical slice.
+* Complete short-axis ventricular stack.
+* LV outflow tract view.
+* RV outflow tract view.
+* RV-focused views.
+* Aortic imaging planes.
+* Pulmonary artery imaging planes.
+* Phase-contrast flow acquisition planes.
+
+Use original educational SVG diagrams where appropriate.
+
+Label all diagrams:
+
+SCHEMATIC CMR ANATOMY — NOT A CLINICAL MRI SCAN.
+
+Explain slice orientation, anatomical landmarks, basal slice selection, apical coverage and through-plane motion.
+
+Do not represent schematic diagrams as actual patient imaging.
+
+6. INTERACTIVE CMR VIEWER
+
+Create:
+
+src/components/cmr/InteractiveCmrViewer.tsx
+
+Reuse the existing echo and angiography media infrastructure where practical.
+
+Support:
+
+* MP4 cine loops.
+* WebM cine loops.
+* PNG images.
+* JPEG images.
+* Verified indexed image sequences.
+* Ordered short-axis image stacks.
+
+Implement:
+
+* Play and pause.
+* Continuous cine looping.
+* Restart.
+* Playback speed adjustment.
+* Frame stepping where verified.
+* Slice navigation.
+* Scroll-wheel slice selection.
+* Touch-friendly slice navigation.
+* Zoom.
+* Pan.
+* Full-screen mode.
+* Reversible brightness and contrast adjustment.
+* Grayscale inversion where appropriate.
+* Side-by-side image comparison.
+* Four-panel comparison.
+* Sequence switching.
+* Original image reset.
+
+Distinguish:
+
+* Cine cardiac-cycle frames.
+* Anatomical slice positions.
+* Different imaging sequences.
+* Different acquisition times.
+
+Do not treat different anatomical slices as consecutive cardiac-cycle frames.
+
+Only synchronise sequences or cardiac phases when verified timing metadata supports synchronisation.
+
+Do not claim native DICOM, NIfTI or raw MRI rendering unless genuinely implemented and tested.
+
+If unsupported, provide an explicit conversion and import workflow.
+
+7. MULTIPARAMETRIC CMR COMPARISON
+
+Allow side-by-side review of:
+
+* Cine imaging.
+* T2-weighted imaging.
+* Native T1 maps.
+* T2 maps.
+* First-pass perfusion.
+* Late gadolinium enhancement.
+
+Only label images as originating from the same patient when source documentation confirms this.
+
+Do not imply spatial registration between sequences unless verified.
+
+Do not fabricate missing imaging sequences.
+
+Allow users to inspect individual sequences independently.
+
+Do not derive quantitative tissue values from colour-map appearance without verified numerical calibration.
+
+8. AUTHENTIC CLINICAL CMR MEDIA PILOT
+
+Target up to 15 authentic clinical CMR cases.
+
+Potential sources include:
+
+* Open-access peer-reviewed CMR case reports.
+* PubMed Central supplementary clinical imaging.
+* Appropriately licensed Wikimedia Commons clinical CMR media.
+* Official open educational resources.
+* The Automated Cardiac Diagnosis Challenge dataset.
+* Other appropriately licensed CMR research datasets.
+
+Verify exact dataset terms before downloading.
+
+Do not assume that public availability, research access or open-access publication automatically permits redistribution within an educational web application.
+
+For every imported asset verify:
+
+* Original source URL.
+* Publication title.
+* Author attribution.
+* DOI where available.
+* Exact licence.
+* Licence URL.
+* Educational-use permission.
+* Redistribution permission.
+* Modification permission.
+* ShareAlike obligations.
+* De-identification.
+* Imaging sequence.
+* Imaging plane.
+* Source-confirmed clinical findings.
+* Same-patient linkage.
+* Media checksum.
+* Original and derivative file sizes.
+* Calibration availability.
+
+Do not bypass registration or restricted dataset access.
+
+Do not scrape commercial question banks or copyrighted teaching platforms.
+
+If appropriate media cannot be legally imported, implement the infrastructure and report the actual available count.
+
+Never fabricate clinical media.
+
+9. TARGET CLINICAL CASE DISTRIBUTION
+
+Where authentic licensed media are available, target:
+
+* Normal cardiac anatomy and ventricular function: 2 cases.
+* Ischaemic scar and myocardial infarction: 3 cases.
+* Myocarditis: 2 cases.
+* Hypertrophic cardiomyopathy: 2 cases.
+* Dilated cardiomyopathy: 2 cases.
+* Cardiac amyloidosis: 1 case.
+* Cardiac sarcoidosis or another inflammatory cardiomyopathy: 1 case.
+* Arrhythmogenic cardiomyopathy: 1 case.
+* Pericardial or other structural disease: 1 case.
+
+Total target: 15 cases.
+
+Do not force unsupported diagnostic categories.
+
+Do not infer a definitive clinical diagnosis solely from an isolated image or enhancement pattern.
+
+Keep source-reported diagnoses distinct from specialist-confirmed interpretations.
+
+10. MEDIA STORAGE AND PROTECTED STREAMING
+
+Use a protected repository directory:
+
+server/private-cmr-assets/
+
+Create:
+
+server/private-cmr-assets/cmr_pilot_manifest.json
+
+Use opaque asset identifiers.
+
+Retain:
+
+* Original source checksum where available.
+* Converted asset checksum.
+* Original dimensions.
+* Converted dimensions.
+* Frame count.
+* Frame timing.
+* Slice order.
+* Imaging sequence.
+* Calibration metadata.
+* Provenance.
+* Licence.
+* Storage persistence classification.
+
+Target a maximum additional media footprint of 50 MB.
+
+Use clinically appropriate compression without materially compromising diagnostic features.
+
+Preserve original spatial and temporal relationships.
+
+Document any conversion, resizing, cropping or compression.
+
+Reuse authenticated streaming tickets and HTTP Range support.
+
+Do not embed clinical media in frontend bundles.
+
+Do not store large image binaries in Firestore.
+
+Do not represent ephemeral runtime storage as durable storage.
+
+11. CMR CASE SCHEMA
+
+Create protected clinical case documents:
+
+cardio_cmr_cases
+
+Create answer-free learner projections:
+
+cardio_cmr_learner_cases
+
+Include:
+
+* Permanent case ID.
+* Opaque media identifiers.
+* Clinical context.
+* Imaging sequences.
+* Imaging planes.
+* Anatomical slice positions.
+* Cardiac-cycle information.
+* Field strength where known.
+* Spatial calibration.
+* Temporal calibration.
+* Slice thickness.
+* Slice spacing.
+* Source findings.
+* Specialist interpretation.
+* Reference measurements.
+* Reference contours.
+* Reference annotations.
+* Source provenance.
+* Licence.
+* De-identification status.
+* Technical validation.
+* Specialist review status.
+* Publication status.
+* Examination eligibility.
+* Version.
+* Approval history.
+
+Never expose protected reference measurements or diagnostic metadata through learner projections before submission.
+
+12. CMR CONTOUR AND ANNOTATION TOOLS
+
+Implement:
+
+* Point markers.
+* Distance measurements.
+* Polygon tracing.
+* Freehand tracing.
+* Area measurements.
+* Endocardial contours.
+* Epicardial contours.
+* Region-of-interest selection.
+* Myocardial segment labels.
+* Late gadolinium enhancement markers.
+* Oedema markers.
+* Perfusion defect markers.
+* End-diastolic frame markers.
+* End-systolic frame markers.
+* Slice-specific annotations.
+
+Store overlays in original image coordinates.
+
+Preserve measurement accuracy during zoom, pan and viewport resizing.
+
+Hide specialist reference contours and diagnostic annotations before examination submission.
+
+Do not automatically generate clinical contours.
+
+13. CLINICAL CALIBRATION SAFEGUARDS
+
+Require verified calibration before quantitative measurements.
+
+For spatial measurements require:
+
+* Valid physical pixel spacing.
+* Correct measurement units.
+* Appropriate source metadata.
+* Verified image dimensions.
+* Correct transformation between source and displayed images.
+
+For ventricular volumetry additionally require:
+
+* Verified anatomical slice order.
+* Slice thickness.
+* Inter-slice spacing.
+* Appropriate basal and apical coverage.
+* Consistent cardiac-cycle phase.
+* Validated contour methodology.
+
+For quantitative flow require:
+
+* Appropriate velocity encoding.
+* Verified temporal resolution.
+* Valid numerical velocity data.
+* Valid cross-sectional area calibration.
+
+For tissue mapping require actual numerical map values or source-verified reference measurements.
+
+Never infer T1, T2 or T2* values from arbitrary display colours.
+
+Display:
+
+CLINICAL CALIBRATION UNAVAILABLE — QUALITATIVE INTERPRETATION ONLY.
+
+Block unsupported quantitative clinical measurements.
+
+14. VENTRICULAR QUANTIFICATION LABORATORY
+
+Create:
+
+src/utils/cmrCalculations.ts
+
+Implement deterministic calculations for:
+
+* LV end-diastolic volume.
+* LV end-systolic volume.
+* LV stroke volume.
+* LVEF.
+* RV end-diastolic volume.
+* RV end-systolic volume.
+* RV stroke volume.
+* RVEF.
+* Cardiac output.
+* Cardiac index.
+* BSA-indexed ventricular volumes.
+* Myocardial mass.
+* Indexed myocardial mass.
+
+Use:
+
+Stroke volume = EDV − ESV
+
+Ejection fraction (%) = (EDV − ESV) / EDV × 100
+
+Cardiac output = Stroke volume × Heart rate
+
+Cardiac index = Cardiac output / BSA
+
+Reject impossible or inconsistent input combinations.
+
+Do not substitute zero for missing measurements.
+
+15. SHORT-AXIS STACK VOLUMETRY
+
+Implement a deterministic short-axis stack volumetry engine.
+
+Support:
+
+* Manual endocardial area inputs.
+* Verified calibrated contour-derived areas.
+* Verified slice spacing.
+* Appropriate summation methodology.
+* Separate ED and ES volumes.
+* Separate LV and RV calculations.
+* Myocardial volume calculation from epicardial minus endocardial areas.
+
+Document the integration method and handling of slice gaps.
+
+Require appropriate basal and apical coverage.
+
+Do not treat incomplete stacks as complete ventricular volumetry.
+
+Do not automatically assign ED and ES phases without validation.
+
+Explain papillary muscle and trabeculation conventions.
+
+For myocardial mass calculations, document the assumed myocardial density and the contouring convention.
+
+Use validated numerical scenarios and geometric test fixtures.
+
+16. T1, T2 AND EXTRACELLULAR VOLUME LABORATORY
+
+Develop educational modules covering:
+
+* Native T1.
+* Post-contrast T1.
+* T2 mapping.
+* Myocardial oedema.
+* Extracellular volume fraction.
+* Diffuse myocardial fibrosis.
+* Infiltrative cardiomyopathies.
+* Sequence-specific and scanner-specific reference ranges.
+
+Implement:
+
+R1 = 1 / T1
+
+Delta R1 = Post-contrast R1 − Pre-contrast R1
+
+ECV = (1 − Haematocrit) × Delta R1 myocardium / Delta R1 blood
+
+Support:
+
+* Haematocrit as a fraction or percentage.
+* Consistent T1 units.
+* Positive input validation.
+* Division-by-zero protection.
+* Invalid or physiologically inconsistent result warnings.
+
+Do not apply universal normal T1 or T2 thresholds across different scanners, field strengths and sequences.
+
+Require local or source-validated reference ranges for quantitative interpretation.
+
+17. T2* AND MYOCARDIAL IRON OVERLOAD
+
+Develop a dedicated module covering:
+
+* T2* relaxation.
+* Myocardial iron deposition.
+* Transfusion-dependent thalassaemia.
+* Other iron-overload disorders.
+* Field-strength considerations.
+* Acquisition and analysis methodology.
+* Clinical limitations.
+
+Support validated manually entered T2* measurements.
+
+Where verified, teach established 1.5-T clinical thresholds with appropriate source references and population-specific caveats.
+
+Do not extrapolate 1.5-T thresholds directly to 3-T acquisitions.
+
+Do not claim myocardial iron quantification from uncalibrated images.
+
+Do not infer iron chelation treatment solely from a single isolated CMR measurement.
+
+18. LATE GADOLINIUM ENHANCEMENT LEARNING CENTRE
+
+Develop structured teaching for:
+
+* Subendocardial enhancement.
+* Transmural enhancement.
+* Mid-wall enhancement.
+* Subepicardial enhancement.
+* Patchy enhancement.
+* Diffuse enhancement.
+* RV insertion-point enhancement.
+* Microvascular obstruction.
+* Infarct-related enhancement.
+* Non-ischaemic enhancement.
+
+Include an interactive 17-segment LV bull’s-eye diagram.
+
+Support:
+
+* Segment selection.
+* Enhancement distribution.
+* Transmural extent categories.
+* Coronary territory comparison.
+* Ischaemic versus non-ischaemic pattern recognition.
+
+Explain that enhancement patterns are suggestive rather than universally disease-specific.
+
+Do not fabricate scar segmentation.
+
+Do not quantify scar burden from visual appearance alone.
+
+19. MYOCARDIAL VIABILITY
+
+Teach:
+
+* Infarct transmurality.
+* Contractile dysfunction.
+* Hibernating myocardium.
+* Stunned myocardium.
+* Scar burden.
+* Microvascular obstruction.
+* Relationship between LGE and functional recovery.
+* Limitations of viability-guided revascularisation.
+
+Use current evidence and landmark trials.
+
+Do not claim that viability alone determines whether PCI or CABG is indicated.
+
+Integrate symptoms, coronary anatomy, ventricular function, procedural risk and contemporary guideline recommendations.
+
+20. MYOCARDITIS AND INFLAMMATORY HEART DISEASE
+
+Implement an educational decision-support module covering:
+
+* Clinical suspicion of myocarditis.
+* Updated Lake Louise Criteria.
+* T2-based evidence of myocardial oedema.
+* T1-based evidence of myocardial injury.
+* Native T1 elevation.
+* ECV elevation.
+* Non-ischaemic LGE.
+* Supportive ventricular and pericardial findings.
+* Timing of CMR.
+* Limitations of negative CMR findings.
+* Differential diagnoses.
+* Indications for further assessment.
+
+Verify current ESC, ACC and SCMR recommendations and consensus documents.
+
+Do not force a definitive myocarditis diagnosis from one isolated abnormality.
+
+Do not fabricate numerical mapping values or missing sequence findings.
+
+21. CARDIOMYOPATHY AND INFILTRATIVE DISEASE
+
+Develop structured modules for:
+
+Hypertrophic cardiomyopathy
+
+* Distribution of hypertrophy.
+* Maximum wall thickness.
+* Apical hypertrophy.
+* Apical aneurysm.
+* LGE distribution and burden.
+* Differential diagnoses.
+* Clinical risk assessment.
+
+Dilated cardiomyopathy
+
+* Ventricular dilatation.
+* Systolic dysfunction.
+* Mid-wall fibrosis.
+* Genetic and inflammatory considerations.
+
+Cardiac amyloidosis
+
+* Characteristic enhancement patterns.
+* Abnormal myocardial nulling.
+* Native T1.
+* ECV.
+* Limitations of differentiating ATTR and AL amyloidosis using CMR alone.
+
+Cardiac sarcoidosis
+
+* Patchy myocardial injury.
+* Non-ischaemic enhancement.
+* Complementary PET imaging.
+* Clinical and arrhythmic risk.
+
+Anderson-Fabry disease
+
+* Native T1 characteristics.
+* Typical fibrosis patterns.
+* Phenotypic overlap with other cardiomyopathies.
+
+Arrhythmogenic cardiomyopathy
+
+* RV and LV involvement.
+* Regional wall motion abnormalities.
+* Ventricular volumes and function.
+* Tissue characterisation.
+* Current diagnostic criteria.
+
+Other conditions
+
+* Takotsubo syndrome.
+* Left ventricular hypertrabeculation.
+* Endomyocardial fibrosis.
+* Iron-overload cardiomyopathy.
+
+Do not diagnose a cardiomyopathy from an isolated CMR feature without appropriate clinical integration.
+
+22. STRESS PERFUSION CMR
+
+Develop modules covering:
+
+* Vasodilator stress perfusion principles.
+* First-pass myocardial perfusion.
+* Rest versus stress comparison.
+* Reversible perfusion defects.
+* Fixed perfusion defects.
+* Dark-rim artefact.
+* Balanced ischaemia.
+* Microvascular dysfunction.
+* Clinical indications.
+* Contraindications.
+* Limitations.
+
+Do not fabricate myocardial perfusion reserve values.
+
+Do not derive quantitative myocardial blood flow from ordinary cine clips.
+
+Only implement quantitative perfusion calculations if validated numerical input data and methodology are available.
+
+23. PHASE-CONTRAST FLOW AND SHUNT CALCULATIONS
+
+Implement manual-input educational calculators for:
+
+* Forward flow volume.
+* Reverse flow volume.
+* Net flow.
+* Regurgitant volume.
+* Regurgitant fraction.
+* Pulmonary-to-systemic flow ratio.
+
+Use:
+
+Net flow = Forward flow − Reverse flow
+
+Regurgitant fraction (%) = Reverse flow / Forward flow × 100
+
+Qp/Qs = Pulmonary net flow / Systemic net flow
+
+Document the sign convention and measurement locations.
+
+Explain the limitations of flow measurements in:
+
+* Arrhythmias.
+* Turbulent flow.
+* Velocity aliasing.
+* Incorrect acquisition plane.
+* Background phase offsets.
+* Complex congenital heart disease.
+
+Do not derive actual flow volumes from uncalibrated static images.
+
+24. PERICARDIAL, VALVULAR AND CONGENITAL DISEASE
+
+Develop learning modules covering:
+
+* Pericardial effusion.
+* Pericardial inflammation.
+* Constrictive pericarditis.
+* Ventricular interdependence.
+* Septal bounce.
+* Pericardial thickness limitations.
+* Valvular regurgitation quantification.
+* Aortic pathology.
+* Intracardiac shunts.
+* Congenital heart disease.
+* RV volume assessment.
+* Repaired tetralogy of Fallot.
+* Cardiac masses and thrombus.
+
+Do not force definitive diagnosis from incomplete imaging.
+
+25. CMR SAFETY AND CONTRAST USE
+
+Create a clinically relevant CMR safety learning centre covering:
+
+* MR Safe, MR Conditional and MR Unsafe devices.
+* Pacemakers and implantable cardioverter-defibrillators.
+* Device-specific MRI conditions.
+* Abandoned leads and complex device scenarios.
+* Metallic implants.
+* Claustrophobia.
+* Pregnancy.
+* Gadolinium-based contrast agents.
+* Acute kidney injury.
+* Advanced chronic kidney disease.
+* Nephrogenic systemic fibrosis.
+* Contrast agent risk classifications.
+* Gadolinium retention.
+* Stress agent contraindications.
+
+Verify current official recommendations from relevant radiology and cardiology organisations.
+
+Do not apply blanket contraindications to all patients with cardiac devices or advanced CKD.
+
+Distinguish different gadolinium agent risk groups and clinical circumstances.
+
+Do not present educational safety algorithms as substitutes for institutional MRI safety protocols.
+
+26. STRUCTURED CMR INTERPRETATION
+
+Implement:
+
+src/components/cmr/CmrStructuredInterpretationForm.tsx
+
+Include 30 structured reporting fields:
+
+1. Clinical indication.
+2. Image quality.
+3. Imaging planes.
+4. Available sequences.
+5. LV size.
+6. LV wall thickness.
+7. LV systolic function.
+8. Regional wall motion.
+9. LV mass.
+10. RV size.
+11. RV systolic function.
+12. RV regional wall motion.
+13. Left atrial assessment.
+14. Right atrial assessment.
+15. Native T1.
+16. T2 assessment.
+17. T2* assessment.
+18. ECV.
+19. LGE presence.
+20. LGE distribution.
+21. LGE transmurality.
+22. Scar burden.
+23. Myocardial oedema.
+24. Perfusion.
+25. Valvular findings.
+26. Pericardial findings.
+27. Great vessels.
+28. Other structural findings.
+29. Overall clinical interpretation.
+30. Differential diagnoses and further investigations.
+
+Support:
+
+* Normal.
+* Abnormal.
+* Uncertain.
+* Not assessed.
+* Not assessable.
+* Sequence unavailable.
+* Additional imaging required.
+
+Never force assessment of unavailable sequences.
+
+27. GUIDELINE AND CONSENSUS REGISTRY EXPANSION
+
+Verify the latest relevant official documents from:
+
+* ESC.
+* ACC.
+* AHA.
+* EACVI.
+* SCMR.
+* ACR.
+* Relevant multidisciplinary imaging organisations.
+
+Prioritise:
+
+* Cardiomyopathy guidelines.
+* Myocarditis and pericarditis guidelines.
+* Hypertrophic cardiomyopathy guidelines.
+* Chronic coronary syndrome guidelines.
+* Heart failure guidelines.
+* Standardised CMR protocols.
+* Standardised CMR post-processing.
+* CMR tissue characterisation.
+* Updated Lake Louise Criteria.
+* CMR reference ranges.
+* CMR safety in patients with cardiac implanted devices.
+* Gadolinium contrast safety.
+* Cardiac amyloidosis imaging.
+
+For every registry entry retain:
+
+* Exact document title.
+* Publishing organisation.
+* Publication year.
+* DOI or official URL.
+* Verification date.
+* Current or superseded status.
+* Relevant recommendation section.
+* Recommendation class where verified.
+* Evidence level where verified.
+
+Do not invent references.
+
+Do not treat historical consensus documents as current without checking for updates.
+
+Preserve historical references where educationally useful, with explicit historical labelling.
+
+28. LANDMARK CMR TRIALS AND STUDIES
+
+Verify relevant primary publications, including where applicable:
+
+* CE-MARC.
+* MR-INFORM.
+* CE-MARC 2.
+* EuroCMR registry.
+* Studies evaluating LGE and arrhythmic risk in cardiomyopathy.
+* Studies evaluating CMR viability and functional recovery.
+* Studies evaluating myocardial T2* and iron-overload outcomes.
+* Relevant CMR myocarditis diagnostic validation studies.
+
+Distinguish:
+
+* Randomised controlled trials.
+* Prospective diagnostic studies.
+* Observational cohorts.
+* Registries.
+* Meta-analyses.
+* Consensus documents.
+
+Do not classify observational imaging studies as randomised trials.
+
+For each verified study include:
+
+* Population.
+* Study design.
+* Imaging methodology.
+* Comparator.
+* Primary endpoint.
+* Principal findings.
+* Follow-up.
+* Limitations.
+* Clinical implications.
+* DOI or primary source URL.
+
+Do not fabricate numerical study outcomes.
+
+29. FINAL 75-QUESTION CURRICULUM
+
+Create a CMR curriculum blueprint:
+
+* CMR physics, sequences and imaging planes: 10.
+* Ventricular volumes and function: 10.
+* Ischaemic heart disease and viability: 10.
+* Myocarditis and inflammatory disease: 10.
+* Cardiomyopathies and infiltrative disease: 15.
+* T1, T2, T2* mapping and ECV: 10.
+* Pericardial, congenital and valvular disease: 5.
+* Stress perfusion and clinical indications: 5.
+
+Total: 75 questions.
+
+Track authored, complete, incomplete, specialist-approved and published counts separately.
+
+30. INITIAL 30-QUESTION PILOT
+
+Author 30 original Best-of-Five CMR question items.
+
+Target:
+
+* 10 imaging interpretation or sequence recognition items.
+* 10 constructed numerical and quantitative interpretation items.
+* 10 guideline-based clinical reasoning items.
+
+Target difficulty:
+
+* Foundation: 5.
+* Advanced: 15.
+* Specialist / Board Examination: 10.
+
+Every complete draft must include:
+
+* Clinical vignette.
+* Five plausible options.
+* One best answer.
+* Correct answer explanation.
+* Four individual distractor explanations.
+* Clinical reasoning pathway.
+* Clinical pearl.
+* Examination trap.
+* Verified guideline references.
+* Relevant primary study references.
+* Curriculum category.
+* Difficulty.
+* Version.
+* Governance status.
+
+If authentic imaging cannot be adequately inspected, create explicitly incomplete visual templates or use clearly identified media-free questions.
+
+Do not invent specialist visual interpretations.
+
+Do not copy proprietary question banks.
+
+Do not generate the remaining 45 questions.
+
+31. CONSTRUCTED SCENARIO DISCLOSURES
+
+For independent numerical exercises display:
+
+CONSTRUCTED EDUCATIONAL NUMERICAL SCENARIO — NOT DERIVED FROM AN AUTHENTIC CLINICAL CMR CASE.
+
+For constructed clinical history accompanying authentic media display:
+
+SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.
+
+Keep original source findings, constructed history and specialist-confirmed findings separate.
+
+Do not imply that invented mapping values, ventricular measurements or laboratory results belong to the original patient.
+
+32. QUESTION BANK SECURITY
+
+Extend the existing question architecture with modality: ‘cmr’.
+
+Reuse cardio_questions for protected authoritative question documents where compatible with the existing architecture.
+
+Create:
+
+* cardio_cmr_learner_questions.
+* cardio_cmr_cases.
+* cardio_cmr_learner_cases.
+
+Reconcile existing modality-specific collection conventions before creating additional protected collections.
+
+Do not introduce competing authoritative question stores.
+
+Keep unpublished question banks strictly server-side or administrator-only.
+
+Do not expose answers through:
+
+* Frontend bundles.
+* Learner Firestore projections.
+* Diagnostic filenames.
+* Image metadata.
+* Reference contours.
+* Mapping reference values.
+* Protected annotations.
+* Alternative grading endpoints.
+* Accessibility labels.
+
+Preserve mandatory source attribution.
+
+If licence-compliant attribution reveals the diagnosis, classify the question as teaching-only or redesign the question.
+
+Do not assume that withholding attribution until submission is automatically licence-compliant.
+
+33. SPECIALIST GOVERNANCE
+
+Reuse:
+
+Draft → Evidence Verification → Specialist Review → Approved → Published.
+
+Require:
+
+* Verified provenance.
+* Appropriate media licence.
+* De-identification.
+* Specialist-confirmed imaging interpretation.
+* Verified quantitative calibration where required.
+* Validated calculations.
+* One unambiguous best answer.
+* Verified guideline references.
+* Appropriate scenario disclosure.
+* No premature answer disclosure.
+
+All initial clinical cases and question items must remain unpublished.
+
+Do not automatically approve clinical content.
+
+34. ADMIN CMR STUDIO
+
+Create an administrator workspace supporting:
+
+* Media import.
+* Source and licence verification.
+* Imaging sequence classification.
+* Imaging plane classification.
+* Same-patient linkage verification.
+* Slice-stack configuration.
+* Calibration assessment.
+* Viewer preview.
+* Annotation authoring.
+* Reference contour authoring.
+* Reference measurement authoring.
+* Structured specialist interpretation.
+* Question authoring.
+* Guideline selection.
+* Study reference selection.
+* Specialist review.
+* Publication eligibility.
+* Audit history.
+
+Implement authenticated idempotent Firestore seeding and authoritative readback.
+
+Preserve existing administrator-edited documents.
+
+Do not claim live Firestore writes unless actually executed and verified.
+
+35. CMR READINESS DASHBOARD
+
+Display actual counts for:
+
+* Authentic clinical cases.
+* Authentic imaging assets.
+* Cine loops.
+* Static images.
+* Ordered slice stacks.
+* Available imaging sequences.
+* Storage footprint.
+* Verified licences.
+* Verified same-patient multi-sequence cases.
+* Spatially calibrated cases.
+* Quantitative volumetry-ready cases.
+* Mapping-ready cases.
+* Flow measurement-ready cases.
+* Specialist-reviewed cases.
+* Published cases.
+* Authored questions.
+* Complete drafts.
+* Incomplete templates.
+* Published questions.
+* Examination-eligible questions.
+* Guideline additions.
+* Primary study additions.
+
+Do not fabricate readiness statistics.
+
+36. FIREBASE STARTER TIER AND EXAMINATION LIMITATIONS
+
+Preserve:
+
+persistenceMode: ‘starter_tier_limited_preview’
+
+Do not bypass Firebase IAM restrictions.
+
+Do not enable billing.
+
+Do not create service account credentials without explicit user approval.
+
+Do not claim durable server-side Firestore grading unless demonstrated.
+
+Keep affected production learner scored examinations disabled.
+
+Reuse existing shared examination components where appropriate.
+
+Do not build another independent examination engine during Phase 5B.
+
+37. FREE-TIER PERFORMANCE
+
+Preserve:
+
+* Lazy media loading.
+* Bounded LRU caches.
+* Request cancellation.
+* Protected HTTP Range streaming.
+* Small repository-backed media assets where licensing permits.
+* Paginated Firestore queries.
+* Bounded writes.
+* Responsive mobile layouts.
+* Minimum 44px primary touch targets.
+
+Avoid preloading complete MRI stacks unnecessarily.
+
+Load only required slices, sequences or cine loops.
+
+Do not duplicate existing ECG, echo or angiography assets.
+
+Do not introduce unnecessary heavyweight medical imaging dependencies.
+
+38. AUTOMATED VERIFICATION
+
+Create:
+
+scripts/verify-cardiology-phase5b.ts
+
+Test:
+
+* Cardiology database isolation.
+* CMR curriculum arithmetic.
+* Imaging sequence registry.
+* Imaging plane registry.
+* Cine playback.
+* Slice navigation.
+* Separation of anatomical slices and cardiac-cycle frames.
+* Coordinate transformations.
+* Annotation visibility.
+* Media provenance.
+* Licence validation.
+* Same-patient linkage.
+* Protected media access.
+* Spatial calibration safeguards.
+* Volumetry lockout for incomplete or uncalibrated stacks.
+* LV and RV ejection fraction calculations.
+* Stroke volume calculations.
+* Cardiac output and cardiac index.
+* Short-axis stack integration.
+* Myocardial mass calculations.
+* ECV calculations.
+* T1 unit conversion.
+* Haematocrit conversion.
+* Invalid input rejection.
+* T2* field-strength safeguards.
+* Flow and regurgitant fraction calculations.
+* Qp/Qs calculations.
+* Mapping calibration safeguards.
+* Question inventory.
+* Difficulty distribution.
+* Scenario disclosures.
+* Guideline and primary study reference resolution.
+* Incomplete template exclusion.
+* Specialist publication gates.
+* Protected answer sanitisation.
+* Production bundle leakage.
+* Firestore schema and security rules.
+* Existing ECG functionality.
+* Existing echo functionality.
+* Existing angiography functionality.
+
+Distinguish unit tests, static checks, mocked tests, build artefact checks and actual live integration tests.
+
+Do not claim clinical specialist validation or physical device testing unless performed.
+
+39. FULL REGRESSION VERIFICATION
+
+Run:
+
+* npm run lint.
+* npm run build.
+* Phase 2 verification suite.
+* All Phase 3A–3D verification suites.
+* All Phase 4A–4E verification suites.
+* Phase 5A verification suite.
+* Phase 5B verification suite.
+* Firestore rules validation where modified.
+* Production client bundle leakage scan.
+* Available live API endpoint checks.
+
+Preserve the existing 200 reported passing verification checks.
+
+Where registry growth requires updating historical count assertions, preserve meaningful minimum-count, identity and integrity checks rather than weakening clinical or security assertions.
+
+Report actual executed test counts.
+
+40. FINAL COMPLETION REPORT
+
+Report:
+
+1. Files created and modified.
+2. Existing components reused.
+3. CMR curriculum implementation.
+4. Imaging plane and sequence learning functionality.
+5. Interactive viewer functionality.
+6. Authentic imported clinical case count.
+7. Actual media asset count.
+8. Imaging sequence distribution.
+9. Source and licence breakdown.
+10. Storage footprint.
+11. Same-patient linkage status.
+12. Spatial and temporal calibration status.
+13. Ventricular volumetry readiness.
+14. Tissue mapping readiness.
+15. Structured interpretation functionality.
+16. Ventricular calculation engines.
+17. ECV and tissue mapping calculation engines.
+18. Flow and shunt calculation engines.
+19. CMR safety curriculum.
+20. Verified guideline additions.
+21. Verified primary study additions.
+22. Actual authored question count.
+23. Complete draft count.
+24. Incomplete template count.
+25. Specialist approval backlog.
+26. Published case and question counts.
+27. Firestore seeding and readback status.
+28. Protected media and answer security.
+29. Firebase Starter Tier limitations.
+30. Automated verification results.
+31. Full regression results.
+32. TypeScript and production build results.
+33. Remaining limitations.
+
+Do not automatically publish clinical content.
+
+Do not generate the remaining 45 questions.
+
+Do not access Nephrology Masterclass.
+
+Do not enable paid billing.
+
+Do not proceed to Phase 5C automatically.
+
+If all mandatory infrastructure and safety checks pass, end with:
+
+CARDIOLOGY MASTERCLASS — PHASE 5B COMPLETE. READY FOR CARDIAC CT MASTERCLASS DEVELOPMENT.
+
+Explicitly distinguish software infrastructure readiness, authentic clinical media availability, specialist clinical validation and production learner readiness.

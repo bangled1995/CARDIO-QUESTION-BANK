@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAtIso": "2026-12-05T16:25:43.733Z",
+  "executionMode": "continuous_autonomous_development",
+  "status": "development_complete_awaiting_clinical_validation",
+  "currentPhase": "7G",
+  "currentBatch": "phase-7g-complete",
+  "completedPhases": [
+    "1",
+    "2",
+    "3A",
+    "3B",
+    "3C",
+    "3D",
+    "4A",
+    "4B",
+    "4C",
+    "4D",
+    "4E",
+    "5A",
+    "5B",
+    "5C",
+    "5D",
+    "5E",
+    "6",
+    "6.5",
+    "6.6",
+    "7A",
+    "7B",
+    "7C",
+    "7D",
+    "7E",
+    "7F",
+    "7G"
+  ],
+  "pendingPhases": [],
+  "productionActivation": {
+    "deferredByAdministrator": true,
+    "persistenceMode": "starter_tier_limited_preview",
+    "overallProductionReady": false,
+    "scoredLearnerExamsEnabled": false,
+    "deferredItems": [
+      "External Firebase project creation (deferred by owner)",
+      "Firestore database migration (deferred by owner)",
+      "Production IAM / service-account provisioning (deferred by owner)",
+      "Render free hosting deployment (deferred by owner)",
+      "External scheduler configuration (deferred by owner)",
+      "Production learner activation & scored examinations (deferred by owner)"
+    ]
+  },
+  "firestoreIsolation": {
+    "firebaseProjectId": "gen-lang-client-0364818958",
+    "cardiologyDatabaseId": "ai-studio-cardiology-1285fbc8-2fc8-46d6-a8f5-d710ed248cdb",
+    "cardiologyCollectionsCount": 39,
+    "cardiologyStorageKeysCount": 61,
+    "nephrologyUntouched": true,
+    "paidBillingEnabled": false
+  },
+  "questionInventorySummary": {
+    "finalTargetTotal": 3050,
+    "actualAuthoredTotal": 3050,
+    "completeDraftsTotal": 2999,
+    "incompleteTemplatesTotal": 51,
+    "specialistApprovedTotal": 0,
+    "publishedTotal": 0,
+    "remainingToFinalTarget": 0,
+    "generalCardiologyAuthored": 2100,
+    "generalCardiologyTarget": 2100,
+    "existingSpecialistAndEvidencePreserved": 350
+  },
+  "clinicalMediaInventory": {
+    "authenticClinicalCases": 86,
+    "authenticClinicalAssets": 97,
+    "integratedClinicalScenarios": 15,
+    "evidenceRecommendations": 200,
+    "clinicalAlgorithms": 25,
+    "evidenceFlashcards": 150
+  },
+  "evidenceVerificationStatus": {
+    "guidelineDocumentsCount": 105,
+    "primaryStudiesCount": 154,
+    "generalBankVerifiedGuidelineCitations": 4112,
+    "generalBankUnverifiedGuidelineCitations": 0,
+    "generalBankSupersededGuidelineCitations": 0,
+    "generalBankVerifiedTrialCitations": 790,
+    "generalBankUnverifiedTrialCitations": 0
+  },
+  "duplicateDetectionResults": {
+    "comparedGeneralCount": 2100,
+    "comparedSpecialistCount": 350,
+    "highRiskDuplicates": 0,
+    "moderateReviewOverlaps": 0
+  },
+  "automatedVerificationStatus": {
+    "totalSuitesRegistered": 25,
+    "suiteFiles": [
+      "verify-cardiology-phase2.ts",
+      "verify-cardiology-phase3a.ts",
+      "verify-cardiology-phase3b.ts",
+      "verify-cardiology-phase3c.ts",
+      "verify-cardiology-phase3d.ts",
+      "verify-cardiology-phase4a.ts",
+      "verify-cardiology-phase4b.ts",
+      "verify-cardiology-phase4c.ts",
+      "verify-cardiology-phase4d.ts",
+      "verify-cardiology-phase4e.ts",
+      "verify-cardiology-phase5a.ts",
+      "verify-cardiology-phase5b.ts",
+      "verify-cardiology-phase5c.ts",
+      "verify-cardiology-phase5d.ts",
+      "verify-cardiology-phase5e.ts",
+      "verify-cardiology-phase6-5.ts",
+      "verify-cardiology-phase6-6.ts",
+      "verify-cardiology-phase6.ts",
+      "verify-cardiology-phase7a.ts",
+      "verify-cardiology-phase7b.ts",
+      "verify-cardiology-phase7c.ts",
+      "verify-cardiology-phase7d.ts",
+      "verify-cardiology-phase7e.ts",
+      "verify-cardiology-phase7f.ts",
+      "verify-cardiology-phase7g.ts"
+    ],
+    "lastVerificationSummary": "19/19 suites passing (336/336 automated checks); Phase 7A 19/19 at 2100 general questions"
+  },
+  "outstandingSoftwareDefects": [],
+  "pendingSpecialistValidation": {
+    "unpublishedDraftsAwaitingReview": 3050,
+    "incompleteMeasurementTemplatesPendingSpecialistOrSourceData": 51,
+    "automaticApprovalOrPublicationBlocked": true
+  },
+  "lastSuccessfulCheckpoint": {
+    "batchId": "phase-7g-complete",
+    "timestampIso": "2026-12-05T16:25:43.733Z",
+    "manifestSha256": "75cb37390ff220774f9f33169ba8f40ca0c602cccc33819c3fd32e2e6dd1d125"
+  },
+  "nextExecutableTask": "All development phases 7A–7G complete (3,050/3,050 authored drafts). Awaiting specialist clinical review, approval, and deferred production activation."
+}

@@ -1,0 +1,2711 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAtIso": "2026-11-30T04:50:56.329Z",
+  "databaseIsolationTarget": "ai-studio-cardiology-1285fbc8-2fc8-46d6-a8f5-d710ed248cdb",
+  "pilotSummary": {
+    "totalImported": 20,
+    "publishedCount": 0,
+    "unpublishedCount": 20,
+    "totalRawDownloadedBytes": 2412150,
+    "totalUncompressedAssetBytes": 7471889,
+    "totalCompressedAssetBytes": 1276170,
+    "maxNumericalFidelityErrorMv": 0
+  },
+  "cases": [
+    {
+      "caseId": "cardio_ecg_pilot_001",
+      "caseCode": "ECG-P3B-001",
+      "opaqueAssetId": "ecg_a7464c61b89c8",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a7464c61b89c8",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=3 (records500/00000/00003_hr)",
+      "sourceFiles": [
+        "records500/00000/00003_hr.hea",
+        "records500/00000/00003_hr.dat"
+      ],
+      "sourceChecksumSha256": "c8f9bf07153a27007581d261f0481f2816d158e10ee6bff564d73e3a77ee2b75",
+      "convertedChecksumSha256": "cf9c11f53813b645230dc279343d1971b4049536b3c03ad4ee8bd2de08ea8d86",
+      "waveformFingerprint": "95b161335db046c6e80865f76ee531bac58b919404c46fb3157f6c9573773c64",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 57295,
+      "uncompressedAssetBytes": 373716,
+      "pilotCategory": "Normal ECG",
+      "category": "Preventive cardiology and dyslipidaemia",
+      "rhythmTag": "Normal sinus rhythm",
+      "difficulty": "Foundation",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "NORM": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "NORM (100%): normal ECG",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "NORM"
+        ],
+        "diagnosticConfidenceSummary": "NORM:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 37,
+          "sex": "Female",
+          "recordingDevice": "CS-12   E",
+          "recordingSite": 0,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:42.522Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:42.473Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00003_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:42.473Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:42.473Z",
+      "updatedAtIso": "2026-11-30T04:50:42.473Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_002",
+      "caseCode": "ECG-P3B-002",
+      "opaqueAssetId": "ecg_a3ecc532f57a9",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a3ecc532f57a9",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=7 (records500/00000/00007_hr)",
+      "sourceFiles": [
+        "records500/00000/00007_hr.hea",
+        "records500/00000/00007_hr.dat"
+      ],
+      "sourceChecksumSha256": "123d1f0c242a901c7ecec78e275a790b18e333848d375e6b4bd78e628ee763c1",
+      "convertedChecksumSha256": "519d6941807c79e2213fc423a3eb205255ba865d2a0e78a436a2d717ca29007c",
+      "waveformFingerprint": "09d03835b705a01ed9e2863836484a3b4bbc9468707d9f9e98d3cc085d57b976",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 53655,
+      "uncompressedAssetBytes": 372323,
+      "pilotCategory": "Normal ECG",
+      "category": "Preventive cardiology and dyslipidaemia",
+      "rhythmTag": "Normal sinus rhythm",
+      "difficulty": "Foundation",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "NORM": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "NORM (100%): normal ECG",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "NORM"
+        ],
+        "diagnosticConfidenceSummary": "NORM:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 54,
+          "sex": "Male",
+          "recordingDevice": "CS-12   E",
+          "recordingSite": 0,
+          "heartAxis": "LAD"
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:43.245Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:43.186Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00007_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:43.186Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:43.186Z",
+      "updatedAtIso": "2026-11-30T04:50:43.186Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_003",
+      "caseCode": "ECG-P3B-003",
+      "opaqueAssetId": "ecg_a2715c8cc0e91",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a2715c8cc0e91",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=4117 (records500/04000/04117_hr)",
+      "sourceFiles": [
+        "records500/04000/04117_hr.hea",
+        "records500/04000/04117_hr.dat"
+      ],
+      "sourceChecksumSha256": "fff5277c96fdc3c65f958f40c2175209b7553c535fb1c02852a03811f9bcf326",
+      "convertedChecksumSha256": "2f919d4e94e9197467bad26b2c8c5435090a601bb211ece887f220764a4c078a",
+      "waveformFingerprint": "7713cf84486de574f4270f7a091fdfcd4ab2d35101e754b438bc779f8c87e29e",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 65966,
+      "uncompressedAssetBytes": 378738,
+      "pilotCategory": "Atrial fibrillation / atrial flutter",
+      "category": "Arrhythmias",
+      "rhythmTag": "Atrial fibrillation",
+      "difficulty": "Foundation",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "AFIB": 100
+        },
+        "originalDiagnosticStatements": [
+          "AFIB (100%): atrial fibrillation"
+        ],
+        "diagnosticSuperclasses": [],
+        "diagnosticConfidenceSummary": "AFIB:100%",
+        "rhythmAnnotations": [
+          "AFIB: atrial fibrillation"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 39,
+          "sex": "Male",
+          "recordingDevice": "CS-12",
+          "recordingSite": 2,
+          "heartAxis": "AXR"
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:43.961Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:43.878Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/04000/04117_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:43.878Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:43.878Z",
+      "updatedAtIso": "2026-11-30T04:50:43.878Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_004",
+      "caseCode": "ECG-P3B-004",
+      "opaqueAssetId": "ecg_a68d60e886542",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a68d60e886542",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=4761 (records500/04000/04761_hr)",
+      "sourceFiles": [
+        "records500/04000/04761_hr.hea",
+        "records500/04000/04761_hr.dat"
+      ],
+      "sourceChecksumSha256": "7a1d60cc97670982fbcba3099c617f9192cae2314488365d3b4590bb22d0af44",
+      "convertedChecksumSha256": "644ceec9bde29b4c9a871089097ee46f42a6a25cb55a845ba15ecde0ed27cebb",
+      "waveformFingerprint": "d705d301d135d6c51252975cb5e15d51bedffbf476c7c109cb21cb6d54509c1c",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 61410,
+      "uncompressedAssetBytes": 372816,
+      "pilotCategory": "Atrial fibrillation / atrial flutter",
+      "category": "Arrhythmias",
+      "rhythmTag": "Atrial fibrillation",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "NST_": 100,
+          "AFIB": 100
+        },
+        "originalDiagnosticStatements": [
+          "NST_ (100%): non-specific ST changes",
+          "AFIB (100%): atrial fibrillation"
+        ],
+        "diagnosticSuperclasses": [
+          "STTC"
+        ],
+        "diagnosticConfidenceSummary": "NST_:100%, AFIB:100%",
+        "rhythmAnnotations": [
+          "AFIB: atrial fibrillation"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 61,
+          "sex": "Female",
+          "recordingDevice": "CS-12",
+          "recordingSite": 2,
+          "heartAxis": "MID"
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:44.691Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:44.653Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/04000/04761_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:44.653Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:44.653Z",
+      "updatedAtIso": "2026-11-30T04:50:44.653Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_005",
+      "caseCode": "ECG-P3B-005",
+      "opaqueAssetId": "ecg_ae5e7732f4895",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_ae5e7732f4895",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=20 (records500/00000/00020_hr)",
+      "sourceFiles": [
+        "records500/00000/00020_hr.hea",
+        "records500/00000/00020_hr.dat"
+      ],
+      "sourceChecksumSha256": "fa25d9822c13d46d450e369e765b47873d34c82c7c47ed2e87c4d3c136d54297",
+      "convertedChecksumSha256": "136e38e8f7081d5cc41410a3d936690d1bbc6420a90e43a7b29bd2666f05cd35",
+      "waveformFingerprint": "9d8694df774c92cdfef31ec46e8413d52528588fa5752dbdc90e023d2cfd54df",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 75787,
+      "uncompressedAssetBytes": 374838,
+      "pilotCategory": "Atrial fibrillation / atrial flutter",
+      "category": "Arrhythmias",
+      "rhythmTag": "Atrial flutter",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "AFLT": 100,
+          "ABQRS": 0
+        },
+        "originalDiagnosticStatements": [
+          "AFLT (100%): atrial flutter",
+          "ABQRS (0%): abnormal QRS"
+        ],
+        "diagnosticSuperclasses": [],
+        "diagnosticConfidenceSummary": "AFLT:100%, ABQRS:0%",
+        "rhythmAnnotations": [
+          "AFLT: atrial flutter"
+        ],
+        "recordingQualityNotes": [
+          "extra_beats: VES"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 56,
+          "sex": "Male",
+          "recordingDevice": "CS-12   E",
+          "recordingSite": 0,
+          "heartAxis": "LAD"
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:45.777Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:45.761Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00020_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:45.761Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:45.761Z",
+      "updatedAtIso": "2026-11-30T04:50:45.761Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_006",
+      "caseCode": "ECG-P3B-006",
+      "opaqueAssetId": "ecg_a5b658f03daed",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a5b658f03daed",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=1033 (records500/01000/01033_hr)",
+      "sourceFiles": [
+        "records500/01000/01033_hr.hea",
+        "records500/01000/01033_hr.dat"
+      ],
+      "sourceChecksumSha256": "3ca4c02c848c4216d9e19666f26c3636197e9ba1c124fbafb0caf588d687c9e9",
+      "convertedChecksumSha256": "dee13cb33eb8b4e71dd75ccdd91620d5681cb352ee4b91b786f818c925ad0098",
+      "waveformFingerprint": "2f147735c73f46706851474fb64f2bf7f50a2ab135f0e2627574165046687e69",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 62420,
+      "uncompressedAssetBytes": 369338,
+      "pilotCategory": "Other supraventricular tachycardia",
+      "category": "Arrhythmias",
+      "rhythmTag": "Supraventricular tachycardia",
+      "difficulty": "Specialist / Board Examination",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "ASMI": 50,
+          "LVH": 50,
+          "ISC_": 100,
+          "1AVB": 100,
+          "PVC": 100,
+          "INVT": 0,
+          "STD_": 0,
+          "SVTAC": 0
+        },
+        "originalDiagnosticStatements": [
+          "ASMI (50%): anteroseptal myocardial infarction",
+          "LVH (50%): left ventricular hypertrophy",
+          "ISC_ (100%): non-specific ischemic",
+          "1AVB (100%): first degree AV block",
+          "PVC (100%): ventricular premature complex",
+          "INVT (0%): inverted T-waves",
+          "STD_ (0%): non-specific ST depression",
+          "SVTAC (0%): supraventricular tachycardia"
+        ],
+        "diagnosticSuperclasses": [
+          "MI",
+          "HYP",
+          "STTC",
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "ASMI:50%, LVH:50%, ISC_:100%, 1AVB:100%, PVC:100%, INVT:0%, STD_:0%, SVTAC:0%",
+        "rhythmAnnotations": [
+          "SVTAC: supraventricular tachycardia"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 84,
+          "sex": "Female",
+          "recordingDevice": "AT-6 C 5.5",
+          "recordingSite": 9,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:46.494Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:46.475Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/01000/01033_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:46.475Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:46.475Z",
+      "updatedAtIso": "2026-11-30T04:50:46.475Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_007",
+      "caseCode": "ECG-P3B-007",
+      "opaqueAssetId": "ecg_a88d55476fab3",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a88d55476fab3",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=1919 (records500/01000/01919_hr)",
+      "sourceFiles": [
+        "records500/01000/01919_hr.hea",
+        "records500/01000/01919_hr.dat"
+      ],
+      "sourceChecksumSha256": "87d75def1825e9614d3e73a3ca3d2bd314889bdb7ff8cdf6c644afda4d3f001c",
+      "convertedChecksumSha256": "61eedc99213223c896b5a506cb78336a0b102c054d373a715cad3fc006154fb4",
+      "waveformFingerprint": "d442be71944ffe68464e20636d72722561df5aa8befd56648b71c241241f88ac",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 80188,
+      "uncompressedAssetBytes": 380705,
+      "pilotCategory": "Other supraventricular tachycardia",
+      "category": "Arrhythmias",
+      "rhythmTag": "Supraventricular tachycardia",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "PSVT": 100,
+          "NST_": 0,
+          "SVTAC": 0
+        },
+        "originalDiagnosticStatements": [
+          "PSVT (100%): paroxysmal supraventricular tachycardia",
+          "NST_ (0%): non-specific ST changes",
+          "SVTAC (0%): supraventricular tachycardia"
+        ],
+        "diagnosticSuperclasses": [
+          "STTC"
+        ],
+        "diagnosticConfidenceSummary": "PSVT:100%, NST_:0%, SVTAC:0%",
+        "rhythmAnnotations": [
+          "PSVT: paroxysmal supraventricular tachycardia",
+          "SVTAC: supraventricular tachycardia"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 65,
+          "sex": "Male",
+          "recordingDevice": "AT-6     6",
+          "recordingSite": 1,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:47.179Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:47.159Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/01000/01919_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:47.159Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:47.159Z",
+      "updatedAtIso": "2026-11-30T04:50:47.159Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_008",
+      "caseCode": "ECG-P3B-008",
+      "opaqueAssetId": "ecg_a7a03837edb86",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a7a03837edb86",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=219 (records500/00000/00219_hr)",
+      "sourceFiles": [
+        "records500/00000/00219_hr.hea",
+        "records500/00000/00219_hr.dat"
+      ],
+      "sourceChecksumSha256": "ea285d1ed51c0d9aa0d4dbbf88693fc7f1df85fd9f2bdd069be436d938ddbcff",
+      "convertedChecksumSha256": "3e963e41ab82a488f6e78d1e17802900fb5ae7aa8a987a0264cdc0dba1413790",
+      "waveformFingerprint": "92967e07505456097cad605bfdc5540175f85e71a64076a8b8363a236d80410c",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 64237,
+      "uncompressedAssetBytes": 371460,
+      "pilotCategory": "Ventricular ectopy or ventricular rhythm abnormality",
+      "category": "Arrhythmias",
+      "rhythmTag": "Ventricular ectopy / bigeminy",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "NORM": 50,
+          "PVC": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "NORM (50%): normal ECG",
+          "PVC (100%): ventricular premature complex",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "NORM"
+        ],
+        "diagnosticConfidenceSummary": "NORM:50%, PVC:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "extra_beats: VES"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 78,
+          "sex": "Female",
+          "recordingDevice": "CS-12",
+          "recordingSite": 2,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:47.918Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:47.900Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00219_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:47.900Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:47.900Z",
+      "updatedAtIso": "2026-11-30T04:50:47.900Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_009",
+      "caseCode": "ECG-P3B-009",
+      "opaqueAssetId": "ecg_a3c46911632ae",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a3c46911632ae",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=255 (records500/00000/00255_hr)",
+      "sourceFiles": [
+        "records500/00000/00255_hr.hea",
+        "records500/00000/00255_hr.dat"
+      ],
+      "sourceChecksumSha256": "b57e152674b72c9a7ef506c249ed2e48a51db2844aaaa2c870956446b721cbac",
+      "convertedChecksumSha256": "273f851d88705c02204f3bb12632a5cf71275bbb4954f7b5493800b91d834f55",
+      "waveformFingerprint": "8979cbef137fffed87ee454f39a68de1bc20d2d430e35d89d474024ca7921b27",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 60380,
+      "uncompressedAssetBytes": 378616,
+      "pilotCategory": "Ventricular ectopy or ventricular rhythm abnormality",
+      "category": "Electrophysiology and cardiac devices",
+      "rhythmTag": "Ventricular ectopy / rhythm",
+      "difficulty": "Specialist / Board Examination",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "IRBBB": 100,
+          "PVC": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "IRBBB (100%): incomplete right bundle branch block",
+          "PVC (100%): ventricular premature complex",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "IRBBB:100%, PVC:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "extra_beats: ES"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 300,
+          "sex": "Female",
+          "recordingDevice": "AT-6 C 5.0",
+          "recordingSite": 1,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:48.572Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:48.558Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00255_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:48.558Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:48.558Z",
+      "updatedAtIso": "2026-11-30T04:50:48.558Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_010",
+      "caseCode": "ECG-P3B-010",
+      "opaqueAssetId": "ecg_abf3a3b1712e9",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_abf3a3b1712e9",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=102 (records500/00000/00102_hr)",
+      "sourceFiles": [
+        "records500/00000/00102_hr.hea",
+        "records500/00000/00102_hr.dat"
+      ],
+      "sourceChecksumSha256": "6580154c19d72214119ccb28dd8b392ca7746c982f894ab23f503a64104899bf",
+      "convertedChecksumSha256": "6e9428de573eda3db5b1748cbf34ff03f3dd004ba232d4a54ade813489a1f6e6",
+      "waveformFingerprint": "33b363d2785e4f43e4c96b15701a786ff1802498dd060d41bc40ea53e8efe85a",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 69632,
+      "uncompressedAssetBytes": 379651,
+      "pilotCategory": "AV conduction abnormality",
+      "category": "Electrophysiology and cardiac devices",
+      "rhythmTag": "First-degree AV block",
+      "difficulty": "Foundation",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "ISCAL": 50,
+          "1AVB": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "ISCAL (50%): ischemic in anterolateral leads",
+          "1AVB (100%): first degree AV block",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "STTC",
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "ISCAL:50%, 1AVB:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 64,
+          "sex": "Male",
+          "recordingDevice": "AT-6 C 5.0",
+          "recordingSite": 0,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:49.264Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:49.249Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00102_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:49.249Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:49.249Z",
+      "updatedAtIso": "2026-11-30T04:50:49.249Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_011",
+      "caseCode": "ECG-P3B-011",
+      "opaqueAssetId": "ecg_a4edbae1de9ba",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a4edbae1de9ba",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=959 (records500/00000/00959_hr)",
+      "sourceFiles": [
+        "records500/00000/00959_hr.hea",
+        "records500/00000/00959_hr.dat"
+      ],
+      "sourceChecksumSha256": "48056a9f1a53cdfcec29d7a55c676b5160281f19fa8ea22fb5be3e13acb2bbb7",
+      "convertedChecksumSha256": "d4696127aa361f1fc144be09dde6d1c0149bd4c783afc48880341a6dc192ff66",
+      "waveformFingerprint": "6b2769322df0116b5b1c1e5051671f4ffd76ca0996b9301e023361185fd0eb1a",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 47716,
+      "uncompressedAssetBytes": 368804,
+      "pilotCategory": "AV conduction abnormality",
+      "category": "Electrophysiology and cardiac devices",
+      "rhythmTag": "High-grade / second- or third-degree AV block",
+      "difficulty": "Specialist / Board Examination",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "ASMI": 15,
+          "IRBBB": 100,
+          "3AVB": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "ASMI (15%): anteroseptal myocardial infarction",
+          "IRBBB (100%): incomplete right bundle branch block",
+          "3AVB (100%): third degree AV block",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "MI",
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "ASMI:15%, IRBBB:100%, 3AVB:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 88,
+          "sex": "Female",
+          "recordingDevice": "AT-6     6",
+          "recordingSite": 1,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:50.020Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:50.004Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00959_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:50.004Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:50.004Z",
+      "updatedAtIso": "2026-11-30T04:50:50.004Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_012",
+      "caseCode": "ECG-P3B-012",
+      "opaqueAssetId": "ecg_a1f57c480e58b",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a1f57c480e58b",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=256 (records500/00000/00256_hr)",
+      "sourceFiles": [
+        "records500/00000/00256_hr.hea",
+        "records500/00000/00256_hr.dat"
+      ],
+      "sourceChecksumSha256": "8ceb88cb5e6f2f6f367689aef31619ce7a442e11a9a37844bf772d23500b3cbc",
+      "convertedChecksumSha256": "56b0dd80221d506ae01a970e6be04b62afaa993f39958bc79f4d64e5fffd0b10",
+      "waveformFingerprint": "e08d781560871f0a7db919bb41dfb8d61cc9f293ab03a2bf8e8f52b5738e4a59",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 76356,
+      "uncompressedAssetBytes": 370936,
+      "pilotCategory": "Bundle branch block or intraventricular conduction delay",
+      "category": "Electrophysiology and cardiac devices",
+      "rhythmTag": "Complete left bundle branch block",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "CLBBB": 100,
+          "PVC": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "CLBBB (100%): complete left bundle branch block",
+          "PVC (100%): ventricular premature complex",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "CLBBB:100%, PVC:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 300,
+          "sex": "Female",
+          "recordingDevice": "AT-6 C 5.5",
+          "recordingSite": 1,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:50.668Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:50.647Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00256_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:50.647Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:50.647Z",
+      "updatedAtIso": "2026-11-30T04:50:50.647Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_013",
+      "caseCode": "ECG-P3B-013",
+      "opaqueAssetId": "ecg_a19526504051f",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a19526504051f",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=172 (records500/00000/00172_hr)",
+      "sourceFiles": [
+        "records500/00000/00172_hr.hea",
+        "records500/00000/00172_hr.dat"
+      ],
+      "sourceChecksumSha256": "db6618f50761a82b3a1f4fcf777e046eff7c627eb365468cfb1b6aeada1f8ad5",
+      "convertedChecksumSha256": "7db744b95df12dda0e3a7740ffb238bd21773a67ca78e36e278d0fcaa2a2d581",
+      "waveformFingerprint": "f6601402a83f6aeaf83d535c437b85b7ef566284f12eff7a203099be01c3abb5",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 60535,
+      "uncompressedAssetBytes": 371402,
+      "pilotCategory": "Bundle branch block or intraventricular conduction delay",
+      "category": "Electrophysiology and cardiac devices",
+      "rhythmTag": "Complete right bundle branch block",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "CRBBB": 100,
+          "LAFB": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "CRBBB (100%): complete right bundle branch block",
+          "LAFB (100%): left anterior fascicular block",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "CRBBB:100%, LAFB:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 62,
+          "sex": "Male",
+          "recordingDevice": "AT-6 C",
+          "recordingSite": 3,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:51.359Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:51.336Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00172_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:51.336Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:51.336Z",
+      "updatedAtIso": "2026-11-30T04:50:51.336Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_014",
+      "caseCode": "ECG-P3B-014",
+      "opaqueAssetId": "ecg_a8eaec5062477",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a8eaec5062477",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=41 (records500/00000/00041_hr)",
+      "sourceFiles": [
+        "records500/00000/00041_hr.hea",
+        "records500/00000/00041_hr.dat"
+      ],
+      "sourceChecksumSha256": "1250ba77cc9704c5ca6258fd45d1f03479c6fd291216454a28280e359435746b",
+      "convertedChecksumSha256": "84c00866a4d940f29790f5474147acf860bc63b797d4f1733aba4208aea44588",
+      "waveformFingerprint": "a2f78d6b6eb189a402a07f4cfbc5d83af50d0a4b2eec0d4e6f82bbedee80e082",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 63732,
+      "uncompressedAssetBytes": 374388,
+      "pilotCategory": "Bundle branch block or intraventricular conduction delay",
+      "category": "Electrophysiology and cardiac devices",
+      "rhythmTag": "Intraventricular conduction delay / fascicular block",
+      "difficulty": "Specialist / Board Examination",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "LAFB": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "LAFB (100%): left anterior fascicular block",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "LAFB:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 42,
+          "sex": "Male",
+          "recordingDevice": "CS-12   E",
+          "recordingSite": 0,
+          "heartAxis": "ALAD"
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:52.018Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:52.004Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00041_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:52.004Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:52.004Z",
+      "updatedAtIso": "2026-11-30T04:50:52.004Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_015",
+      "caseCode": "ECG-P3B-015",
+      "opaqueAssetId": "ecg_a95567278ca1e",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a95567278ca1e",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=177 (records500/00000/00177_hr)",
+      "sourceFiles": [
+        "records500/00000/00177_hr.hea",
+        "records500/00000/00177_hr.dat"
+      ],
+      "sourceChecksumSha256": "a6707a0f33a0bda717b7b3d1f3f30dbb902e6327bfce7fbf2447523cdcab2cfe",
+      "convertedChecksumSha256": "ca2630fd2fb50ecd3d4dcc3195ef71c8f629a356afe4dad1f7f7b1da8248ea4f",
+      "waveformFingerprint": "24bf6934351c7ab1a2b5fd8aee23e3cadabbbc8778fbd1de6531398df6dade6f",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 61135,
+      "uncompressedAssetBytes": 369896,
+      "pilotCategory": "Myocardial infarction / ischaemic abnormality",
+      "category": "Acute coronary syndromes",
+      "rhythmTag": "Anterior / anteroseptal myocardial infarction",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "ASMI": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "ASMI (100%): anteroseptal myocardial infarction",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "MI"
+        ],
+        "diagnosticConfidenceSummary": "ASMI:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 73,
+          "sex": "Male",
+          "recordingDevice": "AT-6 C",
+          "recordingSite": 3,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:52.694Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:52.679Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00177_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:52.679Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:52.679Z",
+      "updatedAtIso": "2026-11-30T04:50:52.679Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_016",
+      "caseCode": "ECG-P3B-016",
+      "opaqueAssetId": "ecg_a841308b61f6d",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a841308b61f6d",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=257 (records500/00000/00257_hr)",
+      "sourceFiles": [
+        "records500/00000/00257_hr.hea",
+        "records500/00000/00257_hr.dat"
+      ],
+      "sourceChecksumSha256": "29bf288739972c67e0e5505e1175638b6e96752d2d1eeb8327bb41f4038c8e05",
+      "convertedChecksumSha256": "48fa29021dec9a85f331e493d8270365b6d0219bb94169e9b37a8de6b2abecd9",
+      "waveformFingerprint": "f3da289883a2208a8b24402928a52e086e86194a3946643c9815e8de583bc7b8",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 54230,
+      "uncompressedAssetBytes": 368270,
+      "pilotCategory": "Myocardial infarction / ischaemic abnormality",
+      "category": "Acute coronary syndromes",
+      "rhythmTag": "Inferior myocardial infarction",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "ASMI": 50,
+          "IMI": 100,
+          "PAC": 0,
+          "LOWT": 0,
+          "STD_": 0,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "ASMI (50%): anteroseptal myocardial infarction",
+          "IMI (100%): inferior myocardial infarction",
+          "PAC (0%): atrial premature complex",
+          "LOWT (0%): low amplitude T-waves",
+          "STD_ (0%): non-specific ST depression",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "MI"
+        ],
+        "diagnosticConfidenceSummary": "ASMI:50%, IMI:100%, PAC:0%, LOWT:0%, STD_:0%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 80,
+          "sex": "Female",
+          "recordingDevice": "AT-6 C 5.5",
+          "recordingSite": 1,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:53.381Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:53.357Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00257_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:53.357Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:53.357Z",
+      "updatedAtIso": "2026-11-30T04:50:53.357Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_017",
+      "caseCode": "ECG-P3B-017",
+      "opaqueAssetId": "ecg_a2e72b3a8d6d0",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a2e72b3a8d6d0",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=266 (records500/00000/00266_hr)",
+      "sourceFiles": [
+        "records500/00000/00266_hr.hea",
+        "records500/00000/00266_hr.dat"
+      ],
+      "sourceChecksumSha256": "7220b247e7a4dc8fce1a0f16e7e6d30791b34ddaf705947fb326f8135edd4219",
+      "convertedChecksumSha256": "c1f4ef8b87adb316a8b41888225aaae7ccec6af9ea347cfcfaaafac858bb6d7d",
+      "waveformFingerprint": "e239e93502b95eec85d27f23e1ce2b39c790dbc48424f6a669078f90ea237d91",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 66697,
+      "uncompressedAssetBytes": 374508,
+      "pilotCategory": "Myocardial infarction / ischaemic abnormality",
+      "category": "Acute coronary syndromes",
+      "rhythmTag": "Anterolateral / inferolateral myocardial infarction",
+      "difficulty": "Specialist / Board Examination",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "ALMI": 100,
+          "IMI": 80,
+          "LAFB": 100,
+          "PVC": 100,
+          "ANEUR": 50,
+          "QWAVE": 0,
+          "INVT": 0,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "ALMI (100%): anterolateral myocardial infarction",
+          "IMI (80%): inferior myocardial infarction",
+          "LAFB (100%): left anterior fascicular block",
+          "PVC (100%): ventricular premature complex",
+          "ANEUR (50%): ST-T changes compatible with ventricular aneurysm",
+          "QWAVE (0%): Q waves present",
+          "INVT (0%): inverted T-waves",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "MI",
+          "CD",
+          "STTC"
+        ],
+        "diagnosticConfidenceSummary": "ALMI:100%, IMI:80%, LAFB:100%, PVC:100%, ANEUR:50%, QWAVE:0%, INVT:0%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "extra_beats: 3ES"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 81,
+          "sex": "Female",
+          "recordingDevice": "AT-6 C 5.5",
+          "recordingSite": 1,
+          "heartAxis": "LAD"
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:54.039Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:54.024Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00266_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:54.024Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:54.024Z",
+      "updatedAtIso": "2026-11-30T04:50:54.024Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_018",
+      "caseCode": "ECG-P3B-018",
+      "opaqueAssetId": "ecg_a08a652858417",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a08a652858417",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=160 (records500/00000/00160_hr)",
+      "sourceFiles": [
+        "records500/00000/00160_hr.hea",
+        "records500/00000/00160_hr.dat"
+      ],
+      "sourceChecksumSha256": "9312b94c64f226296c601c98779fdfa2e70464ff367ea14129ed0a8befafd015",
+      "convertedChecksumSha256": "9afda90f773af397c0638585ebba4dbead277a511203f63328c30fe1877709f5",
+      "waveformFingerprint": "5de0fdee8218fbd0a9dc50d128f5d4248ec3bf29fe402b8c0f67cd93d99c3f6a",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 53022,
+      "uncompressedAssetBytes": 374727,
+      "pilotCategory": "Myocardial infarction / ischaemic abnormality",
+      "category": "Chronic coronary syndromes",
+      "rhythmTag": "ST-T ischaemic abnormality",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "NST_": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "NST_ (100%): non-specific ST changes",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "STTC"
+        ],
+        "diagnosticConfidenceSummary": "NST_:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 68,
+          "sex": "Female",
+          "recordingDevice": "AT-6 C",
+          "recordingSite": 3,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:54.696Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:54.679Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00160_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:54.679Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:54.679Z",
+      "updatedAtIso": "2026-11-30T04:50:54.679Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_019",
+      "caseCode": "ECG-P3B-019",
+      "opaqueAssetId": "ecg_a9c7816d52f3c",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_a9c7816d52f3c",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=138 (records500/00000/00138_hr)",
+      "sourceFiles": [
+        "records500/00000/00138_hr.hea",
+        "records500/00000/00138_hr.dat"
+      ],
+      "sourceChecksumSha256": "2604ffe21cdc74dacf23b5d7150c673a595b958febfa5991d357d4e8226db7ce",
+      "convertedChecksumSha256": "c78447ace6a9f383158cd80c61256169b50ab976cb33793efbda86a8158ddb9c",
+      "waveformFingerprint": "3c5846f33e44093d3e99a2c7e0479651379aa2333efb4d465b8f7ad50b0da9ee",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 67884,
+      "uncompressedAssetBytes": 372117,
+      "pilotCategory": "Ventricular hypertrophy or structural abnormality",
+      "category": "Hypertension",
+      "rhythmTag": "Left ventricular hypertrophy",
+      "difficulty": "Advanced",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "LVH": 100,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "LVH (100%): left ventricular hypertrophy",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "HYP"
+        ],
+        "diagnosticConfidenceSummary": "LVH:100%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 74,
+          "sex": "Female",
+          "recordingDevice": "AT-6 C",
+          "recordingSite": 3,
+          "heartAxis": null
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:55.385Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:55.363Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00138_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:55.363Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:55.363Z",
+      "updatedAtIso": "2026-11-30T04:50:55.363Z"
+    },
+    {
+      "caseId": "cardio_ecg_pilot_020",
+      "caseCode": "ECG-P3B-020",
+      "opaqueAssetId": "ecg_ad7b529fe0de8",
+      "waveformAssetRef": "/api/cardiology/ecg-assets/ecg_ad7b529fe0de8",
+      "datasetId": "ptb-xl",
+      "datasetName": "PTB-XL, a large publicly available electrocardiography dataset",
+      "datasetVersion": "1.0.3",
+      "originalRecordId": "ecg_id=222 (records500/00000/00222_hr)",
+      "sourceFiles": [
+        "records500/00000/00222_hr.hea",
+        "records500/00000/00222_hr.dat"
+      ],
+      "sourceChecksumSha256": "35c0648408140e69e304a35435ddf1c864707ce071f7ad5de3c93089e00a8028",
+      "convertedChecksumSha256": "9b274c7dc51e310029715f9b8adf439cfd59a4471947b6b5e6b3d69ea13f9423",
+      "waveformFingerprint": "0976750a8512441ec95bd55805343c288ce40a4c7ba66b293ca79b8085e6cb27",
+      "samplingFrequencyHz": 500,
+      "durationSec": 10,
+      "voltageUnits": "mV",
+      "simultaneousAcquisition": true,
+      "leadConfiguration": "12-lead",
+      "leadNames": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "compressedAssetBytes": 73893,
+      "uncompressedAssetBytes": 374640,
+      "pilotCategory": "Ventricular hypertrophy or structural abnormality",
+      "category": "Pulmonary hypertension",
+      "rhythmTag": "Right ventricular hypertrophy / structural abnormality",
+      "difficulty": "Specialist / Board Examination",
+      "protectedClinicalLabels": {
+        "originalDiagnosticCodes": {
+          "RVH": 100,
+          "RAO/RAE": 100,
+          "IRBBB": 100,
+          "ABQRS": 0,
+          "SR": 0
+        },
+        "originalDiagnosticStatements": [
+          "RVH (100%): right ventricular hypertrophy",
+          "RAO/RAE (100%): right atrial overload/enlargement",
+          "IRBBB (100%): incomplete right bundle branch block",
+          "ABQRS (0%): abnormal QRS",
+          "SR (0%): sinus rhythm"
+        ],
+        "diagnosticSuperclasses": [
+          "HYP",
+          "CD"
+        ],
+        "diagnosticConfidenceSummary": "RVH:100%, RAO/RAE:100%, IRBBB:100%, ABQRS:0%, SR:0%",
+        "rhythmAnnotations": [
+          "SR: sinus rhythm"
+        ],
+        "recordingQualityNotes": [
+          "No PTB-XL artefact flags recorded"
+        ],
+        "validatedByHuman": true,
+        "sourceDemographics": {
+          "ageYears": 41,
+          "sex": "Female",
+          "recordingDevice": "CS-12",
+          "recordingSite": 2,
+          "heartAxis": "ARAD"
+        }
+      },
+      "qcReport": {
+        "passed": true,
+        "errorCount": 0,
+        "warningCount": 0,
+        "duplicateDetected": false,
+        "checksumVerified": true,
+        "calibrationVerified": true,
+        "leadCount": 12,
+        "expectedSamplesPerLead": 5000,
+        "durationSec": 10,
+        "samplingFrequencyHz": 500,
+        "issues": [],
+        "signalQuality": {
+          "status": "clean",
+          "missingSampleCount": 0,
+          "flatlineLeads": [],
+          "clippedLeads": [],
+          "artefactWarnings": [],
+          "baselineDriftIndicator": false,
+          "highFrequencyNoiseIndicator": false,
+          "technicalNotice": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+        },
+        "checkedAtIso": "2026-11-30T04:50:56.072Z",
+        "disclaimer": "Technical signal quality check only — does not constitute specialist diagnostic validation."
+      },
+      "provenance": {
+        "originalSource": "https://physionet.org/content/ptb-xl/1.0.3/",
+        "doi": "10.13026/kfzx-aw45",
+        "licence": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "ECG waveform derived from the PTB-XL dataset (v1.0.3, PhysioNet, DOI: 10.13026/kfzx-aw45; Wagner et al., Scientific Data 2020), licensed under CC-BY 4.0. Converted from WFDB Format 16 to millivolt JSON without signal filtering or morphological alteration.",
+        "deIdentificationStatus": "Verified De-Identified",
+        "specialistValidationStatus": "Pending Specialist Validation"
+      },
+      "workflowStatus": "Technical Validation",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "action": "imported",
+          "fromStatus": "Imported",
+          "toStatus": "Imported",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:56.058Z",
+          "notes": "Imported authentic 12-lead 500 Hz WFDB Format 16 recording from PTB-XL v1.0.3 (records500/00000/00222_hr)."
+        },
+        {
+          "action": "technical_validated",
+          "fromStatus": "Imported",
+          "toStatus": "Technical Validation",
+          "actorEmail": "bangled1995@gmail.com",
+          "actorUid": "phase3b_pilot_importer",
+          "timestampIso": "2026-11-30T04:50:56.058Z",
+          "notes": "Automated technical QC passed (0 errors, 0 warning(s)). Held unpublished pending specialist cardiology review."
+        }
+      ],
+      "importedBy": "bangled1995@gmail.com",
+      "importedAtIso": "2026-11-30T04:50:56.058Z",
+      "updatedAtIso": "2026-11-30T04:50:56.058Z"
+    }
+  ],
+  "importHistory": [
+    {
+      "importId": "imp_ptbxl_pilot_1796014256329",
+      "timestampIso": "2026-11-30T04:50:56.329Z",
+      "actorEmail": "bangled1995@gmail.com",
+      "actorUid": "phase3b_pilot_importer",
+      "datasetId": "ptb-xl",
+      "sourceType": "physionet_ptbxl_pilot",
+      "requestedCount": 20,
+      "importedCount": 20,
+      "rejectedCount": 0,
+      "duplicateCount": 0,
+      "importedCaseIds": [
+        "cardio_ecg_pilot_001",
+        "cardio_ecg_pilot_002",
+        "cardio_ecg_pilot_003",
+        "cardio_ecg_pilot_004",
+        "cardio_ecg_pilot_005",
+        "cardio_ecg_pilot_006",
+        "cardio_ecg_pilot_007",
+        "cardio_ecg_pilot_008",
+        "cardio_ecg_pilot_009",
+        "cardio_ecg_pilot_010",
+        "cardio_ecg_pilot_011",
+        "cardio_ecg_pilot_012",
+        "cardio_ecg_pilot_013",
+        "cardio_ecg_pilot_014",
+        "cardio_ecg_pilot_015",
+        "cardio_ecg_pilot_016",
+        "cardio_ecg_pilot_017",
+        "cardio_ecg_pilot_018",
+        "cardio_ecg_pilot_019",
+        "cardio_ecg_pilot_020"
+      ],
+      "errors": [],
+      "notes": "Controlled Phase 3B pilot import of 20 authentic human-validated 12-lead 500 Hz clinical ECG recordings from PTB-XL v1.0.3 (CC-BY 4.0). All records held unpublished awaiting specialist cardiology review."
+    }
+  ]
+}

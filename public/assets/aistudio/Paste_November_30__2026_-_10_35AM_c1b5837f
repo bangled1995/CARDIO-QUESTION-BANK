@@ -1,0 +1,1155 @@
+CARDIOLOGY MASTERCLASS — COMPLETE APPLICATION REMIX
+
+1. PRIMARY OBJECTIVE
+
+Transform this remixed Nephrology Masterclass application into a comprehensive postgraduate cardiology examination preparation platform named:
+
+CARDIOLOGY MASTERCLASS
+
+Subtitle:
+
+Advanced Cardiology Training | ESC · ACC · AHA Board Review
+
+The application must be specifically designed for:
+
+* Cardiology trainees and fellows.
+* Internal medicine specialists pursuing cardiology subspecialty training.
+* European Exam in Core Cardiology (EECC) candidates.
+* American cardiovascular disease board examination candidates.
+* Practising cardiologists undertaking continuing medical education.
+
+The academic standard should be comparable to high-quality postgraduate question banks such as Pastest, PassMedicine and specialist cardiology board review platforms, without copying their proprietary questions or content.
+
+Questions must be clinically challenging, evidence-based and focused on specialist-level clinical decision-making rather than simple factual recall.
+
+2. CRITICAL APPLICATION ISOLATION AND SAFETY
+
+This is a separate application derived from the existing Nephrology Masterclass.
+
+Under no circumstances modify, overwrite, delete or migrate data from the original Nephrology Masterclass application.
+
+Preserve the original application’s:
+
+* Source code and deployment.
+* Firebase database and security rules.
+* Question bank.
+* User accounts and learner progress.
+* Admin records.
+* GitHub repository.
+* API configuration.
+* Existing website.
+
+Use a separate Firebase project or an appropriately isolated database and application-specific collections with independently validated security rules.
+
+Do not connect cardiology content to existing nephrology question collections.
+
+If independent database configuration cannot be provisioned within the free tier, stop before performing database writes and explain the blocker.
+
+Do not enable paid billing, create paid infrastructure or expose API keys.
+
+Preserve the proven React, TypeScript, Vite, Express and Firebase architecture of the original application wherever appropriate.
+
+3. APPLICATION NAVIGATION
+
+Replace nephrology-specific navigation with:
+
+1. Dashboard
+2. Cardiology Question Bank
+3. ECG Masterclass
+4. Echocardiography Masterclass
+5. Coronary Angiography
+6. Advanced Cardiac Imaging
+7. Haemodynamics and Cardiac Catheterisation
+8. Interactive Clinical Cases
+9. Mock Examinations
+10. Guidelines Library
+11. Landmark Clinical Trials
+12. Cardiology Calculators
+13. AI Cardiology Tutor
+14. Flashcards
+15. Revision Centre
+16. Weakness Tracker
+17. Curriculum Tracker
+18. Bookmarks
+19. Evidence Updates
+20. Admin Portal
+
+Use a collapsible sidebar on desktop and a responsive navigation system on mobile devices.
+
+4. CARDIOLOGY QUESTION BANK
+
+Develop a target of 2,000 original, specialist-level single-best-answer questions.
+
+Use the following curriculum distribution:
+
+Topic	Target Questions
+Acute coronary syndromes	180
+Chronic coronary syndromes	140
+Heart failure and cardiomyopathies	220
+Arrhythmias and electrophysiology	220
+Valvular heart disease	200
+Cardiovascular imaging	160
+Preventive cardiology and lipid disorders	130
+Hypertension	100
+Interventional cardiology	140
+Adult congenital heart disease	90
+Pulmonary hypertension	80
+Pericardial and myocardial diseases	80
+Aortic and peripheral vascular diseases	80
+Cardiovascular disease in pregnancy	60
+Cardio-oncology	50
+Cardiac emergencies and critical care	70
+Cardiovascular pharmacology	50
+Infective endocarditis	50
+Total	2,000
+
+Map questions to the latest applicable ESC Core Curriculum and relevant American cardiovascular disease training and examination blueprints.
+
+Each question must include:
+
+* Unique permanent question ID.
+* Clinical vignette.
+* Five plausible answer options.
+* One clearly defensible best answer.
+* Detailed explanation of the correct answer.
+* Individual explanation of why each incorrect option is incorrect.
+* Relevant pathophysiology.
+* Clinical management implications.
+* Examination pearls.
+* Common examination traps.
+* Difficulty classification.
+* Curriculum category and subcategory.
+* Guideline source.
+* Guideline publication year.
+* Recommendation class and level of evidence when applicable.
+* Supporting landmark trial.
+* Verified DOI, PMID or official guideline URL where available.
+* Date of evidence verification.
+* Specialist review status.
+* Publication status.
+
+Questions should require integration of clinical findings, investigations, imaging, pharmacology, guidelines and management decisions.
+
+Avoid repetitive stems, obvious distractors, ambiguous answers and excessive memorisation questions.
+
+Do not generate all 2,000 questions in a single API request.
+
+Implement resumable, quota-aware batch generation with duplicate detection, persistent checkpoints and specialist review.
+
+All newly generated questions must remain unpublished until explicitly approved by an authorised specialist administrator.
+
+5. ECG MASTERCLASS
+
+Create a dedicated ECG interpretation module with a target of 300 additional visual cases.
+
+Include:
+
+Rhythm and conduction
+
+* Normal sinus rhythm.
+* Sinus node dysfunction.
+* Atrial fibrillation and atrial flutter.
+* AVNRT and AVRT.
+* Focal atrial tachycardia.
+* Multifocal atrial tachycardia.
+* Junctional rhythms.
+* First-degree, second-degree and complete AV block.
+* Bundle branch blocks.
+* Fascicular blocks.
+* Ventricular tachycardia.
+* Torsades de pointes.
+* Ventricular fibrillation.
+* Pacemaker rhythms and malfunction.
+
+Ischaemia and infarction
+
+* Anterior, inferior, lateral and posterior myocardial infarction.
+* Right ventricular infarction.
+* Wellens syndrome.
+* De Winter pattern.
+* Hyperacute T waves.
+* Modified Sgarbossa criteria.
+* Ischaemia in paced rhythms.
+* Reciprocal changes.
+* STEMI mimics.
+
+Inherited and structural disorders
+
+* Brugada patterns.
+* Long QT syndrome.
+* Short QT syndrome.
+* Wolff–Parkinson–White syndrome.
+* Arrhythmogenic cardiomyopathy.
+* Hypertrophic cardiomyopathy.
+* Ventricular hypertrophy and strain.
+* Pulmonary embolism-associated patterns.
+
+Metabolic and miscellaneous abnormalities
+
+* Hyperkalaemia.
+* Hypokalaemia.
+* Hypocalcaemia.
+* Hypercalcaemia.
+* Digoxin effect and toxicity.
+* Hypothermia.
+* Pericarditis.
+* Early repolarisation.
+* Lead misplacement.
+* ECG artefacts.
+
+ECG viewer requirements
+
+Implement an interactive ECG viewer with:
+
+* Standard 12-lead layout.
+* Rhythm strip.
+* Zoom and pan.
+* Full-screen viewing.
+* Calibration marker.
+* Standard paper speed of 25 mm/s where appropriate.
+* Standard gain of 10 mm/mV where appropriate.
+* Measurement grid.
+* Digital calipers.
+* Optional annotations revealed after answering.
+* Mobile-friendly image viewing.
+
+Each ECG case must teach a structured interpretation:
+
+1. Rate.
+2. Rhythm.
+3. Cardiac axis.
+4. PR interval.
+5. QRS duration and morphology.
+6. QT and QTc.
+7. R-wave progression.
+8. ST-segment abnormalities.
+9. T-wave abnormalities.
+10. Final diagnosis.
+11. Immediate and definitive management.
+
+Include questions asking users to identify the rhythm, culprit coronary artery, next investigation, emergency intervention or most appropriate treatment.
+
+Use properly licensed, de-identified ECG recordings or validated educational waveform simulations.
+
+Never use random AI-generated ECG images as clinically accurate diagnostic examples.
+
+Any simulated tracing must be clearly labelled and undergo specialist validation before publication.
+
+6. ECHOCARDIOGRAPHY MASTERCLASS
+
+Create a dedicated echocardiography module with a target of 200 additional visual cases.
+
+Support:
+
+* Transthoracic echocardiography.
+* Transoesophageal echocardiography.
+* Stress echocardiography.
+* 2D imaging.
+* M-mode.
+* Colour Doppler.
+* Pulsed-wave Doppler.
+* Continuous-wave Doppler.
+* Tissue Doppler.
+* Speckle-tracking echocardiography.
+* Global longitudinal strain.
+* Three-dimensional echocardiography where suitable media are available.
+
+Standard echocardiographic views
+
+Include teaching cases for:
+
+* Parasternal long-axis view.
+* Parasternal short-axis view.
+* Apical four-chamber view.
+* Apical two-chamber view.
+* Apical three-chamber view.
+* Apical five-chamber view.
+* Subcostal views.
+* Suprasternal notch view.
+* Standard TOE views.
+
+Clinical conditions
+
+Include:
+
+* Left ventricular systolic dysfunction.
+* Regional wall motion abnormalities.
+* Diastolic dysfunction.
+* HFpEF.
+* Dilated cardiomyopathy.
+* Hypertrophic cardiomyopathy.
+* Dynamic LVOT obstruction.
+* Restrictive cardiomyopathy.
+* Cardiac amyloidosis.
+* Takotsubo syndrome.
+* Aortic stenosis.
+* Aortic regurgitation.
+* Mitral stenosis.
+* Primary and secondary mitral regurgitation.
+* Tricuspid regurgitation.
+* Pulmonary hypertension.
+* Right ventricular dysfunction.
+* Pericardial effusion.
+* Cardiac tamponade.
+* Constrictive pericarditis.
+* Infective endocarditis.
+* Intracardiac thrombus.
+* Cardiac tumours.
+* Prosthetic valve dysfunction.
+* Congenital cardiac abnormalities.
+
+Echocardiography measurements and calculations
+
+Create interactive questions involving:
+
+* Simpson’s biplane ejection fraction.
+* LV volumes and dimensions.
+* LV mass index.
+* Relative wall thickness.
+* Left atrial volume index.
+* TAPSE.
+* RV fractional area change.
+* Tissue Doppler S′.
+* E/A ratio.
+* E/e′ ratio.
+* Tricuspid regurgitation velocity.
+* Estimated right atrial pressure.
+* Estimated pulmonary artery systolic pressure.
+* LVOT velocity-time integral.
+* Stroke volume.
+* Cardiac output.
+* Aortic valve area using the continuity equation.
+* Dimensionless velocity index.
+* Modified Bernoulli equation.
+* Pressure half-time.
+* PISA.
+* Effective regurgitant orifice area.
+* Regurgitant volume.
+* Regurgitant fraction.
+* Global longitudinal strain.
+
+Use the latest applicable ASE, EACVI, ESC and ACC/AHA recommendations for measurement methodology and disease severity classification.
+
+Account for limitations of measurements, loading conditions, rhythm disturbances and discordant findings.
+
+Echocardiography viewer
+
+Support:
+
+* Static images.
+* Cine-loop videos.
+* GIF or supported video playback.
+* Play and pause.
+* Playback speed adjustment.
+* Frame-by-frame review where supported.
+* Zoom.
+* Full-screen viewing.
+* Multiple simultaneous views.
+* Doppler waveform display.
+* Optional measurement overlays.
+* Annotated explanations revealed after answering.
+
+Do not reveal diagnostic labels before the learner submits an answer.
+
+Never fabricate realistic-looking echocardiograms or Doppler recordings and present them as validated clinical studies.
+
+If suitable licensed media are unavailable, create unpublished placeholders awaiting specialist-provided media.
+
+7. CORONARY ANGIOGRAPHY AND INTERVENTIONAL CARDIOLOGY
+
+Create a dedicated image and video-based module covering:
+
+* Coronary anatomy.
+* Coronary dominance.
+* Standard angiographic projections.
+* Culprit lesion identification.
+* Left main disease.
+* LAD, LCx and RCA disease.
+* Bifurcation lesions.
+* Chronic total occlusion.
+* Coronary calcification.
+* TIMI flow grading.
+* Coronary dissection.
+* Coronary embolism.
+* Spontaneous coronary artery dissection.
+* Fractional flow reserve.
+* Instantaneous wave-free ratio.
+* IVUS.
+* OCT.
+* PCI strategy.
+* Drug-eluting stents.
+* Drug-coated balloons.
+* Stent thrombosis.
+* In-stent restenosis.
+* CABG versus PCI.
+* Mechanical circulatory support.
+* Structural heart intervention.
+* TAVI.
+* Transcatheter edge-to-edge repair.
+* Left atrial appendage occlusion.
+
+Include clinical questions on procedural indications, antithrombotic management, complications and revascularisation strategy.
+
+8. ADVANCED CARDIAC IMAGING
+
+Include educational cases involving:
+
+* Cardiac MRI.
+* Late gadolinium enhancement.
+* Myocardial oedema.
+* T1 and T2 mapping.
+* Extracellular volume.
+* Ischaemic versus non-ischaemic scar.
+* Myocarditis.
+* Cardiac sarcoidosis.
+* Cardiac amyloidosis.
+* Cardiac iron overload.
+* CT coronary angiography.
+* Coronary artery calcium scoring.
+* CAD-RADS.
+* Nuclear myocardial perfusion imaging.
+* PET imaging.
+* Myocardial viability.
+* Multimodality imaging selection.
+
+Use validated media with verified provenance.
+
+9. HAEMODYNAMICS AND CARDIAC CATHETERISATION
+
+Develop interactive waveform and calculation questions involving:
+
+* Right atrial pressure.
+* Right ventricular pressure.
+* Pulmonary artery pressure.
+* Pulmonary capillary wedge pressure.
+* Left ventricular end-diastolic pressure.
+* Cardiac output.
+* Cardiac index.
+* Fick principle.
+* Thermodilution.
+* Pulmonary vascular resistance.
+* Systemic vascular resistance.
+* Transpulmonary gradient.
+* Qp/Qs.
+* Intracardiac oxygen saturation step-ups.
+* Precapillary and postcapillary pulmonary hypertension.
+* Cardiogenic shock.
+* Constrictive versus restrictive physiology.
+* Tamponade physiology.
+* Valvular pressure gradients.
+
+Use realistic, mathematically consistent simulated waveforms where appropriate, clearly labelled as educational simulations.
+
+10. GUIDELINE AND EVIDENCE REQUIREMENTS
+
+Base all clinical content on the latest applicable, officially published guidelines at the time of evidence verification.
+
+Prioritise:
+
+European sources
+
+* European Society of Cardiology (ESC).
+* European Association of Cardiovascular Imaging (EACVI).
+* European Heart Rhythm Association (EHRA).
+* Heart Failure Association (HFA).
+* European Association for Cardio-Thoracic Surgery (EACTS).
+* European Atherosclerosis Society (EAS).
+* European Society of Hypertension (ESH), where relevant.
+
+American sources
+
+* American College of Cardiology (ACC).
+* American Heart Association (AHA).
+* Heart Rhythm Society (HRS).
+* Heart Failure Society of America (HFSA).
+* American Society of Echocardiography (ASE).
+* Society for Cardiovascular Angiography and Interventions (SCAI).
+* Society of Cardiovascular Computed Tomography (SCCT).
+* Society for Cardiovascular Magnetic Resonance (SCMR).
+
+Use official clinical practice guidelines, focused updates, scientific statements and expert consensus documents.
+
+Cover the latest applicable recommendations for:
+
+* Acute coronary syndromes.
+* Chronic coronary disease and syndromes.
+* Atrial fibrillation.
+* Heart failure.
+* Valvular heart disease.
+* Hypertension.
+* Dyslipidaemia.
+* Cardiovascular prevention.
+* Cardiomyopathies.
+* Myocarditis and pericarditis.
+* Ventricular arrhythmias.
+* Sudden cardiac death prevention.
+* Cardiac pacing and CRT.
+* Supraventricular tachycardia.
+* Pulmonary hypertension.
+* Infective endocarditis.
+* Adult congenital heart disease.
+* Aortic disease.
+* Peripheral arterial disease.
+* Cardiovascular disease during pregnancy.
+* Cardio-oncology.
+* Echocardiography and cardiac imaging.
+* Resuscitation and emergency cardiovascular care.
+
+Do not assume a guideline is current merely because it has a recent publication year.
+
+Verify whether it has been superseded, updated, corrected or withdrawn.
+
+Distinguish formal guideline recommendations from expert consensus and emerging trial evidence.
+
+Never fabricate recommendation classes, evidence levels, citations, publication dates, DOIs or trial results.
+
+If a reference cannot be verified, mark it as requiring evidence verification and prevent automatic publication.
+
+11. ESC VERSUS ACC/AHA GUIDELINE COMPARISON
+
+Create a dedicated comparison feature.
+
+For relevant questions and clinical topics, display:
+
+Parameter	European Recommendation	American Recommendation
+Guideline source	Verified ESC source	Verified ACC/AHA source
+Publication year	Actual year	Actual year
+Diagnostic criteria	European criteria	American criteria
+Treatment threshold	European threshold	American threshold
+Recommended treatment	European strategy	American strategy
+Class of recommendation	If applicable	If applicable
+Level of evidence	If applicable	If applicable
+Clinical implications	Explanation	Explanation
+
+Highlight important differences involving:
+
+* Hypertension definitions and targets.
+* LDL-C targets and treatment thresholds.
+* Atrial fibrillation stroke-risk assessment.
+* Anticoagulation indications.
+* Heart failure pharmacotherapy.
+* ICD and CRT indications.
+* Coronary revascularisation.
+* Duration of dual antiplatelet therapy.
+* Aortic stenosis intervention.
+* TAVI versus SAVR.
+* Mitral regurgitation intervention.
+* Cardiovascular prevention.
+
+If the recommendations differ, explain both approaches rather than arbitrarily treating one as incorrect.
+
+When an examination question depends on a specific guideline framework, explicitly identify that framework in the question stem.
+
+12. LANDMARK CLINICAL TRIALS LIBRARY
+
+Create a searchable landmark trial library.
+
+Include verified landmark studies and their subsequent updates across cardiology.
+
+Initial trial candidates should include:
+
+Heart failure
+
+* PARADIGM-HF
+* DAPA-HF
+* EMPEROR-Reduced
+* EMPEROR-Preserved
+* DELIVER
+* RALES
+* EPHESUS
+* EMPHASIS-HF
+* VICTORIA
+* GALACTIC-HF
+* STRONG-HF
+* FINEARTS-HF
+* STEP-HFpEF
+* SUMMIT
+
+Coronary artery disease
+
+* COURAGE
+* ISCHEMIA
+* FAME
+* FAME 2
+* FAME 3
+* ORBITA
+* ORBITA-2
+* COMPLETE
+* DANAMI-3–PRIMULTI
+* CULPRIT-SHOCK
+* EXCEL
+* NOBLE
+* SYNTAX
+
+Lipid management and prevention
+
+* FOURIER
+* ODYSSEY OUTCOMES
+* IMPROVE-IT
+* REDUCE-IT
+* CLEAR Outcomes
+* SELECT
+* SPRINT
+
+Atrial fibrillation and electrophysiology
+
+* AFFIRM
+* EAST-AFNET 4
+* CABANA
+* CASTLE-AF
+* ARISTOTLE
+* RE-LY
+* ROCKET AF
+* ENGAGE AF-TIMI 48
+* AUGUSTUS
+* ARTESiA
+* NOAH-AFNET 6
+
+Valvular heart disease
+
+* PARTNER trial programme
+* COAPT
+* MITRA-FR
+* EVOLUT trial programme
+* EARLY TAVR
+* RESHAPE-HF2
+* TRILUMINATE Pivotal
+
+Devices and cardiomyopathies
+
+* MADIT-II
+* SCD-HeFT
+* DANISH
+* COMPANION
+* CARE-HF
+* RAFT
+* EXPLORER-HCM
+* VALOR-HCM
+* ATTR-ACT
+* HELIOS-B
+
+For every trial, include:
+
+* Full trial name.
+* Publication year.
+* Journal.
+* Study design.
+* Sample size.
+* Population.
+* Inclusion criteria.
+* Exclusion criteria.
+* Intervention.
+* Comparator.
+* Primary endpoint.
+* Secondary endpoints.
+* Absolute and relative effect estimates.
+* Confidence intervals.
+* Statistical significance.
+* Adverse events.
+* Number needed to treat or harm where valid.
+* Limitations.
+* Clinical applicability.
+* Guideline implications.
+* Verified publication reference.
+
+Distinguish primary trial results from subgroup analyses, follow-up publications and exploratory findings.
+
+Automatically identify newer relevant trials through verified evidence surveillance, but never publish unverified summaries.
+
+13. INTERACTIVE CLINICAL CASE SIMULATOR
+
+Create sequential clinical scenarios that simulate real cardiology practice.
+
+Examples:
+
+* Acute STEMI.
+* NSTEMI with multivessel disease.
+* Cardiogenic shock.
+* Acute decompensated heart failure.
+* Ventricular tachycardia.
+* Atrial fibrillation with haemodynamic instability.
+* Severe symptomatic aortic stenosis.
+* Acute severe mitral regurgitation.
+* Prosthetic valve thrombosis.
+* Infective endocarditis.
+* Cardiac tamponade.
+* Acute aortic dissection.
+* Pulmonary embolism.
+* Myocarditis.
+* Electrical storm.
+* Pregnancy-associated cardiac disease.
+
+Each case should progress through:
+
+1. Initial presentation.
+2. History and physical examination.
+3. Initial investigations.
+4. ECG interpretation.
+5. Echocardiography or other imaging.
+6. Differential diagnosis.
+7. Immediate management.
+8. Definitive treatment.
+9. Complications.
+10. Follow-up and secondary prevention.
+
+Allow users to choose investigations and management steps.
+
+Provide feedback explaining the consequences of decisions.
+
+Clearly identify simulated cases as educational and not intended for real-time patient management.
+
+14. CARDIOLOGY CALCULATORS
+
+Develop validated calculators for:
+
+* CHA₂DS₂-VASc.
+* CHA₂DS₂-VA.
+* HAS-BLED.
+* GRACE risk score.
+* TIMI risk scores.
+* PRECISE-DAPT.
+* DAPT score.
+* ARC-HBR criteria.
+* SCORE2 and SCORE2-OP.
+* PREVENT cardiovascular risk equations.
+* HCM sudden cardiac death risk.
+* H₂FPEF score.
+* HFA-PEFF algorithm.
+* QTc using Bazett and Fridericia formulae.
+* Cardiac output and cardiac index.
+* Pulmonary vascular resistance.
+* Systemic vascular resistance.
+* Aortic valve area.
+* Stroke volume.
+* Ejection fraction.
+* Regurgitant volume and fraction.
+* Estimated pulmonary artery systolic pressure.
+
+For each calculator, provide:
+
+* Intended patient population.
+* Required variables.
+* Formula or validated algorithm.
+* Units.
+* Interpretation.
+* Limitations.
+* Verified source.
+* Guideline-specific applicability.
+
+Do not use invented scoring equations or approximate proprietary algorithms.
+
+Where a validated implementation cannot be established, provide a link to the official calculator rather than an inaccurate result.
+
+15. MOCK EXAMINATION SYSTEM
+
+Create the following examination modes:
+
+* Quick quiz: 10 questions.
+* Topic assessment: 25 questions.
+* Standard mock: 50 questions.
+* Extended mock: 100 questions.
+* Full-length EECC-style mock.
+* ECG-only examination.
+* Echocardiography-only examination.
+* Mixed visual interpretation examination.
+* Landmark trial examination.
+* Guidelines comparison examination.
+
+Make full-length examination settings configurable and align them with verified current official examination specifications.
+
+Include:
+
+* Countdown timer.
+* Flag for review.
+* Question navigation.
+* Automatic saving.
+* Resume interrupted examination.
+* Examination mode without immediate feedback.
+* Tutor mode with immediate feedback.
+* Detailed post-examination explanations.
+* Curriculum-specific performance analysis.
+* Time spent per question.
+* Difficulty-adjusted performance summaries.
+* Personalised revision recommendations.
+
+16. AI CARDIOLOGY TUTOR
+
+Adapt the existing AI Tutor into a specialist cardiology tutor.
+
+The tutor must be capable of:
+
+* Explaining cardiology concepts.
+* Discussing ECG interpretation.
+* Explaining echocardiographic measurements.
+* Teaching cardiac haemodynamics.
+* Comparing ESC and ACC/AHA recommendations.
+* Explaining landmark trials.
+* Generating educational clinical cases.
+* Conducting simulated cardiology viva examinations.
+* Explaining incorrect examination answers.
+* Creating personalised revision plans.
+* Generating flashcards.
+* Identifying weaknesses from learner performance.
+
+Where image upload is supported, allow users to submit de-identified ECGs and echocardiographic images for educational discussion.
+
+Clearly communicate uncertainty, limitations and the need for specialist confirmation.
+
+Never claim definitive diagnostic accuracy from an uploaded image.
+
+Keep all Gemini API calls server-side.
+
+Implement rate limits, quota-aware handling and graceful failure when free-tier API limits are reached.
+
+17. DASHBOARD AND LEARNING ANALYTICS
+
+Create a modern dashboard displaying:
+
+* Total questions attempted.
+* Percentage correct.
+* Question-bank completion.
+* ECG interpretation accuracy.
+* Echocardiography interpretation accuracy.
+* Mock examination performance.
+* Study streak.
+* Daily study target.
+* Weekly study activity.
+* Weakest curriculum topics.
+* Recommended revision topics.
+* Recently updated guidelines.
+* Recently published trials.
+* Bookmarked questions.
+* Upcoming examination countdown.
+
+Implement spaced repetition and adaptive question recommendations.
+
+Allow learners to filter questions by:
+
+* Topic.
+* Subtopic.
+* Difficulty.
+* Guideline organisation.
+* Question type.
+* Image-based questions.
+* Unanswered questions.
+* Previously incorrect questions.
+* Bookmarked questions.
+* Previously flagged questions.
+
+Preserve persistent user progress using the independently configured cardiology Firestore database.
+
+18. VISUAL DESIGN AND USER EXPERIENCE
+
+Redesign the application with a premium cardiology identity.
+
+Use:
+
+* Deep navy blue.
+* Clinical white.
+* Subtle burgundy or crimson accents.
+* Muted slate backgrounds.
+* High-contrast typography.
+* Clean, professional medical iconography.
+* Optional dark mode.
+
+Create a cardiology-themed logo incorporating a stylised heart and ECG waveform.
+
+Avoid excessive animation, decorative gradients and clutter.
+
+The application should resemble a professional postgraduate medical education platform rather than a generic AI chatbot.
+
+Ensure responsive layouts for:
+
+* Desktop.
+* Laptop.
+* Tablet.
+* iPhone.
+* Android.
+
+Optimise visual question viewers for both portrait and landscape orientation.
+
+19. ADMIN PORTAL AND SPECIALIST GOVERNANCE
+
+Preserve the original application’s specialist approval architecture.
+
+Create cardiology-specific administrative tools for:
+
+* Question generation.
+* ECG case creation.
+* Echocardiography case creation.
+* Image and video management.
+* Guideline management.
+* Trial management.
+* Clinical case generation.
+* Question editing.
+* Specialist approval.
+* Duplicate detection.
+* Question reporting.
+* Evidence verification.
+* Publication control.
+* User management.
+* Backup and export.
+
+Use the following content workflow:
+
+Draft → Evidence Verification → Specialist Review → Approved → Published.
+
+Allow specialist reviewers to return, reject, flag, edit or withdraw content.
+
+Record:
+
+* Creator identity.
+* Reviewer identity.
+* Creation date.
+* Last revision date.
+* Evidence verification date.
+* Approval history.
+* Publication history.
+* Reason for withdrawal.
+
+Unpublished, rejected or withdrawn content must never appear in learner-facing question banks, mock examinations or revision recommendations.
+
+Preserve transactional Firestore writes, concurrency protection, durable checkpoints and server-side verification.
+
+20. MEDICAL MEDIA SOURCES AND COPYRIGHT
+
+Use only legally reusable medical media.
+
+Potential sources for evaluation include:
+
+* PhysioNet datasets.
+* PTB-XL.
+* MIT-BIH Arrhythmia Database.
+* Wikimedia Commons.
+* Open-access medical journal figures with appropriate licences.
+* Appropriately licensed institutional educational datasets.
+* Specialist-uploaded, de-identified educational recordings.
+
+Verify the licence of each dataset and individual media item before incorporation.
+
+Do not assume that publicly accessible medical images are automatically reusable.
+
+Store the following metadata for every image or video:
+
+* Original source.
+* Source URL.
+* Author or institution.
+* Licence.
+* Attribution requirements.
+* Media type.
+* Diagnostic category.
+* De-identification status.
+* Specialist validation status.
+
+Do not scrape or reproduce proprietary question banks, textbooks, subscription-based ECG libraries or copyrighted echocardiography collections without permission.
+
+Use validated waveform rendering from numerical ECG data where possible.
+
+Never use patient-identifiable medical images or confidential clinical records.
+
+21. AUTOMATIC EVIDENCE SURVEILLANCE
+
+Adapt the existing evidence surveillance system to cardiology.
+
+Monitor verified sources including:
+
+* ESC official guidelines.
+* ACC clinical guidance.
+* AHA professional guidelines.
+* ASE and EACVI publications.
+* PubMed.
+* European Heart Journal.
+* Journal of the American College of Cardiology.
+* Circulation.
+* JAMA Cardiology.
+* New England Journal of Medicine.
+* The Lancet.
+
+Identify:
+
+* Newly published guidelines.
+* Focused guideline updates.
+* Landmark randomised controlled trials.
+* Major systematic reviews.
+* Important safety updates.
+* Corrections and retractions.
+* Changes affecting existing examination answers.
+
+Create an evidence impact review system that identifies potentially outdated questions.
+
+Notify administrators when a question may require revision.
+
+Do not automatically alter or publish clinical recommendations without specialist review.
+
+Use scheduled, quota-aware evidence checks with persistent checkpoints and manual refresh capability.
+
+22. FREE WEBSITE HOSTING REQUIREMENTS
+
+The application must remain deployable as a free browser-based website.
+
+Preserve compatibility with:
+
+* Google AI Studio.
+* A separate private GitHub repository.
+* Render Free Web Service.
+* Firebase free-tier resources.
+* Eligible Gemini free-tier API usage.
+
+Maintain:
+
+* Production-ready Express server.
+* Vite production build.
+* Node.js runtime compatibility.
+* process.env.PORT support.
+* Binding to 0.0.0.0.
+* Lightweight /api/health endpoint.
+* Server-side secret management.
+* Firebase authentication.
+* Bounded Firestore pagination.
+* Lazy loading of questions.
+* Lazy loading of medical images and videos.
+* Session-based caching.
+* Resumable batch generation.
+* Graceful handling of API quota exhaustion.
+
+Do not download the entire question bank or media library at application startup.
+
+Do not store large image or video files as base64 strings in Firestore documents.
+
+Do not rely on Render’s ephemeral local disk for permanent medical media storage.
+
+Use verified, licensed remote media URLs or a separately validated free-tier media storage solution.
+
+If persistent media storage requires billing, clearly identify the limitation and retain a safe alternative without automatically upgrading.
+
+Do not enable paid services.
+
+23. IMPLEMENTATION PHASES
+
+Do not attempt to implement the entire application in one uncontrolled operation.
+
+Proceed in the following phases:
+
+Phase 1 — Application isolation and cardiology redesign
+
+* Establish a separate application identity.
+* Protect the original nephrology application.
+* Configure independent data isolation.
+* Replace nephrology-specific branding.
+* Replace navigation and curriculum categories.
+* Adapt the dashboard.
+* Preserve authentication and security architecture.
+* Confirm the application builds successfully.
+
+Phase 2 — Cardiology question-bank infrastructure
+
+* Implement cardiology question schemas.
+* Create curriculum categories.
+* Adapt the question-bank interface.
+* Implement guideline references and comparison fields.
+* Implement specialist review.
+* Generate a small pilot set of original questions as unpublished drafts.
+* Validate question structure and persistence.
+
+Phase 3 — ECG Masterclass
+
+* Implement the ECG viewer.
+* Add licensed or validated simulated ECG cases.
+* Implement structured interpretation.
+* Add digital measurement tools.
+* Test mobile compatibility.
+
+Phase 4 — Echocardiography and imaging
+
+* Implement image and video viewers.
+* Add echocardiography measurement questions.
+* Add Doppler interpretation.
+* Add angiography and advanced imaging modules.
+* Validate media licensing and provenance.
+
+Phase 5 — Advanced learning features
+
+* Adapt the AI Tutor.
+* Implement clinical case simulation.
+* Adapt mock examinations.
+* Implement calculators.
+* Adapt flashcards, weakness tracking and revision planning.
+
+Phase 6 — Guidelines and clinical evidence
+
+* Implement the guidelines library.
+* Implement European versus American guideline comparisons.
+* Implement landmark trial summaries.
+* Implement cardiology evidence surveillance.
+
+Phase 7 — Content expansion
+
+* Expand towards 2,000 general cardiology questions.
+* Expand towards 300 ECG cases.
+* Expand towards 200 echocardiography cases.
+* Use controlled, resumable batches.
+* Keep all new content unpublished pending review.
+* Prevent duplicate questions.
+* Monitor API and database quotas.
+
+Phase 8 — Production deployment
+
+* Run TypeScript checks.
+* Run production build.
+* Test authentication.
+* Test security boundaries.
+* Test persistent data.
+* Test mobile layouts.
+* Test media viewers.
+* Prepare a separate private GitHub repository.
+* Prepare Render free hosting configuration.
+
+24. NON-NEGOTIABLE DEVELOPMENT RULES
+
+* Never modify the original Nephrology Masterclass application.
+* Never delete existing data without explicit authorisation.
+* Never expose API keys.
+* Never automatically enable paid services.
+* Never fabricate medical references.
+* Never fabricate guideline recommendations.
+* Never fabricate trial results.
+* Never present unvalidated AI-generated medical images as authentic diagnostic recordings.
+* Never publish unreviewed AI-generated clinical questions.
+* Never copy proprietary question-bank content.
+* Never sacrifice existing application security.
+* Never proceed to the next implementation phase if the current phase fails to build.
+* Never claim that a test passed unless it was actually executed successfully.
+* Never claim that a database, media file or external service was configured unless verified.
+
+25. INITIAL EXECUTION INSTRUCTION
+
+Begin with Phase 1 only.
+
+Implement the independent cardiology application identity, safe data isolation, cardiology curriculum, navigation and dashboard.
+
+Reuse existing reliable components and infrastructure instead of unnecessarily rebuilding the entire application.
+
+Do not generate the complete question bank yet.
+
+Do not perform live database writes until independent cardiology data isolation has been confirmed.
+
+Run TypeScript checks and the production build.
+
+At completion, provide:
+
+1. Files modified.
+2. New application structure.
+3. Database isolation method.
+4. Confirmation that the original Nephrology Masterclass remains untouched.
+5. Features successfully adapted.
+6. Build and test results.
+7. Remaining limitations.
+8. Free-tier compatibility.
+9. Any actions requiring my approval.
+10. Recommended next implementation phase.
+
+End the report with:
+
+CARDIOLOGY MASTERCLASS — PHASE 1 COMPLETE. READY FOR CARDIOLOGY QUESTION BANK DEVELOPMENT.
+
+Only use this completion statement if all mandatory Phase 1 checks have passed.

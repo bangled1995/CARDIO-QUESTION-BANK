@@ -1,0 +1,2688 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny — blocks all non-cardio_* legacy paths)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'bangled1995@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'bangled1995@gmail.com' ||
+        exists(/databases/$(database)/documents/cardio_admins/$(request.auth.uid))
+      );
+    }
+
+    function isAuthenticatedReviewerAttribution(val) {
+      return isVerified() && val is string && (
+        ('email' in request.auth.token && request.auth.token.email is string && val == request.auth.token.email) ||
+        val == request.auth.uid
+      );
+    }
+
+    function isValidWorkflowStatus(status) {
+      return status in [
+        'Imported',
+        'Technical Validation',
+        'Draft',
+        'Evidence Verification',
+        'Specialist Review',
+        'Approved',
+        'Published',
+        'Returned for Revision',
+        'Rejected',
+        'Withdrawn'
+      ];
+    }
+
+    function hasSpecialistPublishApproval(data) {
+      return data.published == false || (
+        data.workflowStatus == 'Published' &&
+        'reviewedBy' in data &&
+        data.reviewedBy is string &&
+        data.reviewedBy.size() >= 3 &&
+        data.reviewedBy.size() <= 150
+      );
+    }
+
+    function isLinkedEcgCasePublished(caseId) {
+      return exists(/databases/$(database)/documents/cardio_ecg_cases/$(caseId)) &&
+        get(/databases/$(database)/documents/cardio_ecg_cases/$(caseId)).data.published == true &&
+        get(/databases/$(database)/documents/cardio_ecg_cases/$(caseId)).data.workflowStatus == 'Published';
+    }
+
+    function isLinkedEchoCasePublished(caseId) {
+      return exists(/databases/$(database)/documents/cardio_echo_cases/$(caseId)) &&
+        get(/databases/$(database)/documents/cardio_echo_cases/$(caseId)).data.published == true &&
+        get(/databases/$(database)/documents/cardio_echo_cases/$(caseId)).data.workflowStatus == 'Published';
+    }
+
+    function isLinkedAngioCasePublished(caseId) {
+      return exists(/databases/$(database)/documents/cardio_angio_cases/$(caseId)) &&
+        get(/databases/$(database)/documents/cardio_angio_cases/$(caseId)).data.published == true &&
+        get(/databases/$(database)/documents/cardio_angio_cases/$(caseId)).data.workflowStatus == 'Published';
+    }
+
+    function isLinkedCmrCasePublished(caseId) {
+      return exists(/databases/$(database)/documents/cardio_cmr_cases/$(caseId)) &&
+        get(/databases/$(database)/documents/cardio_cmr_cases/$(caseId)).data.published == true &&
+        get(/databases/$(database)/documents/cardio_cmr_cases/$(caseId)).data.workflowStatus == 'Published';
+    }
+
+    function isLinkedCtCasePublished(caseId) {
+      return exists(/databases/$(database)/documents/cardio_ct_cases/$(caseId)) &&
+        get(/databases/$(database)/documents/cardio_ct_cases/$(caseId)).data.published == true &&
+        get(/databases/$(database)/documents/cardio_ct_cases/$(caseId)).data.workflowStatus == 'Published';
+    }
+
+    function isLinkedHaemodynamicsCasePublished(caseId) {
+      return exists(/databases/$(database)/documents/cardio_haemodynamics_cases/$(caseId)) &&
+        get(/databases/$(database)/documents/cardio_haemodynamics_cases/$(caseId)).data.published == true &&
+        get(/databases/$(database)/documents/cardio_haemodynamics_cases/$(caseId)).data.workflowStatus == 'Published';
+    }
+
+    function isLinkedIntegratedCasePublished(caseId) {
+      return exists(/databases/$(database)/documents/cardio_integrated_cases/$(caseId)) &&
+        get(/databases/$(database)/documents/cardio_integrated_cases/$(caseId)).data.published == true &&
+        get(/databases/$(database)/documents/cardio_integrated_cases/$(caseId)).data.workflowStatus == 'Published';
+    }
+
+    // 3. Static Entity Validation Blueprints (Zero DB Reads)
+    function isValidAdminRecord(data, expectedUid) {
+      return data.keys().hasAll(['uid', 'email', 'grantedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == expectedUid &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 256 &&
+        data.grantedAt is timestamp;
+    }
+
+    function isValidUserProfile(data, expectedUid) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'studyStreak', 'totalAttempted', 'totalCorrect', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoUrl', 'institution', 'trainingLevel',
+          'targetExamName', 'targetExamDate', 'dailyQuestionTarget', 'dailyVisualCaseTarget',
+          'preferredGuidelineLens', 'studyPlannerJson', 'studyStreak', 'lastActiveDate',
+          'lastLoginAt', 'totalAttempted', 'totalCorrect', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == expectedUid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 256)) &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 512)) &&
+        (!('institution' in data) || (data.institution is string && data.institution.size() <= 160)) &&
+        (!('trainingLevel' in data) || (data.trainingLevel is string && data.trainingLevel.size() <= 100)) &&
+        (!('targetExamName' in data) || (data.targetExamName is string && data.targetExamName.size() <= 120)) &&
+        (!('targetExamDate' in data) || (data.targetExamDate is string && data.targetExamDate.size() <= 32)) &&
+        (!('dailyQuestionTarget' in data) || (data.dailyQuestionTarget is number && data.dailyQuestionTarget >= 5 && data.dailyQuestionTarget <= 150)) &&
+        (!('dailyVisualCaseTarget' in data) || (data.dailyVisualCaseTarget is number && data.dailyVisualCaseTarget >= 1 && data.dailyVisualCaseTarget <= 50)) &&
+        (!('preferredGuidelineLens' in data) || data.preferredGuidelineLens in ['Both ESC & ACC/AHA', 'ESC Primary', 'ACC/AHA Primary']) &&
+        (!('studyPlannerJson' in data) || (data.studyPlannerJson is string && data.studyPlannerJson.size() <= 2048)) &&
+        (!('lastActiveDate' in data) || (data.lastActiveDate is string && data.lastActiveDate.size() <= 32)) &&
+        (!('lastLoginAt' in data) || (data.lastLoginAt is string && data.lastLoginAt.size() <= 40)) &&
+        data.studyStreak is number && data.studyStreak >= 0 && data.studyStreak <= 10000 &&
+        data.totalAttempted is number && data.totalAttempted >= 0 && data.totalAttempted <= 1000000 &&
+        data.totalCorrect is number && data.totalCorrect >= 0 && data.totalCorrect <= 1000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidQuestionAttempt(data, expectedUid, expectedAttemptId) {
+      return data.keys().hasAll([
+          'userId', 'questionId', 'topic', 'modality', 'selectedIndex', 'isCorrect',
+          'attemptCount', 'incorrectCount', 'timeSpentSec', 'bookmarked', 'flagged',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'questionId', 'topic', 'subcategory', 'difficulty', 'guidelineFramework',
+          'hasTrialReferences', 'modality', 'ecgDomain', 'ecgCategory', 'linkedEcgCaseId',
+          'echoDomain', 'echoCurriculumCategory', 'linkedEchoCaseId',
+          'cmrDomain', 'cmrCurriculumCategory', 'linkedCmrCaseId',
+          'ctDomain', 'ctCurriculumCategory', 'linkedCtCaseId',
+          'haemodynamicsDomain', 'haemodynamicsCurriculumCategory', 'linkedHaemodynamicsCaseId',
+          'measurementErrorDelta', 'confidenceLevel', 'selectedIndex', 'isCorrect',
+          'attemptCount', 'incorrectCount', 'timeSpentSec', 'bookmarked', 'flagged',
+          'personalNote', 'questionVersion', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        isValidId(data.questionId) &&
+        data.questionId == expectedAttemptId &&
+        data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 120 &&
+        (!('subcategory' in data) || (data.subcategory is string && data.subcategory.size() <= 160)) &&
+        (!('difficulty' in data) || data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination']) &&
+        (!('guidelineFramework' in data) || data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General']) &&
+        (!('hasTrialReferences' in data) || data.hasTrialReferences is bool) &&
+        data.modality in ['qbank', 'ecg', 'echo', 'angiography', 'cmr', 'ct', 'imaging', 'haemodynamics', 'integrated_case', 'evidence'] &&
+        (!('ecgDomain' in data) || data.ecgDomain in ['diagnosis', 'measurement', 'management']) &&
+        (!('ecgCategory' in data) || (data.ecgCategory is string && data.ecgCategory.size() <= 120)) &&
+        (!('linkedEcgCaseId' in data) || isValidId(data.linkedEcgCaseId)) &&
+        (!('echoDomain' in data) || data.echoDomain in ['authentic_video_interpretation', 'constructed_haemodynamic_calculation', 'guideline_clinical_reasoning']) &&
+        (!('echoCurriculumCategory' in data) || (data.echoCurriculumCategory is string && data.echoCurriculumCategory.size() <= 140)) &&
+        (!('linkedEchoCaseId' in data) || isValidId(data.linkedEchoCaseId)) &&
+        (!('cmrDomain' in data) || data.cmrDomain in ['imaging_sequence_recognition', 'constructed_numerical_quantification', 'guideline_clinical_reasoning']) &&
+        (!('cmrCurriculumCategory' in data) || (data.cmrCurriculumCategory is string && data.cmrCurriculumCategory.size() <= 140)) &&
+        (!('linkedCmrCaseId' in data) || isValidId(data.linkedCmrCaseId)) &&
+        (!('ctDomain' in data) || data.ctDomain in ['ct_imaging_anatomy_recognition', 'constructed_ct_quantification', 'guideline_ct_clinical_reasoning']) &&
+        (!('ctCurriculumCategory' in data) || (data.ctCurriculumCategory is string && data.ctCurriculumCategory.size() <= 140)) &&
+        (!('linkedCtCaseId' in data) || isValidId(data.linkedCtCaseId)) &&
+        (!('haemodynamicsDomain' in data) || data.haemodynamicsDomain in ['waveform_interpretation', 'constructed_numerical_calculation', 'guideline_clinical_reasoning']) &&
+        (!('haemodynamicsCurriculumCategory' in data) || (data.haemodynamicsCurriculumCategory is string && data.haemodynamicsCurriculumCategory.size() <= 140)) &&
+        (!('linkedHaemodynamicsCaseId' in data) || isValidId(data.linkedHaemodynamicsCaseId)) &&
+        (!('measurementErrorDelta' in data) || (data.measurementErrorDelta is number && data.measurementErrorDelta >= -10000 && data.measurementErrorDelta <= 10000)) &&
+        (!('confidenceLevel' in data) || data.confidenceLevel in ['low', 'medium', 'high']) &&
+        data.selectedIndex is number && data.selectedIndex >= -1 && data.selectedIndex <= 4 &&
+        data.isCorrect is bool &&
+        data.attemptCount is number && data.attemptCount >= 0 && data.attemptCount <= 10000 &&
+        data.incorrectCount is number && data.incorrectCount >= 0 && data.incorrectCount <= 10000 &&
+        data.timeSpentSec is number && data.timeSpentSec >= 0 && data.timeSpentSec <= 86400 &&
+        data.bookmarked is bool &&
+        data.flagged is bool &&
+        (!('personalNote' in data) || (data.personalNote is string && data.personalNote.size() <= 2000)) &&
+        (!('questionVersion' in data) || (data.questionVersion is number && data.questionVersion >= 1 && data.questionVersion <= 10000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEcgExamSessionCore(data, expectedUid, expectedSessionId) {
+      return isValidId(data.sessionId) &&
+        data.sessionId == expectedSessionId &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        data.modeId in [
+          'quick_5', 'standard_10', 'mock_20', 'extended_30', 'comprehensive_50',
+          'rhythm_challenge', 'ischaemia_challenge', 'conduction_challenge',
+          'measurement_challenge', 'management_challenge', 'structured_viva',
+          'adaptive_revision', 'daily_challenge', 'custom_exam'
+        ] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 180 &&
+        data.deliveryMode in ['exam', 'tutor'] &&
+        data.timed is bool &&
+        data.totalDurationSec is number && data.totalDurationSec >= 0 && data.totalDurationSec <= 28800 &&
+        data.startedAtMs is number && data.startedAtMs > 0 &&
+        (!('deadlineMs' in data) || data.deadlineMs == null || (data.deadlineMs is number && data.deadlineMs >= data.startedAtMs)) &&
+        (!('submittedAtMs' in data) || data.submittedAtMs == null || (data.submittedAtMs is number && data.submittedAtMs >= data.startedAtMs)) &&
+        data.status in ['in_progress', 'submitted', 'expired'];
+    }
+
+    function isValidEcgExamSessionPayload(data) {
+      return data.currentIndex is number && data.currentIndex >= 0 && data.currentIndex <= 100 &&
+        data.questionIds is list && data.questionIds.size() >= 1 && data.questionIds.size() <= 100 &&
+        (!('questionVersions' in data) || (data.questionVersions is map && data.questionVersions.size() <= 100)) &&
+        (!('optionOrders' in data) || (data.optionOrders is map && data.optionOrders.size() <= 100)) &&
+        (!('selectedDisplayAnswers' in data) || (data.selectedDisplayAnswers is map && data.selectedDisplayAnswers.size() <= 100)) &&
+        (!('measurementInputs' in data) || (data.measurementInputs is map && data.measurementInputs.size() <= 100)) &&
+        (!('confidenceByQuestion' in data) || (data.confidenceByQuestion is map && data.confidenceByQuestion.size() <= 100)) &&
+        (!('revealedQuestionIds' in data) || (data.revealedQuestionIds is list && data.revealedQuestionIds.size() <= 100)) &&
+        (!('flaggedIds' in data) || (data.flaggedIds is list && data.flaggedIds.size() <= 100)) &&
+        (!('withdrawnQuestionIds' in data) || (data.withdrawnQuestionIds is list && data.withdrawnQuestionIds.size() <= 100)) &&
+        (!('timeSpentByQuestionSec' in data) || (data.timeSpentByQuestionSec is map && data.timeSpentByQuestionSec.size() <= 100)) &&
+        (!('percentageScore' in data) || data.percentageScore == null || (data.percentageScore is number && data.percentageScore >= 0 && data.percentageScore <= 100)) &&
+        (!('correctCount' in data) || (data.correctCount is number && data.correctCount >= 0 && data.correctCount <= 100)) &&
+        (!('scoredQuestions' in data) || (data.scoredQuestions is number && data.scoredQuestions >= 0 && data.scoredQuestions <= 100)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEcgExamSession(data, expectedUid, expectedSessionId) {
+      return data.keys().hasAll([
+          'sessionId', 'userId', 'modeId', 'title', 'deliveryMode', 'timed',
+          'totalDurationSec', 'startedAtMs', 'status', 'currentIndex',
+          'questionIds', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sessionId', 'userId', 'modeId', 'title', 'deliveryMode', 'timed',
+          'totalDurationSec', 'startedAtMs', 'deadlineMs', 'submittedAtMs',
+          'status', 'currentIndex', 'questionIds', 'questionVersions', 'optionOrders',
+          'selectedDisplayAnswers', 'measurementInputs', 'confidenceByQuestion',
+          'revealedQuestionIds', 'flaggedIds', 'withdrawnQuestionIds',
+          'timeSpentByQuestionSec', 'percentageScore', 'correctCount',
+          'scoredQuestions', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidEcgExamSessionCore(data, expectedUid, expectedSessionId) &&
+        isValidEcgExamSessionPayload(data);
+    }
+
+    function isValidDailyEcgChallenge(data, expectedUid, expectedDateKey) {
+      return data.keys().hasAll([
+          'dateKey', 'userId', 'questionId', 'linkedEcgCaseId', 'ecgCaseCode',
+          'selectedIndex', 'isCorrect', 'timeSpentSec', 'completedAtIso', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'dateKey', 'userId', 'questionId', 'linkedEcgCaseId', 'ecgCaseCode',
+          'selectedIndex', 'isCorrect', 'timeSpentSec', 'completedAtIso', 'createdAt'
+        ]) &&
+        data.dateKey is string && data.dateKey.size() == 10 && data.dateKey == expectedDateKey &&
+        isValidId(data.userId) && data.userId == expectedUid &&
+        isValidId(data.questionId) &&
+        isValidId(data.linkedEcgCaseId) &&
+        data.ecgCaseCode is string && data.ecgCaseCode.size() >= 2 && data.ecgCaseCode.size() <= 64 &&
+        data.selectedIndex is number && data.selectedIndex >= 0 && data.selectedIndex <= 4 &&
+        data.isCorrect is bool &&
+        data.timeSpentSec is number && data.timeSpentSec >= 0 && data.timeSpentSec <= 86400 &&
+        data.completedAtIso is string && data.completedAtIso.size() <= 40 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEchoExamSessionCore(data, expectedUid, expectedSessionId) {
+      return isValidId(data.sessionId) &&
+        data.sessionId == expectedSessionId &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        data.modeId in [
+          'quick_5', 'standard_10', 'mock_20', 'extended_30', 'comprehensive_50',
+          'standard_views_challenge', 'lv_function_challenge', 'diastolic_function_challenge',
+          'valvular_heart_disease_challenge', 'rv_ph_challenge', 'cardiomyopathy_strain_challenge',
+          'haemodynamic_calculation_challenge', 'authentic_video_challenge',
+          'guideline_reasoning_challenge', 'structured_viva', 'adaptive_revision',
+          'daily_challenge', 'custom_exam'
+        ] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 180 &&
+        data.deliveryMode in ['exam', 'tutor'] &&
+        data.calculatorPolicy in ['unassisted', 'calculator_assisted', 'structured_teaching_mode'] &&
+        data.timed is bool &&
+        data.totalDurationSec is number && data.totalDurationSec >= 0 && data.totalDurationSec <= 28800 &&
+        data.startedAtMs is number && data.startedAtMs > 0 &&
+        (!('deadlineMs' in data) || data.deadlineMs == null || (data.deadlineMs is number && data.deadlineMs >= data.startedAtMs)) &&
+        (!('submittedAtMs' in data) || data.submittedAtMs == null || (data.submittedAtMs is number && data.submittedAtMs >= data.startedAtMs)) &&
+        data.lastActivityAtMs is number && data.lastActivityAtMs >= data.startedAtMs &&
+        data.status in ['in_progress', 'submitted', 'expired', 'abandoned', 'invalidated'] &&
+        data.persistenceMode in ['starter_tier_limited_preview', 'durable_server_firestore'] &&
+        data.isAdminPreview is bool;
+    }
+
+    function isValidEchoExamSessionPayload(data) {
+      return data.currentIndex is number && data.currentIndex >= 0 && data.currentIndex <= 100 &&
+        data.questionIds is list && data.questionIds.size() >= 1 && data.questionIds.size() <= 100 &&
+        data.questionVersions is map && data.questionVersions.size() >= 1 && data.questionVersions.size() <= 100 &&
+        (!('selectedDisplayAnswers' in data) || (data.selectedDisplayAnswers is map && data.selectedDisplayAnswers.size() <= 100)) &&
+        (!('numericalInputs' in data) || (data.numericalInputs is map && data.numericalInputs.size() <= 100)) &&
+        (!('confidenceByQuestion' in data) || (data.confidenceByQuestion is map && data.confidenceByQuestion.size() <= 100)) &&
+        (!('flaggedIds' in data) || (data.flaggedIds is list && data.flaggedIds.size() <= 100)) &&
+        (!('withdrawnQuestionIds' in data) || (data.withdrawnQuestionIds is list && data.withdrawnQuestionIds.size() <= 100)) &&
+        (!('timeSpentByQuestionSec' in data) || (data.timeSpentByQuestionSec is map && data.timeSpentByQuestionSec.size() <= 100)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Strictly excludes correctIndex, optionOrders, explanations, authoritative scores, and approval states
+    function isValidEchoExamSession(data, expectedUid, expectedSessionId) {
+      return data.keys().hasAll([
+          'sessionId', 'userId', 'modeId', 'title', 'deliveryMode', 'calculatorPolicy',
+          'timed', 'totalDurationSec', 'startedAtMs', 'lastActivityAtMs', 'status',
+          'persistenceMode', 'currentIndex', 'questionIds', 'questionVersions',
+          'isAdminPreview', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sessionId', 'userId', 'modeId', 'title', 'deliveryMode', 'calculatorPolicy',
+          'timed', 'totalDurationSec', 'startedAtMs', 'deadlineMs', 'submittedAtMs',
+          'lastActivityAtMs', 'status', 'persistenceMode', 'currentIndex', 'questionIds',
+          'questionVersions', 'selectedDisplayAnswers', 'numericalInputs',
+          'confidenceByQuestion', 'flaggedIds', 'withdrawnQuestionIds',
+          'timeSpentByQuestionSec', 'isAdminPreview', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidEchoExamSessionCore(data, expectedUid, expectedSessionId) &&
+        isValidEchoExamSessionPayload(data);
+    }
+
+    function isValidDailyEchoChallenge(data, expectedUid, expectedDateKey) {
+      return data.keys().hasAll([
+          'dateKey', 'userId', 'questionId', 'learnerSafeCode', 'echoDomain',
+          'echoCurriculumCategory', 'selectedIndex', 'isCorrect', 'timeSpentSec',
+          'bookmarked', 'flashcardCreated', 'isAdminPreview', 'completedAtIso', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'dateKey', 'userId', 'questionId', 'learnerSafeCode', 'echoDomain',
+          'echoCurriculumCategory', 'linkedEchoCaseId', 'selectedIndex', 'isCorrect',
+          'timeSpentSec', 'bookmarked', 'flashcardCreated', 'isAdminPreview',
+          'completedAtIso', 'createdAt'
+        ]) &&
+        data.dateKey is string && data.dateKey.size() == 10 && data.dateKey == expectedDateKey &&
+        isValidId(data.userId) && data.userId == expectedUid &&
+        isValidId(data.questionId) &&
+        data.learnerSafeCode is string && data.learnerSafeCode.size() >= 2 && data.learnerSafeCode.size() <= 80 &&
+        data.echoDomain in [
+          'authentic_video_interpretation',
+          'constructed_haemodynamic_calculation',
+          'guideline_clinical_reasoning'
+        ] &&
+        data.echoCurriculumCategory is string && data.echoCurriculumCategory.size() >= 2 && data.echoCurriculumCategory.size() <= 120 &&
+        (!('linkedEchoCaseId' in data) || data.linkedEchoCaseId == null || isValidId(data.linkedEchoCaseId)) &&
+        data.selectedIndex is number && data.selectedIndex >= 0 && data.selectedIndex <= 4 &&
+        data.isCorrect is bool &&
+        data.timeSpentSec is number && data.timeSpentSec >= 0 && data.timeSpentSec <= 86400 &&
+        data.bookmarked is bool &&
+        data.flashcardCreated is bool &&
+        data.isAdminPreview is bool &&
+        data.isAdminPreview == false &&
+        data.completedAtIso is string && data.completedAtIso.size() <= 40 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEcgLearnerQuestionCore(data, expectedId) {
+      return isValidId(data.id) &&
+        data.id == expectedId &&
+        isValidId(data.linkedEcgCaseId) &&
+        isValidId(data.opaqueWaveformAssetId) &&
+        data.waveformAssetRef is string && data.waveformAssetRef.size() >= 4 && data.waveformAssetRef.size() <= 600 &&
+        data.ecgCaseCode is string && data.ecgCaseCode.size() >= 2 && data.ecgCaseCode.size() <= 64 &&
+        data.ecgDomain in ['diagnosis', 'measurement', 'management'] &&
+        data.ecgCategory is string && data.ecgCategory.size() >= 2 && data.ecgCategory.size() <= 120 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General'] &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 40 && data.clinicalVignette.size() <= 5000 &&
+        data.options is list && data.options.size() == 5 &&
+        data.options[0] is string && data.options[0].size() <= 600 &&
+        data.options[1] is string && data.options[1].size() <= 600 &&
+        data.options[2] is string && data.options[2].size() <= 600 &&
+        data.options[3] is string && data.options[3].size() <= 600 &&
+        data.options[4] is string && data.options[4].size() <= 600;
+    }
+
+    function isValidEcgLearnerQuestion(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'linkedEcgCaseId', 'opaqueWaveformAssetId', 'waveformAssetRef',
+          'ecgCaseCode', 'ecgDomain', 'ecgCategory', 'category', 'difficulty',
+          'guidelineFramework', 'clinicalVignette', 'options', 'estimatedTimeSec',
+          'draftCompletenessStatus', 'specialistMeasurementValidated',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'linkedEcgCaseId', 'opaqueWaveformAssetId', 'waveformAssetRef',
+          'ecgCaseCode', 'ecgDomain', 'ecgCategory', 'category', 'difficulty',
+          'guidelineFramework', 'clinicalVignette', 'simulatedScenarioDisclosure',
+          'patientDemographics', 'medicalHistory', 'clinicalExamination',
+          'investigations', 'options', 'estimatedTimeSec', 'measurementChallengePrompt',
+          'nonSpoilerAnnotations', 'draftCompletenessStatus', 'specialistMeasurementValidated',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidEcgLearnerQuestionCore(data, expectedId) &&
+        (!('simulatedScenarioDisclosure' in data) || (data.simulatedScenarioDisclosure is string && data.simulatedScenarioDisclosure.size() <= 400)) &&
+        (!('patientDemographics' in data) || (data.patientDemographics is string && data.patientDemographics.size() <= 400)) &&
+        (!('medicalHistory' in data) || (data.medicalHistory is string && data.medicalHistory.size() <= 1500)) &&
+        (!('clinicalExamination' in data) || (data.clinicalExamination is string && data.clinicalExamination.size() <= 1500)) &&
+        (!('investigations' in data) || (data.investigations is list && data.investigations.size() <= 25)) &&
+        (!('measurementChallengePrompt' in data) || (data.measurementChallengePrompt is map && data.measurementChallengePrompt.size() <= 8)) &&
+        (!('nonSpoilerAnnotations' in data) || (data.nonSpoilerAnnotations is list && data.nonSpoilerAnnotations.size() <= 40)) &&
+        data.estimatedTimeSec is number && data.estimatedTimeSec >= 30 && data.estimatedTimeSec <= 300 &&
+        data.draftCompletenessStatus in ['complete_draft', 'incomplete_template'] &&
+        data.specialistMeasurementValidated is bool &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEchoLearnerQuestionCore(data, expectedId) {
+      return isValidId(data.id) &&
+        data.id == expectedId &&
+        data.modality == 'echo' &&
+        data.learnerSafeCode is string && data.learnerSafeCode.size() >= 2 && data.learnerSafeCode.size() <= 64 &&
+        data.echoDomain in ['authentic_video_interpretation', 'constructed_haemodynamic_calculation', 'guideline_clinical_reasoning'] &&
+        data.echoCurriculumCategory is string && data.echoCurriculumCategory.size() >= 2 && data.echoCurriculumCategory.size() <= 140 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General'] &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 40 && data.clinicalVignette.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 400 &&
+        data.options is list && data.options.size() == 5 &&
+        data.options[0] is string && data.options[0].size() <= 600 &&
+        data.options[1] is string && data.options[1].size() <= 600 &&
+        data.options[2] is string && data.options[2].size() <= 600 &&
+        data.options[3] is string && data.options[3].size() <= 600 &&
+        data.options[4] is string && data.options[4].size() <= 600;
+    }
+
+    function isValidEchoLearnerQuestion(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'modality', 'learnerSafeCode', 'echoDomain', 'echoCurriculumCategory',
+          'category', 'difficulty', 'guidelineFramework', 'estimatedTimeSec',
+          'mediaBasedQuestion', 'imagingModality', 'mediaCalibrationStatus',
+          'clinicalVignette', 'scenarioDisclosure', 'options',
+          'preSubmissionLicenceNote', 'attributionRevealsDiagnosis',
+          'examinationSuitability', 'draftCompletenessStatus',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'modality', 'learnerSafeCode', 'echoDomain', 'echoCurriculumCategory',
+          'category', 'subcategory', 'difficulty', 'questionType', 'guidelineFramework',
+          'estimatedTimeSec', 'mediaBasedQuestion', 'linkedEchoCaseId', 'linkedEchoCaseCode',
+          'linkedMediaAssets', 'imagingModality', 'imagingViews', 'mediaCalibrationStatus',
+          'recommendedFrameIndex', 'recommendedTimestampSec', 'clinicalVignette',
+          'scenarioDisclosure', 'patientDemographics', 'medicalHistory', 'clinicalExamination',
+          'investigations', 'haemodynamicInputPanel', 'calculatorDomainLink', 'options',
+          'nonSpoilerAnnotations', 'preSubmissionLicenceNote', 'attributionRevealsDiagnosis',
+          'examinationSuitability', 'draftCompletenessStatus', 'workflowStatus',
+          'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidEchoLearnerQuestionCore(data, expectedId) &&
+        (!('subcategory' in data) || (data.subcategory is string && data.subcategory.size() <= 160)) &&
+        (!('questionType' in data) || (data.questionType is string && data.questionType.size() <= 100)) &&
+        data.estimatedTimeSec is number && data.estimatedTimeSec >= 30 && data.estimatedTimeSec <= 300 &&
+        data.mediaBasedQuestion is bool &&
+        (!('linkedEchoCaseId' in data) || data.linkedEchoCaseId == null || isValidId(data.linkedEchoCaseId)) &&
+        (!('linkedEchoCaseCode' in data) || data.linkedEchoCaseCode == null || (data.linkedEchoCaseCode is string && data.linkedEchoCaseCode.size() <= 64)) &&
+        (!('linkedMediaAssets' in data) || (data.linkedMediaAssets is list && data.linkedMediaAssets.size() <= 12)) &&
+        data.imagingModality is string && data.imagingModality.size() <= 120 &&
+        (!('imagingViews' in data) || (data.imagingViews is list && data.imagingViews.size() <= 12)) &&
+        data.mediaCalibrationStatus in ['verified', 'uncalibrated_qualitative_only', 'not_applicable'] &&
+        (!('recommendedFrameIndex' in data) || data.recommendedFrameIndex == null || (data.recommendedFrameIndex is number && data.recommendedFrameIndex >= 0 && data.recommendedFrameIndex <= 50000)) &&
+        (!('recommendedTimestampSec' in data) || data.recommendedTimestampSec == null || (data.recommendedTimestampSec is number && data.recommendedTimestampSec >= 0 && data.recommendedTimestampSec <= 600)) &&
+        (!('patientDemographics' in data) || (data.patientDemographics is string && data.patientDemographics.size() <= 400)) &&
+        (!('medicalHistory' in data) || (data.medicalHistory is string && data.medicalHistory.size() <= 1500)) &&
+        (!('clinicalExamination' in data) || (data.clinicalExamination is string && data.clinicalExamination.size() <= 1500)) &&
+        (!('investigations' in data) || (data.investigations is list && data.investigations.size() <= 25)) &&
+        (!('haemodynamicInputPanel' in data) || (data.haemodynamicInputPanel is list && data.haemodynamicInputPanel.size() <= 20)) &&
+        (!('calculatorDomainLink' in data) || (data.calculatorDomainLink is string && data.calculatorDomainLink.size() <= 80)) &&
+        (!('nonSpoilerAnnotations' in data) || (data.nonSpoilerAnnotations is list && data.nonSpoilerAnnotations.size() <= 40)) &&
+        data.preSubmissionLicenceNote is string && data.preSubmissionLicenceNote.size() <= 500 &&
+        data.attributionRevealsDiagnosis is bool &&
+        data.examinationSuitability is string && data.examinationSuitability.size() <= 80 &&
+        data.draftCompletenessStatus in ['complete_draft', 'incomplete_template'] &&
+        (data.published == false || data.draftCompletenessStatus == 'complete_draft') &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAngioLearnerQuestion(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'modality', 'learnerSafeCode', 'angioDomain', 'angioCurriculumCategory',
+          'category', 'difficulty', 'guidelineFramework', 'estimatedTimeSec',
+          'mediaBasedQuestion', 'mediaCalibrationStatus', 'clinicalVignette',
+          'scenarioDisclosure', 'options', 'preSubmissionLicenceNote',
+          'attributionRevealsDiagnosis', 'examinationSuitability',
+          'draftCompletenessStatus', 'workflowStatus', 'published',
+          'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'modality', 'learnerSafeCode', 'angioDomain', 'angioCurriculumCategory',
+          'category', 'subcategory', 'difficulty', 'questionType', 'guidelineFramework',
+          'estimatedTimeSec', 'mediaBasedQuestion', 'linkedAngioCaseId', 'linkedAngioCaseCode',
+          'linkedMediaAssets', 'mediaCalibrationStatus', 'clinicalVignette',
+          'scenarioDisclosure', 'options', 'nonSpoilerAnnotations',
+          'preSubmissionLicenceNote', 'attributionRevealsDiagnosis',
+          'examinationSuitability', 'draftCompletenessStatus', 'workflowStatus',
+          'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.modality == 'angio' &&
+        data.learnerSafeCode is string && data.learnerSafeCode.size() >= 2 && data.learnerSafeCode.size() <= 64 &&
+        data.angioDomain in ['angio_anatomy_interpretation', 'constructed_physiology_calculation', 'guideline_pci_revascularisation'] &&
+        data.angioCurriculumCategory is string && data.angioCurriculumCategory.size() >= 2 && data.angioCurriculumCategory.size() <= 140 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General'] &&
+        data.estimatedTimeSec is number && data.estimatedTimeSec >= 30 && data.estimatedTimeSec <= 300 &&
+        data.mediaBasedQuestion is bool &&
+        (!('linkedAngioCaseId' in data) || data.linkedAngioCaseId == null || isValidId(data.linkedAngioCaseId)) &&
+        (!('linkedAngioCaseCode' in data) || data.linkedAngioCaseCode == null || (data.linkedAngioCaseCode is string && data.linkedAngioCaseCode.size() <= 64)) &&
+        data.mediaCalibrationStatus in ['verified', 'uncalibrated_qualitative_only', 'not_applicable'] &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 40 && data.clinicalVignette.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 500 &&
+        data.options is list && data.options.size() == 5 &&
+        data.preSubmissionLicenceNote is string && data.preSubmissionLicenceNote.size() <= 500 &&
+        data.attributionRevealsDiagnosis is bool &&
+        data.examinationSuitability is string && data.examinationSuitability.size() <= 80 &&
+        data.draftCompletenessStatus in ['complete_draft', 'incomplete_template'] &&
+        (data.published == false || data.draftCompletenessStatus == 'complete_draft') &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyAngioCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'vesselsIncluded', 'projectionsIncluded', 'clinicalVignette', 'mediaAssets',
+          'storagePersistence', 'annotations', 'linkedQuestionIds', 'guidelineReferenceIds',
+          'provenance', 'specialistChecklist', 'suitableForExamination', 'workflowStatus',
+          'published', 'version', 'approvalHistory', 'createdBy', 'createdAtIso',
+          'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'vesselsIncluded', 'projectionsIncluded', 'clinicalVignette', 'mediaAssets',
+          'storagePersistence', 'originalRecordId', 'correctInterpretation',
+          'differentialDiagnoses', 'annotations', 'linkedQuestionIds',
+          'guidelineReferenceIds', 'trialReferenceIds', 'provenance',
+          'specialistChecklist', 'suitableForExamination', 'workflowStatus',
+          'published', 'reviewedBy', 'reviewNotes', 'version', 'approvalHistory',
+          'createdBy', 'createdAtIso', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.diagnosticTitle is string && data.diagnosticTitle.size() >= 3 && data.diagnosticTitle.size() <= 240 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 140 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.vesselsIncluded is list && data.vesselsIncluded.size() >= 1 && data.vesselsIncluded.size() <= 16 &&
+        data.projectionsIncluded is list && data.projectionsIncluded.size() >= 1 && data.projectionsIncluded.size() <= 12 &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 20 && data.clinicalVignette.size() <= 5000 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 12 &&
+        data.storagePersistence in ['bundled_pilot_private_disk', 'ephemeral_runtime_disk'] &&
+        data.annotations is list && data.annotations.size() <= 60 &&
+        data.linkedQuestionIds is list && data.linkedQuestionIds.size() <= 30 &&
+        data.guidelineReferenceIds is list && data.guidelineReferenceIds.size() <= 20 &&
+        data.provenance is map &&
+        data.specialistChecklist is map &&
+        data.suitableForExamination is bool &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.approvalHistory is list && data.approvalHistory.size() <= 50 &&
+        isValidId(data.createdBy) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyAngioLearnerCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'vesselsIncluded', 'projectionsIncluded', 'clinicalVignette', 'mediaAssets',
+          'nonSpoilerAnnotations', 'suitableForExamination', 'preSubmissionLicenceNote',
+          'attributionRevealsDiagnosis', 'workflowStatus', 'published', 'version',
+          'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'vesselsIncluded', 'projectionsIncluded', 'clinicalVignette', 'mediaAssets',
+          'nonSpoilerAnnotations', 'suitableForExamination', 'preSubmissionLicenceNote',
+          'attributionRevealsDiagnosis', 'hasVerifiedCalibration', 'isMultiView',
+          'hasPrePostComparison', 'workflowStatus', 'published', 'version',
+          'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 12 &&
+        data.nonSpoilerAnnotations is list && data.nonSpoilerAnnotations.size() <= 60 &&
+        data.suitableForExamination is bool &&
+        data.attributionRevealsDiagnosis is bool &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCmrLearnerQuestion(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'modality', 'learnerSafeCode', 'cmrDomain', 'cmrCurriculumCategory',
+          'category', 'difficulty', 'guidelineFramework', 'estimatedTimeSec',
+          'mediaBasedQuestion', 'mediaCalibrationStatus', 'clinicalVignette',
+          'scenarioDisclosure', 'options', 'preSubmissionLicenceNote',
+          'attributionRevealsDiagnosis', 'examinationSuitability',
+          'draftCompletenessStatus', 'workflowStatus', 'published',
+          'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'modality', 'learnerSafeCode', 'cmrDomain', 'cmrCurriculumCategory',
+          'category', 'subcategory', 'difficulty', 'questionType', 'guidelineFramework',
+          'estimatedTimeSec', 'mediaBasedQuestion', 'linkedCmrCaseId', 'linkedCmrCaseCode',
+          'linkedMediaAssets', 'mediaCalibrationStatus', 'clinicalVignette',
+          'scenarioDisclosure', 'options', 'nonSpoilerAnnotations',
+          'preSubmissionLicenceNote', 'attributionRevealsDiagnosis',
+          'examinationSuitability', 'draftCompletenessStatus', 'workflowStatus',
+          'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.modality == 'cmr' &&
+        data.learnerSafeCode is string && data.learnerSafeCode.size() >= 2 && data.learnerSafeCode.size() <= 64 &&
+        data.cmrDomain in ['imaging_sequence_recognition', 'constructed_numerical_quantification', 'guideline_clinical_reasoning'] &&
+        data.cmrCurriculumCategory is string && data.cmrCurriculumCategory.size() >= 2 && data.cmrCurriculumCategory.size() <= 140 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General'] &&
+        data.estimatedTimeSec is number && data.estimatedTimeSec >= 30 && data.estimatedTimeSec <= 300 &&
+        data.mediaBasedQuestion is bool &&
+        (!('linkedCmrCaseId' in data) || data.linkedCmrCaseId == null || isValidId(data.linkedCmrCaseId)) &&
+        (!('linkedCmrCaseCode' in data) || data.linkedCmrCaseCode == null || (data.linkedCmrCaseCode is string && data.linkedCmrCaseCode.size() <= 64)) &&
+        data.mediaCalibrationStatus in ['verified_spatial_calibration', 'uncalibrated_qualitative_only', 'not_applicable'] &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 40 && data.clinicalVignette.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 500 &&
+        data.options is list && data.options.size() == 5 &&
+        data.preSubmissionLicenceNote is string && data.preSubmissionLicenceNote.size() <= 500 &&
+        data.attributionRevealsDiagnosis is bool &&
+        data.examinationSuitability is string && data.examinationSuitability.size() <= 80 &&
+        data.draftCompletenessStatus in ['complete_draft', 'incomplete_template'] &&
+        (data.published == false || data.draftCompletenessStatus == 'complete_draft') &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyCmrCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'sequencesIncluded', 'planesIncluded', 'clinicalContext', 'scenarioDisclosure',
+          'mediaAssets', 'storagePersistence', 'volumetryReady', 'mappingReady',
+          'flowMeasurementReady', 'samePatientMultiSequenceConfirmed', 'sourceFindings',
+          'specialistInterpretation', 'differentialDiagnoses', 'referenceMeasurements',
+          'referenceContours', 'annotations', 'linkedQuestionIds', 'guidelineReferenceIds',
+          'studyReferenceIds', 'provenance', 'technicalValidationPassed',
+          'specialistChecklist', 'suitableForExamination', 'workflowStatus',
+          'published', 'version', 'approvalHistory', 'createdBy', 'createdAtIso',
+          'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'sequencesIncluded', 'planesIncluded', 'clinicalContext', 'scenarioDisclosure',
+          'mediaAssets', 'storagePersistence', 'originalRecordId', 'fieldStrengthTesla',
+          'volumetryReady', 'mappingReady', 'flowMeasurementReady',
+          'samePatientMultiSequenceConfirmed', 'sourceFindings', 'specialistInterpretation',
+          'differentialDiagnoses', 'referenceMeasurements', 'referenceContours',
+          'annotations', 'linkedQuestionIds', 'guidelineReferenceIds', 'studyReferenceIds',
+          'provenance', 'technicalValidationPassed', 'specialistChecklist',
+          'suitableForExamination', 'workflowStatus', 'published', 'reviewedBy',
+          'reviewNotes', 'version', 'approvalHistory', 'createdBy', 'createdAtIso',
+          'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.diagnosticTitle is string && data.diagnosticTitle.size() >= 3 && data.diagnosticTitle.size() <= 240 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 140 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.sequencesIncluded is list && data.sequencesIncluded.size() >= 1 && data.sequencesIncluded.size() <= 16 &&
+        data.planesIncluded is list && data.planesIncluded.size() >= 1 && data.planesIncluded.size() <= 16 &&
+        data.clinicalContext is string && data.clinicalContext.size() >= 20 && data.clinicalContext.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 500 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 20 &&
+        data.storagePersistence in ['bundled_pilot_private_disk', 'ephemeral_runtime_disk'] &&
+        data.volumetryReady is bool &&
+        data.mappingReady is bool &&
+        data.flowMeasurementReady is bool &&
+        data.samePatientMultiSequenceConfirmed is bool &&
+        data.annotations is list && data.annotations.size() <= 80 &&
+        data.linkedQuestionIds is list && data.linkedQuestionIds.size() <= 30 &&
+        data.guidelineReferenceIds is list && data.guidelineReferenceIds.size() <= 20 &&
+        data.studyReferenceIds is list && data.studyReferenceIds.size() <= 20 &&
+        data.provenance is map &&
+        data.technicalValidationPassed is bool &&
+        data.specialistChecklist is map &&
+        data.suitableForExamination is bool &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.approvalHistory is list && data.approvalHistory.size() <= 50 &&
+        isValidId(data.createdBy) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyCmrLearnerCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'sequencesIncluded', 'planesIncluded', 'clinicalContext', 'scenarioDisclosure',
+          'mediaAssets', 'nonSpoilerAnnotations', 'hasVerifiedSpatialCalibration',
+          'volumetryReady', 'mappingReady', 'flowMeasurementReady',
+          'samePatientMultiSequenceConfirmed', 'suitableForExamination',
+          'preSubmissionLicenceNote', 'attributionRevealsDiagnosis', 'workflowStatus',
+          'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'sequencesIncluded', 'planesIncluded', 'clinicalContext', 'scenarioDisclosure',
+          'mediaAssets', 'nonSpoilerAnnotations', 'fieldStrengthTesla',
+          'hasVerifiedSpatialCalibration', 'volumetryReady', 'mappingReady',
+          'flowMeasurementReady', 'samePatientMultiSequenceConfirmed',
+          'suitableForExamination', 'preSubmissionLicenceNote',
+          'attributionRevealsDiagnosis', 'workflowStatus', 'published', 'version',
+          'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 20 &&
+        data.nonSpoilerAnnotations is list && data.nonSpoilerAnnotations.size() <= 80 &&
+        data.hasVerifiedSpatialCalibration is bool &&
+        data.volumetryReady is bool &&
+        data.mappingReady is bool &&
+        data.flowMeasurementReady is bool &&
+        data.samePatientMultiSequenceConfirmed is bool &&
+        data.suitableForExamination is bool &&
+        data.attributionRevealsDiagnosis is bool &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCtLearnerQuestion(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'modality', 'learnerSafeCode', 'ctDomain', 'ctCurriculumCategory',
+          'category', 'difficulty', 'guidelineFramework', 'estimatedTimeSec',
+          'mediaBasedQuestion', 'mediaCalibrationStatus', 'clinicalVignette',
+          'scenarioDisclosure', 'options', 'preSubmissionLicenceNote',
+          'attributionRevealsDiagnosis', 'examinationSuitability',
+          'draftCompletenessStatus', 'workflowStatus', 'published',
+          'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'modality', 'learnerSafeCode', 'ctDomain', 'ctCurriculumCategory',
+          'category', 'subcategory', 'difficulty', 'questionType', 'guidelineFramework',
+          'estimatedTimeSec', 'mediaBasedQuestion', 'linkedCtCaseId', 'linkedCtCaseCode',
+          'linkedMediaAssets', 'mediaCalibrationStatus', 'clinicalVignette',
+          'scenarioDisclosure', 'options', 'nonSpoilerAnnotations',
+          'preSubmissionLicenceNote', 'attributionRevealsDiagnosis',
+          'examinationSuitability', 'draftCompletenessStatus', 'workflowStatus',
+          'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.modality == 'ct' &&
+        data.learnerSafeCode is string && data.learnerSafeCode.size() >= 2 && data.learnerSafeCode.size() <= 64 &&
+        data.ctDomain in ['ct_imaging_anatomy_recognition', 'constructed_ct_quantification', 'guideline_ct_clinical_reasoning'] &&
+        data.ctCurriculumCategory is string && data.ctCurriculumCategory.size() >= 2 && data.ctCurriculumCategory.size() <= 140 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General'] &&
+        data.estimatedTimeSec is number && data.estimatedTimeSec >= 30 && data.estimatedTimeSec <= 300 &&
+        data.mediaBasedQuestion is bool &&
+        (!('linkedCtCaseId' in data) || data.linkedCtCaseId == null || isValidId(data.linkedCtCaseId)) &&
+        (!('linkedCtCaseCode' in data) || data.linkedCtCaseCode == null || (data.linkedCtCaseCode is string && data.linkedCtCaseCode.size() <= 64)) &&
+        data.mediaCalibrationStatus in ['verified_spatial_hu_calibration', 'uncalibrated_qualitative_only', 'not_applicable'] &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 40 && data.clinicalVignette.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 500 &&
+        data.options is list && data.options.size() == 5 &&
+        data.preSubmissionLicenceNote is string && data.preSubmissionLicenceNote.size() <= 500 &&
+        data.attributionRevealsDiagnosis is bool &&
+        data.examinationSuitability is string && data.examinationSuitability.size() <= 80 &&
+        data.draftCompletenessStatus in ['complete_draft', 'incomplete_template'] &&
+        (data.published == false || data.draftCompletenessStatus == 'complete_draft') &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyCtCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'acquisitionModesIncluded', 'reconstructionViewsIncluded', 'clinicalContext',
+          'scenarioDisclosure', 'mediaAssets', 'storagePersistence', 'calciumScoringReady',
+          'quantitativeStenosisReady', 'taviMeasurementReady', 'samePatientMultiViewConfirmed',
+          'sourceFindings', 'specialistInterpretation', 'differentialDiagnoses',
+          'referenceMeasurements', 'annotations', 'linkedQuestionIds', 'guidelineReferenceIds',
+          'studyReferenceIds', 'provenance', 'technicalValidationPassed',
+          'specialistChecklist', 'suitableForExamination', 'workflowStatus',
+          'published', 'version', 'approvalHistory', 'createdBy', 'createdAtIso',
+          'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'acquisitionModesIncluded', 'reconstructionViewsIncluded', 'clinicalContext',
+          'scenarioDisclosure', 'mediaAssets', 'storagePersistence', 'originalRecordId',
+          'calciumScoringReady', 'quantitativeStenosisReady', 'taviMeasurementReady',
+          'samePatientMultiViewConfirmed', 'sourceFindings', 'specialistInterpretation',
+          'differentialDiagnoses', 'referenceMeasurements', 'annotations', 'linkedQuestionIds',
+          'guidelineReferenceIds', 'studyReferenceIds', 'provenance',
+          'technicalValidationPassed', 'specialistChecklist', 'suitableForExamination',
+          'workflowStatus', 'published', 'reviewedBy', 'reviewNotes', 'version',
+          'approvalHistory', 'createdBy', 'createdAtIso', 'updatedAtIso',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.diagnosticTitle is string && data.diagnosticTitle.size() >= 3 && data.diagnosticTitle.size() <= 240 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 140 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.acquisitionModesIncluded is list && data.acquisitionModesIncluded.size() >= 1 && data.acquisitionModesIncluded.size() <= 16 &&
+        data.reconstructionViewsIncluded is list && data.reconstructionViewsIncluded.size() >= 1 && data.reconstructionViewsIncluded.size() <= 16 &&
+        data.clinicalContext is string && data.clinicalContext.size() >= 20 && data.clinicalContext.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 500 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 20 &&
+        data.storagePersistence in ['bundled_pilot_private_disk', 'ephemeral_runtime_disk'] &&
+        data.calciumScoringReady is bool &&
+        data.quantitativeStenosisReady is bool &&
+        data.taviMeasurementReady is bool &&
+        data.samePatientMultiViewConfirmed is bool &&
+        data.annotations is list && data.annotations.size() <= 80 &&
+        data.linkedQuestionIds is list && data.linkedQuestionIds.size() <= 30 &&
+        data.guidelineReferenceIds is list && data.guidelineReferenceIds.size() <= 20 &&
+        data.studyReferenceIds is list && data.studyReferenceIds.size() <= 20 &&
+        data.provenance is map &&
+        data.technicalValidationPassed is bool &&
+        data.specialistChecklist is map &&
+        data.suitableForExamination is bool &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.approvalHistory is list && data.approvalHistory.size() <= 50 &&
+        isValidId(data.createdBy) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyCtLearnerCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'acquisitionModesIncluded', 'reconstructionViewsIncluded', 'clinicalContext',
+          'scenarioDisclosure', 'mediaAssets', 'nonSpoilerAnnotations',
+          'hasVerifiedSpatialHuCalibration', 'calciumScoringReady',
+          'quantitativeStenosisReady', 'taviMeasurementReady',
+          'samePatientMultiViewConfirmed', 'suitableForExamination',
+          'preSubmissionLicenceNote', 'attributionRevealsDiagnosis', 'workflowStatus',
+          'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'acquisitionModesIncluded', 'reconstructionViewsIncluded', 'clinicalContext',
+          'scenarioDisclosure', 'mediaAssets', 'nonSpoilerAnnotations',
+          'hasVerifiedSpatialHuCalibration', 'calciumScoringReady',
+          'quantitativeStenosisReady', 'taviMeasurementReady',
+          'samePatientMultiViewConfirmed', 'suitableForExamination',
+          'preSubmissionLicenceNote', 'attributionRevealsDiagnosis', 'workflowStatus',
+          'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 20 &&
+        data.nonSpoilerAnnotations is list && data.nonSpoilerAnnotations.size() <= 80 &&
+        data.hasVerifiedSpatialHuCalibration is bool &&
+        data.calciumScoringReady is bool &&
+        data.quantitativeStenosisReady is bool &&
+        data.taviMeasurementReady is bool &&
+        data.samePatientMultiViewConfirmed is bool &&
+        data.suitableForExamination is bool &&
+        data.attributionRevealsDiagnosis is bool &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyHaemodynamicsCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'clinicalContext', 'scenarioDisclosure', 'mediaAssets', 'storagePersistence',
+          'quantitativeMeasurementReady', 'pressureCalibrated', 'timeCalibrated',
+          'simultaneousMultichannel', 'ecgLinked', 'respiratoryLinked', 'sourceFindings',
+          'specialistInterpretation', 'differentialDiagnoses', 'guidelineReferenceIds',
+          'studyReferenceIds', 'annotations', 'provenance', 'workflowStatus', 'published',
+          'examinationSuitability', 'reviewChecklist', 'specialistReviewed', 'version',
+          'approvalHistory', 'createdBy', 'createdAtIso', 'updatedAtIso',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'clinicalContext', 'scenarioDisclosure', 'mediaAssets', 'storagePersistence',
+          'quantitativeMeasurementReady', 'pressureCalibrated', 'timeCalibrated',
+          'simultaneousMultichannel', 'ecgLinked', 'respiratoryLinked', 'sourceFindings',
+          'specialistInterpretation', 'referenceMeasurements', 'differentialDiagnoses',
+          'guidelineReferenceIds', 'studyReferenceIds', 'annotations', 'provenance',
+          'workflowStatus', 'published', 'examinationSuitability', 'reviewChecklist',
+          'specialistReviewed', 'reviewedBy', 'reviewNotes', 'version', 'approvalHistory',
+          'createdBy', 'createdAtIso', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.diagnosticTitle is string && data.diagnosticTitle.size() >= 3 && data.diagnosticTitle.size() <= 240 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 140 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.clinicalContext is string && data.clinicalContext.size() >= 10 && data.clinicalContext.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 500 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 16 &&
+        data.storagePersistence in ['bundled_pilot_private_disk', 'ephemeral_runtime_upload'] &&
+        data.quantitativeMeasurementReady is bool &&
+        data.pressureCalibrated is bool &&
+        data.timeCalibrated is bool &&
+        data.simultaneousMultichannel is bool &&
+        data.ecgLinked is bool &&
+        data.respiratoryLinked is bool &&
+        data.specialistInterpretation is map &&
+        data.provenance is map &&
+        data.reviewChecklist is map &&
+        data.specialistReviewed is bool &&
+        data.examinationSuitability in ['teaching_only', 'exam_eligible_after_specialist_approval'] &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.approvalHistory is list && data.approvalHistory.size() <= 60 &&
+        isValidId(data.createdBy) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyHaemodynamicsLearnerCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'clinicalContext', 'scenarioDisclosure', 'mediaAssets',
+          'quantitativeMeasurementReady', 'simultaneousMultichannel', 'ecgLinked',
+          'respiratoryLinked', 'attributionNotice', 'attributionRevealsDiagnosis',
+          'licence', 'licenceUrl', 'safeAnnotations', 'examinationSuitability',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'clinicalContext', 'scenarioDisclosure', 'mediaAssets',
+          'quantitativeMeasurementReady', 'simultaneousMultichannel', 'ecgLinked',
+          'respiratoryLinked', 'attributionNotice', 'attributionRevealsDiagnosis',
+          'licence', 'licenceUrl', 'safeAnnotations', 'examinationSuitability',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 16 &&
+        data.safeAnnotations is list && data.safeAnnotations.size() <= 80 &&
+        data.quantitativeMeasurementReady is bool &&
+        data.simultaneousMultichannel is bool &&
+        data.ecgLinked is bool &&
+        data.respiratoryLinked is bool &&
+        data.attributionRevealsDiagnosis is bool &&
+        data.examinationSuitability in ['teaching_only', 'exam_eligible_after_specialist_approval'] &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidHaemodynamicsLearnerQuestion(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'modality', 'learnerSafeCode', 'haemodynamicsDomain',
+          'haemodynamicsCurriculumCategory', 'category', 'difficulty',
+          'guidelineFramework', 'estimatedTimeSec', 'mediaBasedQuestion',
+          'clinicalVignette', 'scenarioDisclosure', 'options',
+          'examinationSuitability', 'draftCompletenessStatus',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'modality', 'learnerSafeCode', 'haemodynamicsDomain',
+          'haemodynamicsCurriculumCategory', 'category', 'subcategory', 'difficulty',
+          'questionType', 'guidelineFramework', 'estimatedTimeSec', 'mediaBasedQuestion',
+          'linkedHaemodynamicsCaseId', 'linkedHaemodynamicsCaseCode', 'schematicScenarioId',
+          'clinicalVignette', 'scenarioDisclosure', 'options',
+          'examinationSuitability', 'draftCompletenessStatus',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.modality == 'haemodynamics' &&
+        data.learnerSafeCode is string && data.learnerSafeCode.size() >= 2 && data.learnerSafeCode.size() <= 64 &&
+        data.haemodynamicsDomain in ['waveform_interpretation', 'constructed_numerical_calculation', 'guideline_clinical_reasoning'] &&
+        data.haemodynamicsCurriculumCategory is string && data.haemodynamicsCurriculumCategory.size() >= 2 && data.haemodynamicsCurriculumCategory.size() <= 140 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General'] &&
+        data.estimatedTimeSec is number && data.estimatedTimeSec >= 30 && data.estimatedTimeSec <= 300 &&
+        data.mediaBasedQuestion is bool &&
+        (!('linkedHaemodynamicsCaseId' in data) || data.linkedHaemodynamicsCaseId == null || isValidId(data.linkedHaemodynamicsCaseId)) &&
+        (!('linkedHaemodynamicsCaseCode' in data) || data.linkedHaemodynamicsCaseCode == null || (data.linkedHaemodynamicsCaseCode is string && data.linkedHaemodynamicsCaseCode.size() <= 64)) &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 40 && data.clinicalVignette.size() <= 5000 &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 10 && data.scenarioDisclosure.size() <= 500 &&
+        data.options is list && data.options.size() == 5 &&
+        data.examinationSuitability in ['teaching_only', 'exam_eligible_after_specialist_approval'] &&
+        data.draftCompletenessStatus in ['complete_draft', 'incomplete_template'] &&
+        (data.published == false || data.draftCompletenessStatus == 'complete_draft') &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMockExamSession(data, expectedUid) {
+      return data.keys().hasAll([
+          'userId', 'title', 'mode', 'score', 'totalQuestions', 'percentage',
+          'durationSec', 'weakTopics', 'answers', 'topicStats', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'title', 'mode', 'score', 'totalQuestions', 'percentage',
+          'durationSec', 'weakTopics', 'answers', 'questionIds', 'flaggedIds',
+          'questionVersions', 'topicStats', 'difficultyStats', 'status', 'createdAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.mode in [
+          'quick_10', 'topic_25', 'standard_50', 'extended_100', 'eecc_full',
+          'ecg_only', 'echo_only', 'mixed_visual', 'trials', 'guideline_comparison',
+          'custom_exam'
+        ] &&
+        data.score is number && data.score >= 0 && data.score <= 500 &&
+        data.totalQuestions is number && data.totalQuestions >= 1 && data.totalQuestions <= 500 &&
+        data.percentage is number && data.percentage >= 0 && data.percentage <= 100 &&
+        data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 28800 &&
+        data.weakTopics is list && data.weakTopics.size() <= 25 &&
+        data.answers is map && data.answers.size() <= 500 &&
+        (!('questionIds' in data) || (data.questionIds is list && data.questionIds.size() <= 500)) &&
+        (!('flaggedIds' in data) || (data.flaggedIds is list && data.flaggedIds.size() <= 500)) &&
+        (!('questionVersions' in data) || (data.questionVersions is map && data.questionVersions.size() <= 500)) &&
+        data.topicStats is map && data.topicStats.size() <= 30 &&
+        (!('difficultyStats' in data) || (data.difficultyStats is map && data.difficultyStats.size() <= 10)) &&
+        data.status == 'completed' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidFlashcard(data, expectedUid, expectedCardId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'topic', 'front', 'answer', 'srs', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'userId', 'topic', 'subtopic', 'front', 'answer', 'guidelineAnchor',
+          'bookmarked', 'personalNotes', 'srs', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedCardId &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 120 &&
+        (!('subtopic' in data) || (data.subtopic is string && data.subtopic.size() <= 160)) &&
+        data.front is string && data.front.size() >= 2 && data.front.size() <= 1200 &&
+        data.answer is string && data.answer.size() >= 2 && data.answer.size() <= 2400 &&
+        (!('guidelineAnchor' in data) || (data.guidelineAnchor is string && data.guidelineAnchor.size() <= 400)) &&
+        (!('bookmarked' in data) || data.bookmarked is bool) &&
+        (!('personalNotes' in data) || (data.personalNotes is string && data.personalNotes.size() <= 2000)) &&
+        data.srs is map && data.srs.size() >= 4 && data.srs.size() <= 12 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFlashcardReview(data, expectedUid, expectedReviewId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'cardId', 'topic', 'rating', 'localDateKey', 'scheduledDays', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'userId', 'cardId', 'topic', 'rating', 'localDateKey', 'scheduledDays', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedReviewId &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        isValidId(data.cardId) &&
+        data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 120 &&
+        data.rating in ['again', 'hard', 'good', 'easy'] &&
+        data.localDateKey is string && data.localDateKey.size() >= 8 && data.localDateKey.size() <= 16 &&
+        data.scheduledDays is number && data.scheduledDays >= 0 && data.scheduledDays <= 3650 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidRevisionPlan(data, expectedUid, expectedPlanId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'targetExamDate', 'dailyQuestionGoal', 'dailyVisualGoal',
+          'preferredTopics', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'userId', 'targetExamDate', 'dailyQuestionGoal', 'dailyVisualGoal',
+          'preferredTopics', 'completedTaskKeysByDate', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedPlanId &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        data.targetExamDate is string && data.targetExamDate.size() <= 32 &&
+        data.dailyQuestionGoal is number && data.dailyQuestionGoal >= 1 && data.dailyQuestionGoal <= 300 &&
+        data.dailyVisualGoal is number && data.dailyVisualGoal >= 0 && data.dailyVisualGoal <= 100 &&
+        data.preferredTopics is list && data.preferredTopics.size() <= 25 &&
+        (!('completedTaskKeysByDate' in data) || (data.completedTaskKeysByDate is map && data.completedTaskKeysByDate.size() <= 60)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCaseAttempt(data, expectedUid, expectedCaseId) {
+      return data.keys().hasAll([
+          'userId', 'caseId', 'caseTitle', 'topic', 'unlockedStage', 'overallScore',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'caseId', 'caseTitle', 'topic', 'unlockedStage', 'completedStages',
+          'stageResponses', 'overallScore', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.userId == expectedUid &&
+        isValidId(data.caseId) &&
+        data.caseId == expectedCaseId &&
+        data.caseTitle is string && data.caseTitle.size() >= 1 && data.caseTitle.size() <= 240 &&
+        data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 120 &&
+        data.unlockedStage is number && data.unlockedStage >= 1 && data.unlockedStage <= 10 &&
+        (!('completedStages' in data) || (data.completedStages is list && data.completedStages.size() <= 10)) &&
+        (!('stageResponses' in data) || (data.stageResponses is map && data.stageResponses.size() <= 10)) &&
+        data.overallScore is number && data.overallScore >= 0 && data.overallScore <= 100 &&
+        data.status in ['in_progress', 'completed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyIntegratedCase(data, expectedId) {
+      return data.keys().hasOnly([
+          'id', 'caseCode', 'version', 'authenticityType', 'scenarioDisclosure',
+          'samePatientLinkageConfirmed', 'diagnosticTitle', 'learnerSafeTitle',
+          'curriculumCategory', 'cardiologyTopic', 'isAcuteScenario', 'isLongitudinalScenario',
+          'hasModalityDiscordance', 'discordanceExplanation', 'difficulty', 'learningObjectives',
+          'clinicalPresentation', 'medicalHistory', 'medicationHistory', 'physicalExamination',
+          'initialInvestigationsSummary', 'stages', 'investigationChoices', 'differentialOptions',
+          'mediaReferences', 'timeline', 'serialVitals', 'serialLabs', 'linkedQuestionIds',
+          'recommendedCalculatorIds', 'heartTeamPanel', 'vivaRubric',
+          'managementDecisionsSummary', 'followUpFindings', 'clinicalOutcome',
+          'guidelineReferenceIds', 'guidelineComparisonIds', 'studyReferenceIds',
+          'workflowStatus', 'published', 'examinationEligible', 'specialistReviewed',
+          'reviewChecklist', 'reviewedBy', 'reviewNotes', 'approvalHistory',
+          'createdBy', 'createdAtIso', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.authenticityType in ['authentic_longitudinal', 'constructed_multimodality', 'fully_constructed'] &&
+        data.scenarioDisclosure is string && data.scenarioDisclosure.size() >= 20 && data.scenarioDisclosure.size() <= 500 &&
+        data.samePatientLinkageConfirmed is bool &&
+        (data.authenticityType != 'authentic_longitudinal' || data.published == false || data.samePatientLinkageConfirmed == true) &&
+        data.diagnosticTitle is string && data.diagnosticTitle.size() >= 3 && data.diagnosticTitle.size() <= 240 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.curriculumCategory is string && data.curriculumCategory.size() >= 2 && data.curriculumCategory.size() <= 140 &&
+        data.cardiologyTopic is string && data.cardiologyTopic.size() >= 2 && data.cardiologyTopic.size() <= 120 &&
+        data.isAcuteScenario is bool &&
+        data.isLongitudinalScenario is bool &&
+        data.hasModalityDiscordance is bool &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.stages is list && data.stages.size() >= 4 && data.stages.size() <= 12 &&
+        data.linkedQuestionIds is list && data.linkedQuestionIds.size() <= 16 &&
+        data.mediaReferences is list && data.mediaReferences.size() <= 24 &&
+        data.reviewChecklist is map &&
+        data.specialistReviewed is bool &&
+        data.examinationEligible is bool &&
+        (data.published == true || data.examinationEligible == false) &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        data.approvalHistory is list && data.approvalHistory.size() <= 60 &&
+        isValidId(data.createdBy) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyIntegratedLearnerCase(data, expectedId) {
+      return data.keys().hasOnly([
+          'id', 'caseCode', 'version', 'authenticityType', 'scenarioDisclosure',
+          'samePatientLinkageConfirmed', 'learnerSafeTitle', 'curriculumCategory',
+          'cardiologyTopic', 'isAcuteScenario', 'isLongitudinalScenario',
+          'hasModalityDiscordance', 'difficulty', 'learningObjectives', 'totalStages',
+          'linkedQuestionCount', 'modalitiesIncluded', 'recommendedCalculatorIds',
+          'workflowStatus', 'published', 'examinationEligible', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.authenticityType in ['authentic_longitudinal', 'constructed_multimodality', 'fully_constructed'] &&
+        data.samePatientLinkageConfirmed is bool &&
+        data.totalStages is number && data.totalStages >= 4 && data.totalStages <= 12 &&
+        data.linkedQuestionCount is number && data.linkedQuestionCount >= 0 && data.linkedQuestionCount <= 16 &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.examinationEligible is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyIntegratedLearnerQuestion(data, expectedId) {
+      return data.keys().hasOnly([
+          'id', 'modality', 'learnerSafeCode', 'linkedIntegratedCaseId', 'integratedCaseCode',
+          'stageNumber', 'decisionPointOrder', 'decisionPointType', 'curriculumCategory',
+          'difficulty', 'guidelineFramework', 'estimatedTimeSec', 'stem', 'options',
+          'linkedMediaRefIds', 'primaryModalityTested', 'draftCompletenessStatus',
+          'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.modality == 'integrated_case' &&
+        isValidId(data.linkedIntegratedCaseId) &&
+        data.stageNumber is number && data.stageNumber >= 1 && data.stageNumber <= 12 &&
+        data.decisionPointOrder is number && data.decisionPointOrder >= 1 && data.decisionPointOrder <= 4 &&
+        data.options is list && data.options.size() == 5 &&
+        data.draftCompletenessStatus in ['complete_draft', 'incomplete_template'] &&
+        (data.published == false || data.draftCompletenessStatus == 'complete_draft') &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidIntegratedCaseSession(data, expectedUid, expectedSessionId) {
+      return data.keys().hasOnly([
+          'sessionId', 'ownerUid', 'caseId', 'caseCode', 'frozenCaseVersion', 'mode',
+          'isAdminPreview', 'excludedFromLearnerAnalytics', 'currentAuthorisedStage',
+          'totalStages', 'orderedInvestigationIds', 'submittedQuestionIds', 'completed',
+          'startedAtIso', 'deadlineIso', 'completedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.sessionId) &&
+        data.sessionId == expectedSessionId &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == expectedUid &&
+        isValidId(data.caseId) &&
+        data.caseCode is string && data.caseCode.size() >= 3 && data.caseCode.size() <= 64 &&
+        data.frozenCaseVersion is number && data.frozenCaseVersion >= 1 && data.frozenCaseVersion <= 10000 &&
+        data.mode in ['guided_learning', 'examination', 'clinical_reasoning', 'admin_preview'] &&
+        data.isAdminPreview is bool &&
+        data.excludedFromLearnerAnalytics is bool &&
+        (data.mode != 'admin_preview' || (data.isAdminPreview == true && data.excludedFromLearnerAnalytics == true)) &&
+        data.currentAuthorisedStage is number && data.currentAuthorisedStage >= 1 && data.currentAuthorisedStage <= data.totalStages &&
+        data.totalStages is number && data.totalStages >= 4 && data.totalStages <= 12 &&
+        data.orderedInvestigationIds is list && data.orderedInvestigationIds.size() <= 40 &&
+        data.submittedQuestionIds is list && data.submittedQuestionIds.size() <= 16 &&
+        data.completed is bool &&
+        data.startedAtIso is string && data.startedAtIso.size() <= 40 &&
+        (!('deadlineIso' in data) || data.deadlineIso == null || (data.deadlineIso is string && data.deadlineIso.size() <= 40)) &&
+        (!('completedAtIso' in data) || data.completedAtIso == null || (data.completedAtIso is string && data.completedAtIso.size() <= 40)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyQuestionEcgFields(data) {
+      return (!('modality' in data) || data.modality in ['qbank', 'ecg', 'echo', 'angio', 'cmr', 'ct', 'haemodynamics', 'integrated_case', 'evidence']) &&
+        (!('linkedEcgCaseId' in data) || isValidId(data.linkedEcgCaseId)) &&
+        (!('opaqueWaveformAssetId' in data) || isValidId(data.opaqueWaveformAssetId)) &&
+        (!('waveformAssetRef' in data) || (data.waveformAssetRef is string && data.waveformAssetRef.size() <= 600)) &&
+        (!('ecgCaseCode' in data) || (data.ecgCaseCode is string && data.ecgCaseCode.size() <= 64)) &&
+        (!('ecgDomain' in data) || data.ecgDomain in ['diagnosis', 'measurement', 'management']) &&
+        (!('ecgCategory' in data) || (data.ecgCategory is string && data.ecgCategory.size() <= 120)) &&
+        (!('linkedEchoCaseId' in data) || isValidId(data.linkedEchoCaseId)) &&
+        (!('linkedEchoCaseCode' in data) || (data.linkedEchoCaseCode is string && data.linkedEchoCaseCode.size() <= 64)) &&
+        (!('echoDomain' in data) || data.echoDomain in ['authentic_video_interpretation', 'constructed_haemodynamic_calculation', 'guideline_clinical_reasoning']) &&
+        (!('echoCurriculumCategory' in data) || (data.echoCurriculumCategory is string && data.echoCurriculumCategory.size() <= 140)) &&
+        (!('echoQuestionPayload' in data) || (data.echoQuestionPayload is map && data.echoQuestionPayload.size() <= 30)) &&
+        (!('linkedAngioCaseId' in data) || isValidId(data.linkedAngioCaseId)) &&
+        (!('linkedAngioCaseCode' in data) || (data.linkedAngioCaseCode is string && data.linkedAngioCaseCode.size() <= 64)) &&
+        (!('angioDomain' in data) || data.angioDomain in ['angio_anatomy_interpretation', 'constructed_physiology_calculation', 'guideline_pci_revascularisation']) &&
+        (!('angioCurriculumCategory' in data) || (data.angioCurriculumCategory is string && data.angioCurriculumCategory.size() <= 140)) &&
+        (!('linkedCmrCaseId' in data) || isValidId(data.linkedCmrCaseId)) &&
+        (!('linkedCmrCaseCode' in data) || (data.linkedCmrCaseCode is string && data.linkedCmrCaseCode.size() <= 64)) &&
+        (!('cmrDomain' in data) || data.cmrDomain in ['imaging_sequence_recognition', 'constructed_numerical_quantification', 'guideline_clinical_reasoning']) &&
+        (!('cmrCurriculumCategory' in data) || (data.cmrCurriculumCategory is string && data.cmrCurriculumCategory.size() <= 140)) &&
+        (!('linkedCtCaseId' in data) || isValidId(data.linkedCtCaseId)) &&
+        (!('linkedCtCaseCode' in data) || (data.linkedCtCaseCode is string && data.linkedCtCaseCode.size() <= 64)) &&
+        (!('ctDomain' in data) || data.ctDomain in ['ct_imaging_anatomy_recognition', 'constructed_ct_quantification', 'guideline_ct_clinical_reasoning']) &&
+        (!('ctCurriculumCategory' in data) || (data.ctCurriculumCategory is string && data.ctCurriculumCategory.size() <= 140)) &&
+        (!('linkedHaemodynamicsCaseId' in data) || isValidId(data.linkedHaemodynamicsCaseId)) &&
+        (!('linkedHaemodynamicsCaseCode' in data) || (data.linkedHaemodynamicsCaseCode is string && data.linkedHaemodynamicsCaseCode.size() <= 64)) &&
+        (!('haemodynamicsDomain' in data) || data.haemodynamicsDomain in ['waveform_interpretation', 'constructed_numerical_calculation', 'guideline_clinical_reasoning']) &&
+        (!('haemodynamicsCurriculumCategory' in data) || (data.haemodynamicsCurriculumCategory is string && data.haemodynamicsCurriculumCategory.size() <= 140)) &&
+        (!('linkedIntegratedCaseId' in data) || isValidId(data.linkedIntegratedCaseId)) &&
+        (!('integratedCaseCode' in data) || (data.integratedCaseCode is string && data.integratedCaseCode.size() <= 64)) &&
+        (!('simulatedScenarioDisclosed' in data) || data.simulatedScenarioDisclosed is bool) &&
+        (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus in ['complete_draft', 'incomplete_template']) &&
+        (!('specialistMeasurementValidated' in data) || data.specialistMeasurementValidated is bool) &&
+        (!('structuredEcgInterpretation' in data) || (data.structuredEcgInterpretation is map && data.structuredEcgInterpretation.size() <= 20)) &&
+        (!('measurementChallenge' in data) || (data.measurementChallenge is map && data.measurementChallenge.size() <= 12)) &&
+        (data.published == false || !('modality' in data) || data.modality != 'ecg' || (
+          'linkedEcgCaseId' in data &&
+          'simulatedScenarioDisclosed' in data && data.simulatedScenarioDisclosed == true &&
+          (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus == 'complete_draft') &&
+          (!('measurementChallenge' in data) || ('specialistMeasurementValidated' in data && data.specialistMeasurementValidated == true))
+        )) &&
+        (data.published == false || !('modality' in data) || data.modality != 'echo' || (
+          (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus == 'complete_draft') &&
+          (!('echoQuestionPayload' in data) || (
+            !('isUncalibratedMeasurementQuestion' in data.echoQuestionPayload) ||
+            data.echoQuestionPayload.isUncalibratedMeasurementQuestion == false ||
+            data.echoQuestionPayload.mediaCalibrationStatus == 'verified'
+          )) &&
+          (!('echoQuestionPayload' in data) || (
+            !('requiresVisualFrameVerification' in data.echoQuestionPayload) ||
+            data.echoQuestionPayload.requiresVisualFrameVerification == false ||
+            data.echoQuestionPayload.specialistVisualVerified == true
+          ))
+        )) &&
+        (data.published == false || !('modality' in data) || data.modality != 'angio' || (
+          (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus == 'complete_draft')
+        )) &&
+        (data.published == false || !('modality' in data) || data.modality != 'cmr' || (
+          (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus == 'complete_draft')
+        )) &&
+        (data.published == false || !('modality' in data) || data.modality != 'ct' || (
+          (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus == 'complete_draft')
+        )) &&
+        (data.published == false || !('modality' in data) || data.modality != 'haemodynamics' || (
+          (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus == 'complete_draft')
+        )) &&
+        (data.published == false || !('modality' in data) || data.modality != 'integrated_case' || (
+          'linkedIntegratedCaseId' in data &&
+          (!('draftCompletenessStatus' in data) || data.draftCompletenessStatus == 'complete_draft')
+        ));
+    }
+
+    function isValidCardiologyQuestionCore(data, expectedId) {
+      return isValidId(data.id) &&
+        data.id == expectedId &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 240 &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 40 && data.clinicalVignette.size() <= 5000 &&
+        data.patientDemographics is string && data.patientDemographics.size() <= 400 &&
+        data.medicalHistory is string && data.medicalHistory.size() <= 1500 &&
+        data.clinicalExamination is string && data.clinicalExamination.size() <= 1500 &&
+        data.investigations is list && data.investigations.size() <= 25 &&
+        data.options is list && data.options.size() == 5 &&
+        data.options[0] is string && data.options[0].size() >= 1 && data.options[0].size() <= 600 &&
+        data.options[1] is string && data.options[1].size() >= 1 && data.options[1].size() <= 600 &&
+        data.options[2] is string && data.options[2].size() >= 1 && data.options[2].size() <= 600 &&
+        data.options[3] is string && data.options[3].size() >= 1 && data.options[3].size() <= 600 &&
+        data.options[4] is string && data.options[4].size() >= 1 && data.options[4].size() <= 600 &&
+        data.correctIndex is number && data.correctIndex >= 0 && data.correctIndex <= 4 &&
+        data.correctAnswerExplanation is string && data.correctAnswerExplanation.size() >= 20 && data.correctAnswerExplanation.size() <= 4000 &&
+        data.incorrectOptionExplanations is map && data.incorrectOptionExplanations.size() <= 6;
+    }
+
+    function isValidCardiologyQuestionMeta(data) {
+      return data.pathophysiology is string && data.pathophysiology.size() <= 2500 &&
+        data.clinicalManagementImplications is string && data.clinicalManagementImplications.size() <= 2500 &&
+        data.examinationPearl is string && data.examinationPearl.size() <= 1000 &&
+        data.commonExaminationTrap is string && data.commonExaminationTrap.size() <= 1000 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.subcategory is string && data.subcategory.size() >= 1 && data.subcategory.size() <= 160 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.questionType is string && data.questionType.size() >= 3 && data.questionType.size() <= 100 &&
+        data.guidelineFramework in ['ESC', 'ACC/AHA', 'Comparative (ESC vs ACC/AHA)', 'International / General'] &&
+        data.estimatedTimeSec is number && data.estimatedTimeSec >= 30 && data.estimatedTimeSec <= 300 &&
+        data.guidelineReferences is list && data.guidelineReferences.size() <= 15 &&
+        (!('guidelineComparisonId' in data) || (data.guidelineComparisonId is string && data.guidelineComparisonId.size() <= 128)) &&
+        data.trialReferenceIds is list && data.trialReferenceIds.size() <= 15 &&
+        data.mediaItems is list && data.mediaItems.size() <= 10 &&
+        data.dateOfEvidenceVerification is string && data.dateOfEvidenceVerification.size() >= 4 && data.dateOfEvidenceVerification.size() <= 32 &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        data.isAiGenerated is bool &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 150)) &&
+        (!('reviewNotes' in data) || (data.reviewNotes is string && data.reviewNotes.size() <= 1500)) &&
+        (!('flaggedForAudit' in data) || data.flaggedForAudit is bool) &&
+        (!('qualityReport' in data) || (data.qualityReport is map && data.qualityReport.size() <= 20)) &&
+        data.approvalHistory is list && data.approvalHistory.size() <= 35 &&
+        hasSpecialistPublishApproval(data) &&
+        (data.published == false || !('qualityReport' in data) || data.qualityReport.passed == true) &&
+        isValidId(data.createdBy) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyQuestion(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'title', 'clinicalVignette', 'patientDemographics', 'medicalHistory',
+          'clinicalExamination', 'investigations', 'options', 'correctIndex',
+          'correctAnswerExplanation', 'incorrectOptionExplanations', 'pathophysiology',
+          'clinicalManagementImplications', 'examinationPearl', 'commonExaminationTrap',
+          'category', 'subcategory', 'difficulty', 'questionType', 'guidelineFramework',
+          'estimatedTimeSec', 'guidelineReferences', 'trialReferenceIds', 'mediaItems',
+          'dateOfEvidenceVerification', 'workflowStatus', 'published', 'isAiGenerated',
+          'version', 'approvalHistory', 'createdBy', 'createdAtIso', 'updatedAtIso',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'clinicalVignette', 'patientDemographics', 'medicalHistory',
+          'clinicalExamination', 'investigations', 'options', 'correctIndex',
+          'correctAnswerExplanation', 'incorrectOptionExplanations', 'pathophysiology',
+          'clinicalManagementImplications', 'examinationPearl', 'commonExaminationTrap',
+          'category', 'subcategory', 'difficulty', 'questionType', 'guidelineFramework',
+          'estimatedTimeSec', 'guidelineReferences', 'guidelineComparisonId',
+          'trialReferenceIds', 'mediaItems', 'dateOfEvidenceVerification',
+          'workflowStatus', 'published', 'isAiGenerated', 'version', 'reviewedBy',
+          'reviewNotes', 'flaggedForAudit', 'qualityReport', 'approvalHistory',
+          'modality', 'linkedEcgCaseId', 'opaqueWaveformAssetId', 'waveformAssetRef',
+          'ecgCaseCode', 'ecgDomain', 'ecgCategory',
+          'linkedEchoCaseId', 'linkedEchoCaseCode', 'echoDomain',
+          'echoCurriculumCategory', 'echoQuestionPayload',
+          'linkedAngioCaseId', 'linkedAngioCaseCode', 'angioDomain',
+          'angioCurriculumCategory',
+          'linkedCmrCaseId', 'linkedCmrCaseCode', 'cmrDomain',
+          'cmrCurriculumCategory',
+          'linkedCtCaseId', 'linkedCtCaseCode', 'ctDomain',
+          'ctCurriculumCategory',
+          'linkedHaemodynamicsCaseId', 'linkedHaemodynamicsCaseCode', 'haemodynamicsDomain',
+          'haemodynamicsCurriculumCategory',
+          'linkedIntegratedCaseId', 'integratedCaseCode',
+          'simulatedScenarioDisclosed',
+          'draftCompletenessStatus', 'specialistMeasurementValidated',
+          'structuredEcgInterpretation', 'measurementChallenge',
+          'createdBy', 'createdAtIso', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidCardiologyQuestionCore(data, expectedId) &&
+        isValidCardiologyQuestionMeta(data) &&
+        isValidCardiologyQuestionEcgFields(data);
+    }
+
+    function isValidQuestionReport(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'questionId', 'questionVersion', 'reportedByUid', 'reportedByEmail',
+          'reason', 'details', 'status', 'createdAtIso', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'questionId', 'questionVersion', 'reportedByUid', 'reportedByEmail',
+          'reason', 'details', 'status', 'resolutionNote', 'createdAtIso', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        isValidId(data.questionId) &&
+        data.questionVersion is number && data.questionVersion >= 1 && data.questionVersion <= 10000 &&
+        isValidId(data.reportedByUid) &&
+        data.reportedByEmail is string && data.reportedByEmail.size() <= 256 &&
+        data.reason in [
+          'Clinical inaccuracy',
+          'Outdated guideline',
+          'Ambiguous options',
+          'Units / calculation error',
+          'Typographical / formatting',
+          'Incorrect answer',
+          'Ambiguous question',
+          'Incorrect clinical calculation',
+          'Missing reference',
+          'Media or display problem',
+          'Technical issue',
+          'Typographical error'
+        ] &&
+        data.details is string && data.details.size() >= 5 && data.details.size() <= 1500 &&
+        data.status in ['open', 'under_review', 'reviewed', 'resolved', 'dismissed'] &&
+        (!('resolutionNote' in data) || (data.resolutionNote is string && data.resolutionNote.size() <= 600)) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidVisualCaseWaveformFields(data, expectedId) {
+      return isValidId(data.id) &&
+        data.id == expectedId &&
+        (!('linkedQuestionId' in data) || isValidId(data.linkedQuestionId)) &&
+        (!('linkedQuestionIds' in data) || (data.linkedQuestionIds is list && data.linkedQuestionIds.size() <= 20)) &&
+        (!('storagePersistence' in data) || data.storagePersistence in ['repository_immutable', 'ephemeral_runtime_disk']) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 240 &&
+        (!('caseCode' in data) || (data.caseCode is string && data.caseCode.size() >= 2 && data.caseCode.size() <= 64)) &&
+        (!('opaqueAssetId' in data) || isValidId(data.opaqueAssetId)) &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        (!('rhythmCategory' in data) || (data.rhythmCategory is string && data.rhythmCategory.size() <= 120)) &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.clinicalVignette is string && data.clinicalVignette.size() >= 15 && data.clinicalVignette.size() <= 4000 &&
+        (!('recordingSource' in data) || (data.recordingSource is string && data.recordingSource.size() <= 200)) &&
+        (!('datasetName' in data) || (data.datasetName is string && data.datasetName.size() <= 120)) &&
+        (!('datasetVersion' in data) || (data.datasetVersion is string && data.datasetVersion.size() <= 64)) &&
+        (!('originalRecordId' in data) || (data.originalRecordId is string && data.originalRecordId.size() <= 128)) &&
+        (!('sourceChecksumSha256' in data) || (data.sourceChecksumSha256 is string && data.sourceChecksumSha256.size() == 64)) &&
+        (!('convertedChecksumSha256' in data) || (data.convertedChecksumSha256 is string && data.convertedChecksumSha256.size() == 64)) &&
+        (!('samplingFrequencyHz' in data) || (data.samplingFrequencyHz is number && data.samplingFrequencyHz >= 50 && data.samplingFrequencyHz <= 2000)) &&
+        (!('recordingDurationSec' in data) || (data.recordingDurationSec is number && data.recordingDurationSec >= 1 && data.recordingDurationSec <= 120)) &&
+        (!('leadConfiguration' in data) || data.leadConfiguration in ['12-lead', 'limited-lead']) &&
+        (!('leadNames' in data) || (data.leadNames is list && data.leadNames.size() <= 15)) &&
+        (!('voltageUnits' in data) || data.voltageUnits in ['mV', 'uV']) &&
+        (!('waveformAssetRef' in data) || (data.waveformAssetRef is string && data.waveformAssetRef.size() <= 600)) &&
+        (!('imageFallbackRef' in data) || (data.imageFallbackRef is string && data.imageFallbackRef.size() <= 600)) &&
+        (!('signalQuality' in data) || (data.signalQuality is map && data.signalQuality.size() <= 12));
+    }
+
+    function isValidVisualCaseGovernance(data) {
+      return data.structuredFindings is map && data.structuredFindings.size() <= 30 &&
+        (!('mediaUrl' in data) || (data.mediaUrl is string && data.mediaUrl.size() <= 600)) &&
+        (!('diagnosticAnnotations' in data) || (data.diagnosticAnnotations is list && data.diagnosticAnnotations.size() <= 40)) &&
+        (!('measurementAnnotations' in data) || (data.measurementAnnotations is list && data.measurementAnnotations.size() <= 20)) &&
+        (!('measurementReferences' in data) || (data.measurementReferences is list && data.measurementReferences.size() <= 20)) &&
+        (!('correctInterpretation' in data) || (data.correctInterpretation is map && data.correctInterpretation.size() <= 20)) &&
+        (!('differentialDiagnoses' in data) || (data.differentialDiagnoses is list && data.differentialDiagnoses.size() <= 12)) &&
+        (!('bestOfFiveQuestion' in data) || (data.bestOfFiveQuestion is map && data.bestOfFiveQuestion.size() <= 8)) &&
+        (!('guidelineReferences' in data) || (data.guidelineReferences is list && data.guidelineReferences.size() <= 15)) &&
+        data.provenance is map &&
+        data.provenance.keys().hasAll([
+          'originalSource', 'licence', 'deIdentificationStatus', 'specialistValidationStatus'
+        ]) &&
+        data.provenance.originalSource is string && data.provenance.originalSource.size() >= 2 && data.provenance.originalSource.size() <= 300 &&
+        data.provenance.licence is string && data.provenance.licence.size() >= 2 && data.provenance.licence.size() <= 200 &&
+        data.provenance.deIdentificationStatus in [
+          'Verified De-Identified', 'Validated Educational Simulation', 'Pending Verification'
+        ] &&
+        data.provenance.specialistValidationStatus in ['Pending Specialist Validation', 'Validated'] &&
+        (!('escGuidance' in data) || (data.escGuidance is string && data.escGuidance.size() <= 1200)) &&
+        (!('accAhaGuidance' in data) || (data.accAhaGuidance is string && data.accAhaGuidance.size() <= 1200)) &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 150)) &&
+        (!('reviewNotes' in data) || (data.reviewNotes is string && data.reviewNotes.size() <= 1200)) &&
+        (!('version' in data) || (data.version is number && data.version >= 1 && data.version <= 10000)) &&
+        (!('approvalHistory' in data) || (data.approvalHistory is list && data.approvalHistory.size() <= 35)) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        (data.published == false || (
+          data.provenance.deIdentificationStatus != 'Pending Verification' &&
+          data.provenance.specialistValidationStatus == 'Validated'
+        )) &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVisualCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'title', 'category', 'difficulty', 'clinicalVignette',
+          'structuredFindings', 'provenance', 'workflowStatus', 'published',
+          'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'linkedQuestionId', 'linkedQuestionIds', 'storagePersistence',
+          'title', 'caseCode', 'opaqueAssetId', 'category',
+          'rhythmCategory', 'difficulty', 'clinicalVignette', 'recordingSource',
+          'datasetName', 'datasetVersion', 'originalRecordId', 'sourceChecksumSha256',
+          'convertedChecksumSha256', 'samplingFrequencyHz', 'recordingDurationSec',
+          'leadConfiguration', 'leadNames', 'voltageUnits', 'waveformAssetRef',
+          'imageFallbackRef', 'signalQuality', 'structuredFindings', 'mediaUrl',
+          'diagnosticAnnotations', 'measurementAnnotations', 'measurementReferences',
+          'correctInterpretation', 'differentialDiagnoses', 'bestOfFiveQuestion',
+          'guidelineReferences', 'provenance', 'escGuidance', 'accAhaGuidance',
+          'workflowStatus', 'reviewedBy', 'reviewNotes', 'published', 'version',
+          'approvalHistory', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidVisualCaseWaveformFields(data, expectedId) &&
+        isValidVisualCaseGovernance(data);
+    }
+
+    function isValidGuideline(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'title', 'organization', 'region', 'domain', 'publicationYear',
+          'status', 'summary', 'sourceUrl', 'workflowStatus', 'published',
+          'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'organization', 'region', 'domain', 'publicationYear',
+          'version', 'status', 'summary', 'sourceUrl', 'doiOrPmid',
+          'keyRecommendations', 'comparisonNotes', 'workflowStatus', 'reviewedBy',
+          'published', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 300 &&
+        data.organization is string && data.organization.size() >= 2 && data.organization.size() <= 120 &&
+        data.region in ['European', 'American', 'International'] &&
+        data.domain is string && data.domain.size() >= 2 && data.domain.size() <= 120 &&
+        data.publicationYear is string && data.publicationYear.size() >= 4 && data.publicationYear.size() <= 32 &&
+        (!('version' in data) || (data.version is string && data.version.size() <= 80)) &&
+        data.status in ['Final Published', 'Focused Update', 'Superseded', 'Withdrawn'] &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 4000 &&
+        data.sourceUrl is string && data.sourceUrl.size() <= 500 &&
+        (!('doiOrPmid' in data) || (data.doiOrPmid is string && data.doiOrPmid.size() <= 200)) &&
+        (!('keyRecommendations' in data) || (data.keyRecommendations is list && data.keyRecommendations.size() <= 30)) &&
+        (!('comparisonNotes' in data) || (data.comparisonNotes is string && data.comparisonNotes.size() <= 2500)) &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 150)) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTrial(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'name', 'year', 'journal', 'domain', 'evidenceStatus',
+          'summary', 'doiOrPmid', 'sourceUrl', 'workflowStatus', 'published',
+          'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'year', 'journal', 'domain', 'evidenceStatus',
+          'population', 'intervention', 'comparator', 'primaryEndpoint',
+          'summary', 'doiOrPmid', 'sourceUrl', 'workflowStatus', 'reviewedBy',
+          'published', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 200 &&
+        data.year is string && data.year.size() >= 4 && data.year.size() <= 20 &&
+        data.journal is string && data.journal.size() >= 2 && data.journal.size() <= 200 &&
+        data.domain is string && data.domain.size() >= 2 && data.domain.size() <= 120 &&
+        data.evidenceStatus in ['Peer-Reviewed Published', 'Conference Abstract / Ongoing', 'Corrected / Retracted'] &&
+        (!('population' in data) || (data.population is string && data.population.size() <= 600)) &&
+        (!('intervention' in data) || (data.intervention is string && data.intervention.size() <= 600)) &&
+        (!('comparator' in data) || (data.comparator is string && data.comparator.size() <= 600)) &&
+        (!('primaryEndpoint' in data) || (data.primaryEndpoint is string && data.primaryEndpoint.size() <= 800)) &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 4000 &&
+        data.doiOrPmid is string && data.doiOrPmid.size() <= 200 &&
+        data.sourceUrl is string && data.sourceUrl.size() <= 500 &&
+        isValidWorkflowStatus(data.workflowStatus) &&
+        (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 150)) &&
+        data.published is bool &&
+        hasSpecialistPublishApproval(data) &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUploadedDocument(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'title', 'category', 'organization', 'publicationDate', 'fileName',
+          'fileUrl', 'fileSizeBytes', 'published', 'uploadedBy', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'category', 'organization', 'publicationDate', 'fileName',
+          'fileUrl', 'fileSizeBytes', 'notes', 'published', 'uploadedBy', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 300 &&
+        data.category in ['Guideline PDF', 'Research Paper', 'Consensus Statement'] &&
+        data.organization is string && data.organization.size() >= 2 && data.organization.size() <= 150 &&
+        data.publicationDate is string && data.publicationDate.size() >= 4 && data.publicationDate.size() <= 40 &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 260 &&
+        data.fileUrl is string && data.fileUrl.size() >= 1 && data.fileUrl.size() <= 500 &&
+        data.fileSizeBytes is number && data.fileSizeBytes >= 1 && data.fileSizeBytes <= 52428800 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+        data.published is bool &&
+        isValidId(data.uploadedBy) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditRecord(data, expectedId) {
+      return data.keys().hasAll(['id', 'status', 'summary', 'createdBy', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'status', 'summary', 'metadata', 'createdBy', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.status is string && data.status.size() >= 2 && data.status.size() <= 64 &&
+        data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 2000 &&
+        (!('metadata' in data) || (data.metadata is map && data.metadata.size() <= 25)) &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidEchoWorkflowStatus(status) {
+      return status in [
+        'Imported',
+        'Technical Validation',
+        'Specialist Review',
+        'Approved',
+        'Published',
+        'Returned',
+        'Rejected',
+        'Withdrawn',
+        'Flagged'
+      ];
+    }
+
+    function isValidCardiologyEchoCaseCore(data, expectedId) {
+      return isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 2 && data.caseCode.size() <= 64 &&
+        data.diagnosticTitle is string && data.diagnosticTitle.size() >= 3 && data.diagnosticTitle.size() <= 240 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.modalities is list && data.modalities.size() >= 1 && data.modalities.size() <= 12 &&
+        data.viewsIncluded is list && data.viewsIncluded.size() >= 1 && data.viewsIncluded.size() <= 24 &&
+        data.clinicalVignette is string && data.clinicalVignette.size() <= 4000 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 16 &&
+        data.storagePersistence in [
+          'repository_backed',
+          'ephemeral_runtime_disk',
+          'external_verified_storage'
+        ] &&
+        (!('originalRecordId' in data) || (data.originalRecordId is string && data.originalRecordId.size() <= 300)) &&
+        (!('correctInterpretation' in data) || (data.correctInterpretation is map && data.correctInterpretation.size() <= 30)) &&
+        (!('differentialDiagnoses' in data) || (data.differentialDiagnoses is list && data.differentialDiagnoses.size() <= 12)) &&
+        (!('referenceMeasurements' in data) || (data.referenceMeasurements is list && data.referenceMeasurements.size() <= 30)) &&
+        (!('datasetReferenceMeasurements' in data) || (data.datasetReferenceMeasurements is map && data.datasetReferenceMeasurements.size() <= 15)) &&
+        (!('segmentationContours' in data) || (data.segmentationContours is list && data.segmentationContours.size() <= 40)) &&
+        (!('technicalQcReport' in data) || (data.technicalQcReport is map && data.technicalQcReport.size() <= 10)) &&
+        (!('referenceCycleMarkers' in data) || (data.referenceCycleMarkers is list && data.referenceCycleMarkers.size() <= 20)) &&
+        data.annotations is list && data.annotations.size() <= 40 &&
+        data.linkedQuestionIds is list && data.linkedQuestionIds.size() <= 20 &&
+        data.guidelineReferenceIds is list && data.guidelineReferenceIds.size() <= 15 &&
+        (!('escGuidance' in data) || (data.escGuidance is string && data.escGuidance.size() <= 1200)) &&
+        (!('accAhaGuidance' in data) || (data.accAhaGuidance is string && data.accAhaGuidance.size() <= 1200));
+    }
+
+    function isValidCardiologyEchoCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'modalities', 'viewsIncluded', 'clinicalVignette', 'mediaAssets', 'storagePersistence',
+          'annotations', 'linkedQuestionIds', 'guidelineReferenceIds', 'provenance',
+          'specialistChecklist', 'suitableForExamination', 'workflowStatus', 'published',
+          'version', 'approvalHistory', 'createdBy', 'createdAtIso', 'updatedAtIso',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'diagnosticTitle', 'learnerSafeTitle', 'category', 'difficulty',
+          'modalities', 'viewsIncluded', 'clinicalVignette', 'mediaAssets', 'storagePersistence',
+          'originalRecordId', 'correctInterpretation', 'differentialDiagnoses',
+          'referenceMeasurements', 'datasetReferenceMeasurements', 'segmentationContours',
+          'technicalQcReport', 'referenceCycleMarkers', 'annotations', 'linkedQuestionIds',
+          'guidelineReferenceIds', 'escGuidance', 'accAhaGuidance', 'provenance',
+          'specialistChecklist', 'suitableForExamination', 'workflowStatus', 'published',
+          'reviewedBy', 'reviewNotes', 'version', 'approvalHistory', 'createdBy',
+          'createdAtIso', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidCardiologyEchoCaseCore(data, expectedId) &&
+        data.provenance is map &&
+        data.provenance.keys().hasAll([
+          'originalSource', 'datasetName', 'licence', 'attributionText',
+          'deIdentificationStatus', 'specialistValidationStatus'
+        ]) &&
+        data.provenance.originalSource is string && data.provenance.originalSource.size() >= 2 && data.provenance.originalSource.size() <= 400 &&
+        data.provenance.datasetName is string && data.provenance.datasetName.size() >= 2 && data.provenance.datasetName.size() <= 200 &&
+        data.provenance.licence is string && data.provenance.licence.size() >= 2 && data.provenance.licence.size() <= 200 &&
+        data.provenance.attributionText is string && data.provenance.attributionText.size() >= 2 && data.provenance.attributionText.size() <= 800 &&
+        data.provenance.deIdentificationStatus in ['Verified De-Identified', 'Pending Verification'] &&
+        data.provenance.specialistValidationStatus in ['Pending Specialist Validation', 'Validated'] &&
+        data.specialistChecklist is map && data.specialistChecklist.size() <= 12 &&
+        data.suitableForExamination is bool &&
+        isValidEchoWorkflowStatus(data.workflowStatus) &&
+        data.published is bool &&
+        (data.published == false || (
+          data.workflowStatus == 'Published' &&
+          data.provenance.deIdentificationStatus == 'Verified De-Identified' &&
+          data.provenance.specialistValidationStatus == 'Validated' &&
+          'reviewedBy' in data &&
+          data.reviewedBy is string && data.reviewedBy.size() >= 3 && data.reviewedBy.size() <= 150
+        )) &&
+        (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 150)) &&
+        (!('reviewNotes' in data) || (data.reviewNotes is string && data.reviewNotes.size() <= 1200)) &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.approvalHistory is list && data.approvalHistory.size() <= 35 &&
+        isValidId(data.createdBy) &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 40 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCardiologyEchoLearnerCase(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'modalities', 'viewsIncluded', 'clinicalVignette', 'mediaAssets',
+          'nonSpoilerAnnotations', 'suitableForExamination', 'attributionText',
+          'licence', 'workflowStatus', 'published', 'version', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'caseCode', 'learnerSafeTitle', 'category', 'difficulty',
+          'modalities', 'viewsIncluded', 'clinicalVignette', 'mediaAssets',
+          'nonSpoilerAnnotations', 'suitableForExamination', 'attributionText',
+          'licence', 'datasetName', 'hasVerifiedCalibration',
+          'hasReferenceMeasurementsAvailable', 'isMultiView', 'hasCineLoop',
+          'hasStaticImage', 'workflowStatus', 'published', 'version',
+          'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == expectedId &&
+        data.caseCode is string && data.caseCode.size() >= 2 && data.caseCode.size() <= 64 &&
+        data.learnerSafeTitle is string && data.learnerSafeTitle.size() >= 3 && data.learnerSafeTitle.size() <= 240 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+        data.difficulty in ['Foundation', 'Advanced', 'Specialist / Board Examination'] &&
+        data.modalities is list && data.modalities.size() >= 1 && data.modalities.size() <= 12 &&
+        data.viewsIncluded is list && data.viewsIncluded.size() >= 1 && data.viewsIncluded.size() <= 24 &&
+        data.clinicalVignette is string && data.clinicalVignette.size() <= 4000 &&
+        data.mediaAssets is list && data.mediaAssets.size() >= 1 && data.mediaAssets.size() <= 16 &&
+        data.nonSpoilerAnnotations is list && data.nonSpoilerAnnotations.size() <= 40 &&
+        data.suitableForExamination is bool &&
+        data.attributionText is string && data.attributionText.size() >= 2 && data.attributionText.size() <= 800 &&
+        data.licence is string && data.licence.size() >= 2 && data.licence.size() <= 200 &&
+        (!('datasetName' in data) || (data.datasetName is string && data.datasetName.size() <= 200)) &&
+        (!('hasVerifiedCalibration' in data) || data.hasVerifiedCalibration is bool) &&
+        (!('hasReferenceMeasurementsAvailable' in data) || data.hasReferenceMeasurementsAvailable is bool) &&
+        (!('isMultiView' in data) || data.isMultiView is bool) &&
+        (!('hasCineLoop' in data) || data.hasCineLoop is bool) &&
+        (!('hasStaticImage' in data) || data.hasStaticImage is bool) &&
+        data.workflowStatus == 'Published' &&
+        data.published == true &&
+        data.version is number && data.version >= 1 && data.version <= 10000 &&
+        data.updatedAtIso is string && data.updatedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. Isolated Cardiology Collection Rules
+
+    // Cardiology Admins Registry (strictly controlled by Primary Administrator)
+    match /cardio_admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isVerified() && (existing().uid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerified() && isValidId(adminId) &&
+        isValidAdminRecord(incoming(), adminId) &&
+        incoming().grantedAt == request.time &&
+        isBootstrappedAdmin();
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isBootstrappedAdmin();
+    }
+
+    // Cardiology User Profiles & Owned Subcollections
+    match /cardio_users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isVerified() && (existing().uid == request.auth.uid || isBootstrappedAdmin());
+      allow create, update: if isOwner(userId) && isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? incoming().createdAt == request.time
+          : (incoming().uid == existing().uid && incoming().createdAt == existing().createdAt)
+        );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      match /attempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(attemptId) &&
+          isValidQuestionAttempt(incoming(), userId, attemptId) &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId)) &&
+          (resource == null
+            ? incoming().createdAt == request.time
+            : (incoming().userId == existing().userId && incoming().questionId == existing().questionId && incoming().createdAt == existing().createdAt)
+          );
+        allow delete: if isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /examSessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(sessionId) &&
+          isValidMockExamSession(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Phase 6.5: Owner-only durable examination session state (strictly answer-free)
+      match /durable_exam_sessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(sessionId) &&
+          incoming().sessionId == sessionId &&
+          incoming().userId == userId &&
+          !('correctIndex' in incoming()) &&
+          !('answerKey' in incoming()) &&
+          incoming().revision is number && incoming().revision >= 1;
+        allow delete: if isValidId(userId) && isValidId(sessionId) && isAdmin();
+      }
+
+      match /flashcards/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(cardId) &&
+          isValidFlashcard(incoming(), userId, cardId) &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId)) &&
+          (resource == null
+            ? incoming().createdAt == request.time
+            : (incoming().id == existing().id && incoming().userId == existing().userId && incoming().createdAt == existing().createdAt)
+          );
+        allow delete: if isValidId(userId) && isValidId(cardId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /flashcardReviews/{reviewId} {
+        allow get: if isValidId(userId) && isValidId(reviewId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(reviewId) &&
+          isValidFlashcardReview(incoming(), userId, reviewId) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(reviewId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /revisionPlans/{planId} {
+        allow get: if isValidId(userId) && isValidId(planId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(planId) &&
+          isValidRevisionPlan(incoming(), userId, planId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(planId) &&
+          isValidRevisionPlan(incoming(), userId, planId) &&
+          incoming().id == existing().id &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow delete: if isValidId(userId) && isValidId(planId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /caseAttempts/{caseId} {
+        allow get: if isValidId(userId) && isValidId(caseId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(caseId) &&
+          isValidCaseAttempt(incoming(), userId, caseId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(caseId) &&
+          isValidCaseAttempt(incoming(), userId, caseId) &&
+          incoming().userId == existing().userId &&
+          incoming().caseId == existing().caseId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow delete: if isValidId(userId) && isValidId(caseId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Phase 3D Persisted Timed ECG Examination Sessions (Resume + Terminal Lock after submission)
+      match /ecgExamSessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(sessionId) &&
+          isValidEcgExamSession(incoming(), userId, sessionId) &&
+          incoming().status == 'in_progress' &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(sessionId) &&
+          isValidEcgExamSession(incoming(), userId, sessionId) &&
+          incoming().sessionId == existing().sessionId &&
+          incoming().userId == existing().userId &&
+          incoming().startedAtMs == existing().startedAtMs &&
+          incoming().deadlineMs == existing().deadlineMs &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (existing().status == 'in_progress' || isAdmin()) &&
+          (
+            isAdmin() ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'currentIndex', 'selectedDisplayAnswers', 'measurementInputs',
+              'confidenceByQuestion', 'revealedQuestionIds', 'flaggedIds',
+              'withdrawnQuestionIds', 'timeSpentByQuestionSec', 'status',
+              'submittedAtMs', 'percentageScore', 'correctCount',
+              'scoredQuestions', 'updatedAt'
+            ])
+          ) &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow delete: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Phase 3D Deterministic Daily ECG Challenge Completion & Streak Records
+      match /dailyEcgChallenges/{dateKey} {
+        allow get: if isValidId(userId) && isValidId(dateKey) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(dateKey) &&
+          isValidDailyEcgChallenge(incoming(), userId, dateKey) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(dateKey) && (isOwner(userId) || isAdmin());
+      }
+
+      // Phase 4E Echocardiography Examination Session Mirrors (Strictly Answer-Free; No Learner-Authored Scores)
+      match /echoExamSessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(sessionId) &&
+          isValidEchoExamSession(incoming(), userId, sessionId) &&
+          incoming().status == 'in_progress' &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(sessionId) &&
+          isValidEchoExamSession(incoming(), userId, sessionId) &&
+          incoming().sessionId == existing().sessionId &&
+          incoming().userId == existing().userId &&
+          incoming().modeId == existing().modeId &&
+          incoming().deliveryMode == existing().deliveryMode &&
+          incoming().calculatorPolicy == existing().calculatorPolicy &&
+          incoming().startedAtMs == existing().startedAtMs &&
+          incoming().deadlineMs == existing().deadlineMs &&
+          incoming().questionIds == existing().questionIds &&
+          incoming().questionVersions == existing().questionVersions &&
+          incoming().isAdminPreview == existing().isAdminPreview &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (existing().status == 'in_progress' || isAdmin()) &&
+          (
+            isAdmin() ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'currentIndex', 'selectedDisplayAnswers', 'numericalInputs',
+              'confidenceByQuestion', 'flaggedIds', 'withdrawnQuestionIds',
+              'timeSpentByQuestionSec', 'lastActivityAtMs', 'status',
+              'submittedAtMs', 'updatedAt'
+            ])
+          ) &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow delete: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Phase 4E Immutable Daily Echo Challenge Completion & Streak Records
+      match /dailyEchoChallenges/{dateKey} {
+        allow get: if isValidId(userId) && isValidId(dateKey) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(dateKey) &&
+          isValidDailyEchoChallenge(incoming(), userId, dateKey) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(dateKey) && (isOwner(userId) || isAdmin());
+      }
+
+      // Phase 5E Answer-Free Progressive Integrated Clinical Case Session Mirrors
+      match /integrated_case_sessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+        allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(sessionId) &&
+          isValidIntegratedCaseSession(incoming(), userId, sessionId) &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/cardio_users/$(userId)) &&
+          (resource == null
+            ? (incoming().currentAuthorisedStage == 1 && incoming().completed == false && (incoming().isAdminPreview == false || isAdmin()) && incoming().createdAt == request.time)
+            : (incoming().sessionId == existing().sessionId && incoming().ownerUid == existing().ownerUid && incoming().caseId == existing().caseId && incoming().caseCode == existing().caseCode && incoming().frozenCaseVersion == existing().frozenCaseVersion && incoming().mode == existing().mode && incoming().isAdminPreview == existing().isAdminPreview && incoming().excludedFromLearnerAnalytics == existing().excludedFromLearnerAnalytics && incoming().currentAuthorisedStage >= existing().currentAuthorisedStage && incoming().createdAt == existing().createdAt)
+          );
+        allow delete: if isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Strictly Answer-Free Published ECG Learner Projections (Phase 3D Examination Security)
+    // Contains ZERO correctIndex, explanations, diagnostic titles, or answer-revealing annotations.
+    match /cardio_ecg_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && (
+        (existing().published == true && existing().workflowStatus == 'Published') ||
+        isAdmin()
+      );
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') ||
+        isBootstrappedAdmin();
+      allow create: if isVerified() && isValidId(questionId) &&
+        isValidEcgLearnerQuestion(incoming(), questionId) &&
+        incoming().updatedAt == request.time &&
+        (incoming().published == false || isLinkedEcgCasePublished(incoming().linkedEcgCaseId)) &&
+        isAdmin();
+      allow update: if isVerified() && isValidId(questionId) &&
+        isValidEcgLearnerQuestion(incoming(), questionId) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time &&
+        (incoming().published == false || isLinkedEcgCasePublished(incoming().linkedEcgCaseId)) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Strictly Answer-Free Published Echo Learner Projections (Phase 4D Security)
+    // Contains ZERO correctIndex, explanations, diagnostic titles, calculation answers, or spoiler annotations.
+    match /cardio_echo_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(questionId) &&
+        isValidEchoLearnerQuestion(incoming(), questionId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        (incoming().published == false || incoming().mediaBasedQuestion == false || ('linkedEchoCaseId' in incoming() && incoming().linkedEchoCaseId != null && isLinkedEchoCasePublished(incoming().linkedEchoCaseId))) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Strictly Answer-Free Published Angiography Learner Projections (Phase 5A Security)
+    // Contains ZERO correctIndex, explanations, diagnostic titles, or spoiler annotations.
+    match /cardio_angio_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(questionId) &&
+        isValidAngioLearnerQuestion(incoming(), questionId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        (incoming().published == false || incoming().mediaBasedQuestion == false || ('linkedAngioCaseId' in incoming() && incoming().linkedAngioCaseId != null && isLinkedAngioCasePublished(incoming().linkedAngioCaseId))) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Strictly Answer-Free Published Cardiac MRI Learner Projections (Phase 5B Security)
+    // Contains ZERO correctIndex, explanations, diagnostic titles, calculation checks, or spoiler annotations.
+    match /cardio_cmr_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && ((existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(questionId) &&
+        isValidCmrLearnerQuestion(incoming(), questionId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        (incoming().published == false || incoming().mediaBasedQuestion == false || ('linkedCmrCaseId' in incoming() && incoming().linkedCmrCaseId != null && isLinkedCmrCasePublished(incoming().linkedCmrCaseId))) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Strictly Answer-Free Published Cardiac CT Learner Projections (Phase 5C Security)
+    // Contains ZERO correctIndex, explanations, diagnostic titles, calculation checks, or spoiler annotations.
+    match /cardio_ct_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && ((existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(questionId) &&
+        isValidCtLearnerQuestion(incoming(), questionId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        (incoming().published == false || incoming().mediaBasedQuestion == false || ('linkedCtCaseId' in incoming() && incoming().linkedCtCaseId != null && isLinkedCtCasePublished(incoming().linkedCtCaseId))) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Strictly Answer-Free Published Invasive Haemodynamics Learner Projections (Phase 5D Security)
+    // Contains ZERO correctIndex, explanations, diagnostic titles, or calculation checks.
+    match /cardio_haemodynamics_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && ((existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(questionId) &&
+        isValidHaemodynamicsLearnerQuestion(incoming(), questionId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        (incoming().published == false || incoming().mediaBasedQuestion == false || !('linkedHaemodynamicsCaseId' in incoming()) || incoming().linkedHaemodynamicsCaseId == null || isLinkedHaemodynamicsCasePublished(incoming().linkedHaemodynamicsCaseId)) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Strictly Answer-Free Published Integrated Clinical Case Learner Projections (Phase 5E Security)
+    // Contains ZERO correctIndex, explanations, diagnostic titles, or future-stage answers.
+    match /cardio_integrated_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && (
+        (existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') ||
+        isAdmin()
+      );
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published' && existing().draftCompletenessStatus == 'complete_draft') ||
+        isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(questionId) &&
+        isValidCardiologyIntegratedLearnerQuestion(incoming(), questionId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        (incoming().published == false || isLinkedIntegratedCasePublished(incoming().linkedIntegratedCaseId)) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Cardiology Question Bank (Strictly Specialist-Reviewed for Learners + Version Concurrency)
+    // Phase 3D, 4D, 5A, 5B, 5C, 5D & 5E Security Hardening: ECG, Echo, Angio, CMR, CT, Haemodynamics, and
+    // Integrated Case questions hold answer keys & explanations and are strictly restricted to isAdmin().
+    // Learners consume sanitized projections from cardio_*_learner_questions collections.
+    match /cardio_questions/{questionId} {
+      allow get: if isValidId(questionId) && (
+        (
+          existing().published == true &&
+          existing().workflowStatus == 'Published' &&
+          (!('modality' in existing()) || (existing().modality != 'ecg' && existing().modality != 'echo' && existing().modality != 'angio' && existing().modality != 'cmr' && existing().modality != 'ct' && existing().modality != 'haemodynamics' && existing().modality != 'integrated_case' && existing().modality != 'evidence'))
+        ) ||
+        isAdmin()
+      );
+      allow list: if (
+        existing().published == true &&
+        existing().workflowStatus == 'Published' &&
+        (!('modality' in existing()) || (existing().modality != 'ecg' && existing().modality != 'echo' && existing().modality != 'angio' && existing().modality != 'cmr' && existing().modality != 'ct' && existing().modality != 'haemodynamics' && existing().modality != 'integrated_case' && existing().modality != 'evidence'))
+      ) ||
+        isBootstrappedAdmin();
+      allow create: if isVerified() && isValidId(questionId) &&
+        isValidCardiologyQuestion(incoming(), questionId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().version == 1 &&
+        incoming().published == false &&
+        incoming().workflowStatus == 'Draft' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (!('reviewedBy' in incoming()) || incoming().reviewedBy == '' || isAuthenticatedReviewerAttribution(incoming().reviewedBy)) &&
+        isAdmin();
+      allow update: if isVerified() && isValidId(questionId) &&
+        isValidCardiologyQuestion(incoming(), questionId) &&
+        incoming().id == existing().id &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().version == existing().version + 1 &&
+        incoming().updatedAt == request.time &&
+        (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)) &&
+        (incoming().published == false || !('modality' in incoming()) || incoming().modality != 'ecg' || (
+          'linkedEcgCaseId' in incoming() &&
+          isLinkedEcgCasePublished(incoming().linkedEcgCaseId)
+        )) &&
+        (incoming().published == false || !('modality' in incoming()) || incoming().modality != 'echo' || (
+          !('linkedEchoCaseId' in incoming()) ||
+          isLinkedEchoCasePublished(incoming().linkedEchoCaseId)
+        )) &&
+        (incoming().published == false || !('modality' in incoming()) || incoming().modality != 'angio' || (
+          !('linkedAngioCaseId' in incoming()) ||
+          isLinkedAngioCasePublished(incoming().linkedAngioCaseId)
+        )) &&
+        (incoming().published == false || !('modality' in incoming()) || incoming().modality != 'cmr' || (
+          !('linkedCmrCaseId' in incoming()) ||
+          isLinkedCmrCasePublished(incoming().linkedCmrCaseId)
+        )) &&
+        (incoming().published == false || !('modality' in incoming()) || incoming().modality != 'ct' || (
+          !('linkedCtCaseId' in incoming()) ||
+          isLinkedCtCasePublished(incoming().linkedCtCaseId)
+        )) &&
+        (incoming().published == false || !('modality' in incoming()) || incoming().modality != 'haemodynamics' || (
+          !('linkedHaemodynamicsCaseId' in incoming()) ||
+          isLinkedHaemodynamicsCasePublished(incoming().linkedHaemodynamicsCaseId)
+        )) &&
+        (incoming().published == false || !('modality' in incoming()) || incoming().modality != 'integrated_case' || (
+          'linkedIntegratedCaseId' in incoming() &&
+          isLinkedIntegratedCasePublished(incoming().linkedIntegratedCaseId)
+        )) &&
+        isAdmin();
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // Learner-Submitted Question Reports (Create by verified user, Read/Resolve by Admin)
+    match /cardio_question_reports/{reportId} {
+      allow get: if isValidId(reportId) && (
+        (isVerified() && existing().reportedByUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        existing().reportedByUid == request.auth.uid ||
+        isBootstrappedAdmin()
+      );
+      allow create, update: if isVerified() && isValidId(reportId) &&
+        isValidQuestionReport(incoming(), reportId) &&
+        (resource == null
+          ? (incoming().reportedByUid == request.auth.uid && incoming().status == 'open' && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().questionId == existing().questionId && incoming().reportedByUid == existing().reportedByUid && incoming().createdAt == existing().createdAt && isAdmin())
+        );
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    // Cardiology 12-Lead ECG Masterclass Cases
+    match /cardio_ecg_cases/{caseId} {
+      allow get: if isValidId(caseId) && (
+        (existing().published == true && existing().workflowStatus == 'Published') ||
+        isAdmin()
+      );
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') ||
+        isBootstrappedAdmin();
+      allow create: if isVerified() && isValidId(caseId) &&
+        isValidVisualCase(incoming(), caseId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerified() && isValidId(caseId) &&
+        isValidVisualCase(incoming(), caseId) &&
+        incoming().id == existing().id &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Echocardiography Masterclass Cases (Protected Admin-Only Source of Truth)
+    match /cardio_echo_cases/{caseId} {
+      allow get: if isValidId(caseId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyEchoCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().version == 1 && incoming().published == false && incoming().workflowStatus in ['Imported', 'Technical Validation', 'Withdrawn', 'Rejected'] && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().version == existing().version + 1 && (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)))
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Echocardiography Learner Projection (Strictly Answer-Free, Published Only)
+    match /cardio_echo_learner_cases/{caseId} {
+      allow get: if isValidId(caseId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyEchoLearnerCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Coronary Angiography Cases (Protected Admin-Only Source of Truth — Phase 5A)
+    match /cardio_angio_cases/{caseId} {
+      allow get: if isValidId(caseId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyAngioCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().version == 1 && incoming().published == false && incoming().workflowStatus in ['Imported', 'Technical Validation', 'Draft', 'Withdrawn', 'Rejected'] && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().version == existing().version + 1 && (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)))
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Coronary Angiography Learner Projection (Strictly Answer-Free, Published Only — Phase 5A)
+    match /cardio_angio_learner_cases/{caseId} {
+      allow get: if isValidId(caseId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyAngioLearnerCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Cardiac MRI Cases (Protected Admin-Only Source of Truth — Phase 5B)
+    match /cardio_cmr_cases/{caseId} {
+      allow get: if isValidId(caseId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyCmrCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().version == 1 && incoming().published == false && incoming().workflowStatus in ['Imported', 'Technical Validation', 'Draft', 'Withdrawn', 'Rejected'] && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().version == existing().version + 1 && (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)))
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Cardiac MRI Learner Projection (Strictly Answer-Free, Published Only — Phase 5B)
+    match /cardio_cmr_learner_cases/{caseId} {
+      allow get: if isValidId(caseId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyCmrLearnerCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Cardiac CT Cases (Protected Admin-Only Source of Truth — Phase 5C)
+    match /cardio_ct_cases/{caseId} {
+      allow get: if isValidId(caseId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyCtCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().version == 1 && incoming().published == false && incoming().workflowStatus in ['Imported', 'Technical Validation', 'Draft', 'Withdrawn', 'Rejected'] && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().version == existing().version + 1 && (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)))
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Cardiac CT Learner Projection (Strictly Answer-Free, Published Only — Phase 5C)
+    match /cardio_ct_learner_cases/{caseId} {
+      allow get: if isValidId(caseId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyCtLearnerCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Invasive Haemodynamics Cases (Protected Admin-Only Source of Truth — Phase 5D)
+    match /cardio_haemodynamics_cases/{caseId} {
+      allow get: if isValidId(caseId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyHaemodynamicsCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().version == 1 && incoming().published == false && incoming().workflowStatus in ['Imported', 'Technical Validation', 'Draft', 'Withdrawn', 'Rejected'] && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().version == existing().version + 1 && (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)))
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Invasive Haemodynamics Learner Projection (Strictly Answer-Free, Published Only — Phase 5D)
+    match /cardio_haemodynamics_learner_cases/{caseId} {
+      allow get: if isValidId(caseId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyHaemodynamicsLearnerCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Integrated Multimodal Clinical Cases (Protected Admin-Only Source of Truth — Phase 5E)
+    match /cardio_integrated_cases/{caseId} {
+      allow get: if isValidId(caseId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyIntegratedCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().version == 1 && incoming().published == false && incoming().examinationEligible == false && incoming().workflowStatus in ['Imported', 'Technical Validation', 'Draft', 'Withdrawn', 'Rejected'] && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().version == existing().version + 1 && (incoming().published == false || isAuthenticatedReviewerAttribution(incoming().reviewedBy)))
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Integrated Multimodal Clinical Cases Learner Projection (Strictly Spoiler/Answer-Free — Phase 5E)
+    match /cardio_integrated_learner_cases/{caseId} {
+      allow get: if isValidId(caseId) && (
+        (existing().published == true && existing().workflowStatus == 'Published') ||
+        isAdmin()
+      );
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') ||
+        isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidCardiologyIntegratedLearnerCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null || incoming().id == existing().id) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Interactive Clinical Cases
+    match /cardio_clinical_cases/{caseId} {
+      allow get: if isValidId(caseId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(caseId) &&
+        isValidVisualCase(incoming(), caseId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt)
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(caseId) && isAdmin();
+    }
+
+    // Cardiology Guidelines Library (ESC, ACC/AHA, EACVI, ASE, EHRA, HRS)
+    match /cardio_guidelines/{guidelineId} {
+      allow get: if isValidId(guidelineId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(guidelineId) &&
+        isValidGuideline(incoming(), guidelineId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt)
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(guidelineId) && isAdmin();
+    }
+
+    // Cardiology Landmark Clinical Trials
+    match /cardio_trials/{trialId} {
+      allow get: if isValidId(trialId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(trialId) &&
+        isValidTrial(incoming(), trialId) &&
+        incoming().updatedAt == request.time &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt)
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(trialId) && isAdmin();
+    }
+
+    // Cardiology Uploaded Reference Documents
+    match /cardio_uploaded_documents/{docId} {
+      allow get: if isValidId(docId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isBootstrappedAdmin();
+      allow create: if isVerified() && isValidId(docId) &&
+        isValidUploadedDocument(incoming(), docId) &&
+        incoming().uploadedBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // Cardiology Admin-Only Operational & Surveillance Collections
+    match /cardio_evidence_sync_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isVerified() && isValidId(logId) &&
+        isValidAuditRecord(incoming(), logId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    match /cardio_question_impact_reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(reviewId) &&
+        isValidAuditRecord(incoming(), reviewId) &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time)
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    match /cardio_admin_notifications/{notifId} {
+      allow get: if isValidId(notifId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(notifId) &&
+        isValidAuditRecord(incoming(), notifId) &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time)
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(notifId) && isAdmin();
+    }
+
+    match /cardio_expansion_checkpoints/{checkpointId} {
+      allow get: if isValidId(checkpointId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(checkpointId) &&
+        isValidAuditRecord(incoming(), checkpointId) &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time)
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(checkpointId) && isAdmin();
+    }
+
+    match /cardio_migration_runs/{runId} {
+      allow get: if isValidId(runId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(runId) &&
+        isValidAuditRecord(incoming(), runId) &&
+        (resource == null
+          ? (incoming().createdBy == request.auth.uid && incoming().createdAt == request.time)
+          : (incoming().id == existing().id && incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time)
+        ) &&
+        isAdmin();
+      allow delete: if isValidId(runId) && isAdmin();
+    }
+
+    // Phase 6: Guidelines & Landmark Trials Masterclass isolated collections (compact rules)
+    match /cardio_evidence_recommendations/{recId} {
+      allow get: if isValidId(recId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(recId) && isAdmin() && incoming().id == recId && incoming().published is bool && isValidWorkflowStatus(incoming().workflowStatus) && (incoming().published == false || incoming().clinicalContentVerified == true);
+      allow delete: if isValidId(recId) && isAdmin();
+    }
+
+    match /cardio_evidence_algorithms/{algId} {
+      allow get: if isValidId(algId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(algId) && isAdmin() && incoming().id == algId && incoming().published is bool && isValidWorkflowStatus(incoming().workflowStatus) && (incoming().published == false || incoming().specialistReviewed == true);
+      allow delete: if isValidId(algId) && isAdmin();
+    }
+
+    match /cardio_evidence_flashcards/{cardId} {
+      allow get: if isValidId(cardId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(cardId) && isAdmin() && incoming().id == cardId && incoming().published is bool && isValidWorkflowStatus(incoming().workflowStatus) && (incoming().published == false || incoming().specialistReviewed == true);
+      allow delete: if isValidId(cardId) && isAdmin();
+    }
+
+    match /cardio_evidence_learner_questions/{questionId} {
+      allow get: if isValidId(questionId) && ((existing().published == true && existing().workflowStatus == 'Published') || isAdmin());
+      allow list: if (existing().published == true && existing().workflowStatus == 'Published') || isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(questionId) && isAdmin() && incoming().id == questionId && !('correctIndex' in incoming()) && !('correctAnswerExplanation' in incoming()) && incoming().published is bool && isValidWorkflowStatus(incoming().workflowStatus);
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    match /cardio_evidence_update_events/{eventId} {
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(eventId) && isAdmin() && incoming().id == eventId && incoming().autoApplied == false;
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    match /cardio_evidence_dependencies/{sourceId} {
+      allow get: if isValidId(sourceId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isVerified() && isValidId(sourceId) && isAdmin() && incoming().sourceId == sourceId;
+      allow delete: if isValidId(sourceId) && isAdmin();
+    }
+  }
+}

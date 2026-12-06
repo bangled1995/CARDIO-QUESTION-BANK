@@ -1,0 +1,4041 @@
+{
+  "schemaVersion": "1.0.0-phase5c",
+  "generatedAtIso": "2026-12-02T07:14:50.331Z",
+  "totalCases": 15,
+  "totalAssets": 17,
+  "cineLoopCount": 1,
+  "staticImageCount": 16,
+  "orderedSliceStackCount": 0,
+  "totalStorageBytes": 6160829,
+  "samePatientMultiViewCasesCount": 2,
+  "spatiallyCalibratedCasesCount": 0,
+  "calciumScoringReadyCasesCount": 0,
+  "quantitativeStenosisReadyCasesCount": 0,
+  "taviMeasurementReadyCasesCount": 0,
+  "dicomNativeSupported": false,
+  "niftiNativeSupported": false,
+  "cases": [
+    {
+      "id": "cardio_ct_case_001",
+      "caseCode": "CT-CASE-001",
+      "diagnosticTitle": "Coronary CT Angiography — Normal Epicardial Coronary Tree & 3D Anatomy",
+      "learnerSafeTitle": "Cardiac CT Case 001 — Coronary CT Angiography Overview",
+      "category": "Normal coronary CT anatomy",
+      "difficulty": "Foundation",
+      "acquisitionModesIncluded": [
+        "PROSPECTIVE_ECG_AXIAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "VR_3D"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 46-year-old adult with atypical non-anginal chest discomfort and low-to-intermediate pretest probability undergoes prospective ECG-triggered coronary CT angiography. Evaluate epicardial coronary origins, vessel course, and image quality.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_001a",
+          "opaqueFilename": "ct_asset_001a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Coronary CTA Reconstruction",
+          "acquisitionMode": "PROSPECTIVE_ECG_AXIAL",
+          "reconstructionView": "VR_3D",
+          "anatomicalRegion": "Epicardial coronary arterial tree",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": "Mid-diastole (75% R-R)",
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 2048,
+          "originalHeight": 1584,
+          "convertedWidth": 2048,
+          "convertedHeight": 1584,
+          "originalFileSizeBytes": 181133,
+          "fileSizeBytes": 181133,
+          "sourceChecksumSha256": "f36269c45cf0028b5e6d0ef618fdaef8f3571bce0f75c805a1ef774dfa9d4475",
+          "checksumSha256": "f36269c45cf0028b5e6d0ef618fdaef8f3571bce0f75c805a1ef774dfa9d4475",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic open-licensed coronary CT angiography scan illustrating epicardial coronary arterial anatomy.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Normal coronary CT anatomy (CAD-RADS 0)",
+        "Minimal non-calcified plaque",
+        "Anomalous coronary origin"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2014-coronary-reporting",
+        "scct-2021-ccta-performance"
+      ],
+      "studyReferenceIds": [
+        "study-scot-heart-5yr",
+        "study-promise-2015"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Coronary CT Angiography Scan (Wikimedia Commons CC BY 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronary_CT_Angiography_Scan.jpg",
+        "sourceTitle": "File:Coronary CT Angiography Scan.jpg",
+        "doi": null,
+        "authorAttribution": "Goleisureintl",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionText": "Goleisureintl — Coronary CT Angiography Scan (Wikimedia Commons CC BY 4.0) (CC BY 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "examinationEligibility": "exam_eligible_after_specialist_approval",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic open-licensed coronary CT angiography scan illustrating epicardial coronary arterial anatomy.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single authentic clinical acquisition.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": true,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_002",
+      "caseCode": "CT-CASE-002",
+      "diagnosticTitle": "Paired Same-Patient Coronary Calcium Scoring & CAD-RADS 4A High-Pitch Dual-Source CCTA",
+      "learnerSafeTitle": "Cardiac CT Case 002 — Paired Non-Contrast Calcium & High-Pitch Coronary CTA Study",
+      "category": "Coronary artery calcium & atherosclerosis",
+      "difficulty": "Advanced",
+      "acquisitionModesIncluded": [
+        "NON_CONTRAST_CAC",
+        "HIGH_PITCH_DUAL_SOURCE"
+      ],
+      "reconstructionViewsIncluded": [
+        "NON_CONTRAST_CAC_3MM",
+        "CPR_CORONARY"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 66-year-old man with exertional chest tightness undergoes paired non-contrast 120 kV coronary calcium scoring followed by 100 kV high-pitch dual-source CCTA. Compare calcific plaque burden with luminal stenosis severity.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_002a",
+          "opaqueFilename": "ct_asset_002a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Acquisition A — Non-Contrast 120 kV Coronary Calcium Study",
+          "acquisitionMode": "NON_CONTRAST_CAC",
+          "reconstructionView": "NON_CONTRAST_CAC_3MM",
+          "anatomicalRegion": "Coronary arterial calcification (non-contrast 120 kV)",
+          "sliceIndex": null,
+          "sliceThicknessMm": 3,
+          "tubeVoltageKvp": 120,
+          "cardiacPhasePct": "Mid-diastole",
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1388,
+          "originalHeight": 1978,
+          "convertedWidth": 1388,
+          "convertedHeight": 1978,
+          "originalFileSizeBytes": 611664,
+          "fileSizeBytes": 611664,
+          "sourceChecksumSha256": "69509e22240009c17bb038a158cf5be6acb7d5def8afa12f2b2d81ad641ce13c",
+          "checksumSha256": "69509e22240009c17bb038a158cf5be6acb7d5def8afa12f2b2d81ad641ce13c",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        },
+        {
+          "assetId": "ct_asset_002b",
+          "opaqueFilename": "ct_asset_002b.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Acquisition B — High-Pitch 100 kV Coronary CTA Reconstruction",
+          "acquisitionMode": "HIGH_PITCH_DUAL_SOURCE",
+          "reconstructionView": "CPR_CORONARY",
+          "anatomicalRegion": "Contrast-enhanced coronary lumen & plaque assessment",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": 100,
+          "cardiacPhasePct": "Diastolic high-pitch sweep",
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1453,
+          "originalHeight": 921,
+          "convertedWidth": 1453,
+          "convertedHeight": 921,
+          "originalFileSizeBytes": 734292,
+          "fileSizeBytes": 734292,
+          "sourceChecksumSha256": "debfce17d1aa3a024d8d953f153437c871d851450ffdcd3621d305791c21db09",
+          "checksumSha256": "debfce17d1aa3a024d8d953f153437c871d851450ffdcd3621d305791c21db09",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": true,
+      "sourceFindings": "Authentic same-patient Siemens Somatom Flash pair (66-year-old male): non-contrast 120 kV CaSc sequence (CTDIvol 3.80 mGy, DLP 131 mGy·cm) paired with 100 kV FLASH CCTA demonstrating severe coronary stenosis (CAD-RADS 4A, total DLP 225 mGy·cm).",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Severe calcified obstructive CAD (CAD-RADS 4A)",
+        "Calcium blooming overestimating moderate stenosis",
+        "Multivessel high-plaque-burden CAD"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-acc-aha-2022-cadrads2",
+        "scct-2021-plaque-cac-consensus",
+        "scct-2018-radiation-optimization"
+      ],
+      "studyReferenceIds": [
+        "study-scot-heart-5yr",
+        "study-discharge-2022",
+        "study-crescent-2016"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Siemens Somatom Flash Paired CaSc Agatston & FLASH CCTA Study (Wikimedia Commons CC BY-SA 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CCTA_Agatston-Score.png",
+        "sourceTitle": "File:CCTA Agatston-Score.png",
+        "doi": null,
+        "authorAttribution": "MBq",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionText": "MBq — Siemens Somatom Flash Paired CaSc Agatston & FLASH CCTA Study (Wikimedia Commons CC BY-SA 4.0) (CC BY-SA 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic same-patient Siemens Somatom Flash pair (66-year-old male): non-contrast 120 kV CaSc sequence (CTDIvol 3.80 mGy, DLP 131 mGy·cm) paired with 100 kV FLASH CCTA demonstrating severe coronary stenosis (CAD-RADS 4A, total DLP 225 mGy·cm).",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Same 66-year-old male patient, Siemens Somatom Flash acquisition pair (CaSc 120 kV + FLASH 100 kV CCTA) by author MBq.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_003",
+      "caseCode": "CT-CASE-003",
+      "diagnosticTitle": "Chronic Total Occlusion (CTO) of LAD and RCA — Curved Planar & 3D CCTA Reconstruction",
+      "learnerSafeTitle": "Cardiac CT Case 003 — Multi-View Coronary Lumen Discontinuity Reconstruction",
+      "category": "Obstructive CAD & high-risk plaque",
+      "difficulty": "Specialist / Board Examination",
+      "acquisitionModesIncluded": [
+        "PROSPECTIVE_ECG_AXIAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "CPR_CORONARY"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 63-year-old patient with refractory CCS class III angina undergoes pre-procedural coronary CTA to characterise occluded vessel segment length, calcification, and distal landing zone prior to Heart Team discussion.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_003a",
+          "opaqueFilename": "ct_asset_003a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Acquisition A — Reconstructed Coronary CPR / VR Panel",
+          "acquisitionMode": "PROSPECTIVE_ECG_AXIAL",
+          "reconstructionView": "CPR_CORONARY",
+          "anatomicalRegion": "LAD and RCA epicardial segments",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1345,
+          "originalHeight": 1134,
+          "convertedWidth": 1345,
+          "convertedHeight": 1134,
+          "originalFileSizeBytes": 1422932,
+          "fileSizeBytes": 1422932,
+          "sourceChecksumSha256": "35adf452dedd28297c0c67305658462232e5af039007f17bd646ab5183d8b2df",
+          "checksumSha256": "35adf452dedd28297c0c67305658462232e5af039007f17bd646ab5183d8b2df",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic reconstructed CCTA panels illustrating chronic total occlusion (CTO) segments in the LAD and RCA with luminal interruption and calcification.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Chronic total occlusion (CAD-RADS 5)",
+        "Subtotal 99% calcified stenosis",
+        "Stair-step misregistration artefact mimicking occlusion"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-acc-aha-2022-cadrads2",
+        "scct-2014-coronary-reporting"
+      ],
+      "studyReferenceIds": [
+        "study-discharge-2022",
+        "study-conserve-2019"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Representative Reconstructed CCTA Images of CTO Lesions at LAD and RCA (Wikimedia Commons CC BY-SA 2.5)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronary_revascularization.png",
+        "sourceTitle": "File:Coronary revascularization.png",
+        "doi": null,
+        "authorAttribution": "Xinkai QuWeiyi FangKaizheng GongJianding YeShaofeng GuanRuogu LiYingjia XuYan ShenMin ZhangHua LiuWenhui Xie",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "attributionText": "Xinkai QuWeiyi FangKaizheng GongJianding YeShaofeng GuanRuogu LiYingjia XuYan ShenMin ZhangHua LiuWenhui Xie — Representative Reconstructed CCTA Images of CTO Lesions at LAD and RCA (Wikimedia Commons CC BY-SA 2.5) (CC BY-SA 2.5)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic reconstructed CCTA panels illustrating chronic total occlusion (CTO) segments in the LAD and RCA with luminal interruption and calcification.",
+        "samePatientConfirmed": false,
+        "samePatientNotes": "Multi-panel published figure demonstrating LAD and RCA CTO morphology; treat as multi-lesion teaching panel.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_004",
+      "caseCode": "CT-CASE-004",
+      "diagnosticTitle": "Coronary Artery CT Imaging — Multi-Vessel Atherosclerotic Anatomy Review",
+      "learnerSafeTitle": "Cardiac CT Case 004 — Contrast-Enhanced Coronary Vessel Assessment",
+      "category": "Coronary artery calcium & atherosclerosis",
+      "difficulty": "Foundation",
+      "acquisitionModesIncluded": [
+        "PROSPECTIVE_ECG_AXIAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "VR_3D"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 57-year-old patient with hyperlipidaemia and exertional dyspnoea undergoes diagnostic coronary CT angiography. Assess coronary opacification, arterial calibre, and qualitative plaque appearance.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_004a",
+          "opaqueFilename": "ct_asset_004a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Coronary CTA Display",
+          "acquisitionMode": "PROSPECTIVE_ECG_AXIAL",
+          "reconstructionView": "VR_3D",
+          "anatomicalRegion": "Coronary vasculature and aortic root",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1300,
+          "originalHeight": 895,
+          "convertedWidth": 1300,
+          "convertedHeight": 895,
+          "originalFileSizeBytes": 146535,
+          "fileSizeBytes": 146535,
+          "sourceChecksumSha256": "9e940f321bc47f1f9bddd15b24afd65b239918c506259852b27976740e0db823",
+          "checksumSha256": "9e940f321bc47f1f9bddd15b24afd65b239918c506259852b27976740e0db823",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic open-licensed contrast-enhanced coronary CT artery imaging demonstrating epicardial coronary artery anatomy and vessel delineation.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Non-obstructive coronary atherosclerosis",
+        "Moderate epicardial stenosis",
+        "Normal coronary artery variant"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2021-ccta-performance",
+        "scct-2021-plaque-cac-consensus"
+      ],
+      "studyReferenceIds": [
+        "study-scot-heart-5yr",
+        "study-mesa-cac-2008"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "CT Coronary Artery Imaging (Wikimedia Commons CC BY 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CT_Coronary_Artery_Imaging.jpg",
+        "sourceTitle": "File:CT Coronary Artery Imaging.jpg",
+        "doi": null,
+        "authorAttribution": "Goleisureintl",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionText": "Goleisureintl — CT Coronary Artery Imaging (Wikimedia Commons CC BY 4.0) (CC BY 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "examinationEligibility": "exam_eligible_after_specialist_approval",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic open-licensed contrast-enhanced coronary CT artery imaging demonstrating epicardial coronary artery anatomy and vessel delineation.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": true,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_005",
+      "caseCode": "CT-CASE-005",
+      "diagnosticTitle": "Intra-Atrial Course of the Right Coronary Artery (Anomalous Intramural/Intracavitary Variant)",
+      "learnerSafeTitle": "Cardiac CT Case 005 — Right Coronary Artery Course Variant on Contrast CT",
+      "category": "Anomalous coronary arteries & myocardial bridging",
+      "difficulty": "Specialist / Board Examination",
+      "acquisitionModesIncluded": [
+        "PROSPECTIVE_ECG_AXIAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "AXIAL_THIN"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 43-year-old man undergoes cardiac CT prior to right-sided electrophysiology catheter ablation. Identify the course of the right coronary artery relative to the right atrial cavity and atrioventricular groove.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_005a",
+          "opaqueFilename": "ct_asset_005a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Multi-Planar Contrast Cardiac CT",
+          "acquisitionMode": "PROSPECTIVE_ECG_AXIAL",
+          "reconstructionView": "AXIAL_THIN",
+          "anatomicalRegion": "Right atrioventricular groove & right atrium",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 2288,
+          "originalHeight": 1820,
+          "convertedWidth": 2288,
+          "convertedHeight": 1820,
+          "originalFileSizeBytes": 433631,
+          "fileSizeBytes": 433631,
+          "sourceChecksumSha256": "5c6c7579ec31cb37c98d28dd6a5583b50d2c3a33df2f7990099df2a271f895b3",
+          "checksumSha256": "5c6c7579ec31cb37c98d28dd6a5583b50d2c3a33df2f7990099df2a271f895b3",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic Hellerhoff clinical contrast cardiac CT showing an anomalous intra-atrial (intracavitary) course of the right coronary artery surrounded by right atrial contrast — critical pre-procedural finding before catheter ablation or pacemaker lead placement.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Intra-atrial (intracavitary) course of RCA",
+        "Right coronary artery fistula",
+        "Anomalous interarterial RCA"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2014-coronary-reporting",
+        "scct-acc-aha-2022-cadrads2"
+      ],
+      "studyReferenceIds": [
+        "study-promise-2015"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Intraatrialer Verlauf der rechten Koronararterie 43M - CT (Hellerhoff, Wikimedia Commons CC BY-SA 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intraatrialer_Verlauf_der_rechten_Koronararterie_43M_-_CT_-_001.jpg",
+        "sourceTitle": "File:Intraatrialer Verlauf der rechten Koronararterie 43M - CT - 001.jpg",
+        "doi": null,
+        "authorAttribution": "Hellerhoff",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionText": "Hellerhoff — Intraatrialer Verlauf der rechten Koronararterie 43M - CT (Hellerhoff, Wikimedia Commons CC BY-SA 4.0) (CC BY-SA 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic Hellerhoff clinical contrast cardiac CT showing an anomalous intra-atrial (intracavitary) course of the right coronary artery surrounded by right atrial contrast — critical pre-procedural finding before catheter ablation or pacemaker lead placement.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical patient multi-panel CT view.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_006",
+      "caseCode": "CT-CASE-006",
+      "diagnosticTitle": "Anomalous Coronary-Cameral Fistula to Right Ventricle (3D Volume Rendered CT)",
+      "learnerSafeTitle": "Cardiac CT Case 006 — 3D Volume-Rendered Complex Coronary Vascular Anomaly",
+      "category": "Anomalous coronary arteries & myocardial bridging",
+      "difficulty": "Specialist / Board Examination",
+      "acquisitionModesIncluded": [
+        "PROSPECTIVE_ECG_AXIAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "VR_3D"
+      ],
+      "clinicalContext": "Constructed teaching vignette: An adult congenital heart disease patient with prior single-ventricle palliation undergoes contrast-enhanced cardiac CT. Evaluate epicardial coronary calibre, tortuosity, and abnormal chamber communication.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_006a",
+          "opaqueFilename": "ct_asset_006a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — 3D Volume-Rendered Cardiac CT",
+          "acquisitionMode": "PROSPECTIVE_ECG_AXIAL",
+          "reconstructionView": "VR_3D",
+          "anatomicalRegion": "Epicardial coronary tree & right ventricle",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1536,
+          "originalHeight": 1761,
+          "convertedWidth": 1536,
+          "convertedHeight": 1761,
+          "originalFileSizeBytes": 359982,
+          "fileSizeBytes": 359982,
+          "sourceChecksumSha256": "d484f5e3c387be777ca3fbf76091ae267cf2b2929b23674625f68e2d21e20181",
+          "checksumSha256": "d484f5e3c387be777ca3fbf76091ae267cf2b2929b23674625f68e2d21e20181",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic 3D volume-rendered cardiac CT showing a markedly dilated, tortuous left coronary artery forming a coronary-cameral fistula draining into the right ventricle.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Coronary-cameral fistula (CAD-RADS modifier E)",
+        "ALCAPA with collateral dilatation",
+        "Giant coronary artery ectasia / Kawasaki aneurysm"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2014-coronary-reporting",
+        "scct-acc-aha-2022-cadrads2"
+      ],
+      "studyReferenceIds": [
+        "study-promise-2015"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "3D Volume Rendered CT of Coronary-Cameral Fistula to Right Ventricle (Wikimedia Commons CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CT_coronary_artery_right_ventricle_fistula.jpg",
+        "sourceTitle": "File:CT coronary artery right ventricle fistula.jpg",
+        "doi": null,
+        "authorAttribution": "Jto410",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attributionText": "Jto410 — 3D Volume Rendered CT of Coronary-Cameral Fistula to Right Ventricle (Wikimedia Commons CC BY-SA 3.0) (CC BY-SA 3.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic 3D volume-rendered cardiac CT showing a markedly dilated, tortuous left coronary artery forming a coronary-cameral fistula draining into the right ventricle.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single 3D VR clinical acquisition.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_007",
+      "caseCode": "CT-CASE-007",
+      "diagnosticTitle": "Giant Coronary Artery Aneurysms (Kawasaki Disease) — Paired Same-Patient 3D VR & MIP CT",
+      "learnerSafeTitle": "Cardiac CT Case 007 — Paired 3D Volume-Rendered & MIP Coronary Morphology Study",
+      "category": "Coronary stents, bypass grafts & aneurysms",
+      "difficulty": "Advanced",
+      "acquisitionModesIncluded": [
+        "PROSPECTIVE_ECG_AXIAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "VR_3D",
+        "MIP_SLAB"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A young adult with a childhood history of mucocutaneous febrile illness undergoes cardiac CT angiography for coronary surveillance. Review both the 3D volume-rendered surface view and the thin-slab MIP reconstruction.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_007a",
+          "opaqueFilename": "ct_asset_007a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — 3D Volume Rendering",
+          "acquisitionMode": "PROSPECTIVE_ECG_AXIAL",
+          "reconstructionView": "VR_3D",
+          "anatomicalRegion": "Proximal coronary tree & aortic root",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 415,
+          "originalHeight": 512,
+          "convertedWidth": 415,
+          "convertedHeight": 512,
+          "originalFileSizeBytes": 41201,
+          "fileSizeBytes": 41201,
+          "sourceChecksumSha256": "cf3f9bdd5d322560340b9d424788e93e87ab23200c2beb19e46b11e3cd68f2e5",
+          "checksumSha256": "cf3f9bdd5d322560340b9d424788e93e87ab23200c2beb19e46b11e3cd68f2e5",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        },
+        {
+          "assetId": "ct_asset_007b",
+          "opaqueFilename": "ct_asset_007b.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition B — Maximum Intensity Projection (MIP)",
+          "acquisitionMode": "PROSPECTIVE_ECG_AXIAL",
+          "reconstructionView": "MIP_SLAB",
+          "anatomicalRegion": "Calcified coronary aneurysmal segments",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 426,
+          "originalHeight": 512,
+          "convertedWidth": 426,
+          "convertedHeight": 512,
+          "originalFileSizeBytes": 20548,
+          "fileSizeBytes": 20548,
+          "sourceChecksumSha256": "5fd0205d83984cbdd7f3491765da96832321033daa639e62731289b93c7dfd04",
+          "checksumSha256": "5fd0205d83984cbdd7f3491765da96832321033daa639e62731289b93c7dfd04",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": true,
+      "sourceFindings": "Authentic same-patient Hellerhoff cardiac CT dataset showing multiple fusiform and saccular giant coronary artery aneurysms with mural calcification secondary to Kawasaki disease on paired 3D VR and MIP reconstructions.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Kawasaki disease giant coronary aneurysms (CAD-RADS E)",
+        "Atherosclerotic coronary ectasia",
+        "Coronary artery pseudoaneurysm"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-acc-aha-2022-cadrads2",
+        "scct-2014-coronary-reporting"
+      ],
+      "studyReferenceIds": [
+        "study-scot-heart-5yr"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Coronaraneurysmen bei Kawasaki-Syndrom - CT Volume Rendering & MIP (Hellerhoff, Wikimedia Commons CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronaraneursymen_bei_Kawasaki-Syndrom_-_CT_-_Volume_rendering_gesamt_-_023.jpg",
+        "sourceTitle": "File:Coronaraneursymen bei Kawasaki-Syndrom - CT - Volume rendering gesamt - 023.jpg",
+        "doi": null,
+        "authorAttribution": "Hellerhoff",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attributionText": "Hellerhoff — Coronaraneurysmen bei Kawasaki-Syndrom - CT Volume Rendering & MIP (Hellerhoff, Wikimedia Commons CC BY-SA 3.0) (CC BY-SA 3.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic same-patient Hellerhoff cardiac CT dataset showing multiple fusiform and saccular giant coronary artery aneurysms with mural calcification secondary to Kawasaki disease on paired 3D VR and MIP reconstructions.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Same patient interactive series (VR frame 023 + MIP frame 013) authored by Hellerhoff.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_008",
+      "caseCode": "CT-CASE-008",
+      "diagnosticTitle": "Valve-in-Valve TAVI Inside Degenerated Surgical Aortic Bioprosthesis — Coronal CT",
+      "learnerSafeTitle": "Cardiac CT Case 008 — Aortic Root Prosthetic Valve Structural CT Assessment",
+      "category": "TAVI, aortic valve & structural heart planning",
+      "difficulty": "Advanced",
+      "acquisitionModesIncluded": [
+        "TAVI_STRUCTURAL_MULTIPHASIC"
+      ],
+      "reconstructionViewsIncluded": [
+        "MPR_CORONAL"
+      ],
+      "clinicalContext": "Constructed teaching vignette: An 82-year-old woman with prior surgical bioprosthetic aortic valve replacement and recurrent severe prosthetic stenosis undergoes post-procedural structural CT assessment. Evaluate stent-frame position, expansion, and aortic root relationship.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_008a",
+          "opaqueFilename": "ct_asset_008a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Coronal Structural CT & Radiographic Correlation",
+          "acquisitionMode": "TAVI_STRUCTURAL_MULTIPHASIC",
+          "reconstructionView": "MPR_CORONAL",
+          "anatomicalRegion": "Aortic root, LVOT & bioprosthetic frame",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 3370,
+          "originalHeight": 1421,
+          "convertedWidth": 3370,
+          "convertedHeight": 1421,
+          "originalFileSizeBytes": 577930,
+          "fileSizeBytes": 577930,
+          "sourceChecksumSha256": "3d40c9293545468a363464c71dc772182452a7fee510486a6ec9406ff1fe2ef5",
+          "checksumSha256": "3d40c9293545468a363464c71dc772182452a7fee510486a6ec9406ff1fe2ef5",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic Hellerhoff clinical structural CT and oblique radiograph showing transcatheter aortic valve implantation (valve-in-valve TAVI) seated within a degenerated surgical aortic bioprosthesis.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Valve-in-valve TAVI inside surgical aortic bioprosthesis",
+        "Native-valve TAVI with annular calcification",
+        "Mechanical aortic valve prosthesis"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2019-tavi-ct-consensus",
+        "eacvi-scct-2020-structural-ct"
+      ],
+      "studyReferenceIds": [
+        "study-discharge-2022"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "TAVI in biologischem Aortenklappenersatz bei Restenose 82W - CR & CT coronar (Hellerhoff, Wikimedia Commons CC BY-SA 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:TAVI_in_biologischem_Aortenklappenersatz_bei_Restenose_82W_-_CR_schraeg_und_CT_coronar_-_001.jpg",
+        "sourceTitle": "File:TAVI in biologischem Aortenklappenersatz bei Restenose 82W - CR schraeg und CT coronar - 001.jpg",
+        "doi": null,
+        "authorAttribution": "Hellerhoff",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionText": "Hellerhoff — TAVI in biologischem Aortenklappenersatz bei Restenose 82W - CR & CT coronar (Hellerhoff, Wikimedia Commons CC BY-SA 4.0) (CC BY-SA 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic Hellerhoff clinical structural CT and oblique radiograph showing transcatheter aortic valve implantation (valve-in-valve TAVI) seated within a degenerated surgical aortic bioprosthesis.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single patient coronal CT and correlative radiograph composite.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_009",
+      "caseCode": "CT-CASE-009",
+      "diagnosticTitle": "Stanford Type A Acute Aortic Dissection — Axial Contrast-Enhanced Thoracic CTA",
+      "learnerSafeTitle": "Cardiac CT Case 009 — Acute Thoracic Aortic Contrast CTA Axial Slice",
+      "category": "Aortic root, acute aortic syndromes & great vessels",
+      "difficulty": "Foundation",
+      "acquisitionModesIncluded": [
+        "TRIPLE_RULE_OUT"
+      ],
+      "reconstructionViewsIncluded": [
+        "AXIAL_THIN"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 64-year-old hypertensive man presents to the emergency department with abrupt tearing interscapular chest pain and pulse asymmetry. Evaluate the ascending and descending thoracic aorta for intimal flap, true versus false lumen, and pericardial complications.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_009a",
+          "opaqueFilename": "ct_asset_009a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Axial Contrast Thoracic Aortic CTA",
+          "acquisitionMode": "TRIPLE_RULE_OUT",
+          "reconstructionView": "AXIAL_THIN",
+          "anatomicalRegion": "Ascending & descending thoracic aorta",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1153,
+          "originalHeight": 1098,
+          "convertedWidth": 1153,
+          "convertedHeight": 1098,
+          "originalFileSizeBytes": 279378,
+          "fileSizeBytes": 279378,
+          "sourceChecksumSha256": "e8f2f69f7228ede050901f3715c802987a63bffce9debacf6692468cfcabfd1e",
+          "checksumSha256": "e8f2f69f7228ede050901f3715c802987a63bffce9debacf6692468cfcabfd1e",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic clinical contrast-enhanced axial thoracic CT angiography demonstrating a clear intimal dissection flap involving both ascending and descending thoracic aorta (Stanford Type A / DeBakey Type I).",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Stanford Type A acute aortic dissection",
+        "Motion pulsation artefact in ascending aorta",
+        "Intramural haematoma (IMH)"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2021-ccta-performance",
+        "eacvi-scct-2020-structural-ct"
+      ],
+      "studyReferenceIds": [
+        "study-romicat-ii-2012"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "CT Scan of Stanford Type A Aortic Dissection (J. Heuser, Wikimedia Commons CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:AoDiss_CT_A-Diss.jpg",
+        "sourceTitle": "File:AoDiss CT A-Diss.jpg",
+        "doi": null,
+        "authorAttribution": "J. Heuser JHeuser",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "attributionText": "J. Heuser JHeuser — CT Scan of Stanford Type A Aortic Dissection (J. Heuser, Wikimedia Commons CC BY-SA 3.0) (CC BY-SA 3.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic clinical contrast-enhanced axial thoracic CT angiography demonstrating a clear intimal dissection flap involving both ascending and descending thoracic aorta (Stanford Type A / DeBakey Type I).",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single authentic axial CTA image.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_010",
+      "caseCode": "CT-CASE-010",
+      "diagnosticTitle": "3D Volume-Rendered Thoracic Aortic Dissection — True & False Lumen Geometry",
+      "learnerSafeTitle": "Cardiac CT Case 010 — 3D Volume-Rendered Great Vessel Contrast CT",
+      "category": "Aortic root, acute aortic syndromes & great vessels",
+      "difficulty": "Advanced",
+      "acquisitionModesIncluded": [
+        "RETROSPECTIVE_ECG_HELICAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "VR_3D"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 58-year-old patient undergoes comprehensive ECG-gated thoracoabdominal CT angiography for acute aortic syndrome surgical/endovascular planning. Assess aortic arch branch involvement and longitudinal lumen geometry.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_010a",
+          "opaqueFilename": "ct_asset_010a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — 3D Volume-Rendered Aortic CTA",
+          "acquisitionMode": "RETROSPECTIVE_ECG_HELICAL",
+          "reconstructionView": "VR_3D",
+          "anatomicalRegion": "Thoracic aorta & arch branches",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 454,
+          "originalHeight": 660,
+          "convertedWidth": 454,
+          "convertedHeight": 660,
+          "originalFileSizeBytes": 134847,
+          "fileSizeBytes": 134847,
+          "sourceChecksumSha256": "ba03e91f673b6a6f654275dfdeea4d6a46b8d6a7e84fb88533e3d0c10d801bd1",
+          "checksumSha256": "ba03e91f673b6a6f654275dfdeea4d6a46b8d6a7e84fb88533e3d0c10d801bd1",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic open-access 3D volume-rendered CT angiography visualisation demonstrating complex true and false lumen configuration along the thoracic aorta.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Complex thoracic aortic dissection",
+        "Thoracic aortic aneurysm with mural thrombus",
+        "Coarctation with post-stenotic dilatation"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2021-ccta-performance",
+        "scct-2019-tavi-ct-consensus"
+      ],
+      "studyReferenceIds": [
+        "study-romicat-ii-2012"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "3D Visualization of Aortic Dissection (Wikimedia Commons CC BY 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D-visualization-of-aortic-dissection.jpg",
+        "sourceTitle": "File:3D-visualization-of-aortic-dissection.jpg",
+        "doi": null,
+        "authorAttribution": "Xiaojie Duan, Dandan Chen, Jianming Wang, Meichen Shi, Qingliang Chen, He Zhao, Ruixue Zuo, Xiuyan Li, Qi Wang",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionText": "Xiaojie Duan, Dandan Chen, Jianming Wang, Meichen Shi, Qingliang Chen, He Zhao, Ruixue Zuo, Xiuyan Li, Qi Wang — 3D Visualization of Aortic Dissection (Wikimedia Commons CC BY 4.0) (CC BY 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic open-access 3D volume-rendered CT angiography visualisation demonstrating complex true and false lumen configuration along the thoracic aorta.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical 3D VR acquisition.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_011",
+      "caseCode": "CT-CASE-011",
+      "diagnosticTitle": "Dynamic Intimal Flap Oscillation in Acute Aortic Dissection — ECG-Gated 4D CT Cine Loop",
+      "learnerSafeTitle": "Cardiac CT Case 011 — ECG-Gated Dynamic 4D Aortic CTA Cine Loop",
+      "category": "Aortic root, acute aortic syndromes & great vessels",
+      "difficulty": "Specialist / Board Examination",
+      "acquisitionModesIncluded": [
+        "RETROSPECTIVE_ECG_HELICAL"
+      ],
+      "reconstructionViewsIncluded": [
+        "AXIAL_THIN"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 54-year-old patient with acute aortic dissection and intermittent dynamic branch malperfusion undergoes retrospective ECG-gated 4D CT angiography. Inspect phasic true-lumen compression and intimal flap excursion across the cardiac cycle.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_011a",
+          "opaqueFilename": "ct_asset_011a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Retrospective ECG-Gated 4D CT Cine",
+          "acquisitionMode": "RETROSPECTIVE_ECG_HELICAL",
+          "reconstructionView": "AXIAL_THIN",
+          "anatomicalRegion": "Dissected aorta (dynamic cardiac-cycle cross-section)",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": "Full R-R cycle (0%–90%)",
+          "isCineLoop": true,
+          "frameCount": 639,
+          "durationSec": 25.56,
+          "fps": 25,
+          "originalWidth": 375,
+          "originalHeight": 288,
+          "convertedWidth": 352,
+          "convertedHeight": 288,
+          "originalFileSizeBytes": 1323580,
+          "fileSizeBytes": 692627,
+          "sourceChecksumSha256": "50d6ab4930c0414051dd336db6808153c1e1317027b678ad2c998be82883305c",
+          "checksumSha256": "b46406a8a23615149b4ec81374bed402f2fc9e4d32bf2f38780c9c6604387023",
+          "conversionNotes": "Transcoded open-access OGV 4D CT cine loop to browser-compatible H.264 MP4 (+faststart, audio stripped).",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic PLOS ONE (DOI: 10.1371/journal.pone.0087664) retrospective ECG-gated 4D CT cine loop demonstrating dynamic systolic-diastolic oscillation of the aortic dissection intimal flap and cyclic true-lumen area variation.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Dynamic intimal flap oscillation / true-lumen collapse",
+        "Chronic rigid calcified dissection flap",
+        "Pulsatile aortic motion artefact"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scct-2018-radiation-optimization",
+        "scct-2021-ccta-performance"
+      ],
+      "studyReferenceIds": [
+        "study-romicat-ii-2012"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Abdominal Aortic Intimal Flap Motion Characterization in Acute Aortic Dissection Assessed with Retrospective ECG-Gated CT (PLOS ONE 2014, CC BY 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abdominal-Aortic-Intimal-Flap-Motion-Characterization-in-Acute-Aortic-Dissection-Assessed-with-pone.0087664.s001.ogv",
+        "sourceTitle": "File:Abdominal-Aortic-Intimal-Flap-Motion-Characterization-in-Acute-Aortic-Dissection-Assessed-with-pone.0087664.s001.ogv",
+        "doi": "10.1371/journal.pone.0087664",
+        "authorAttribution": "Yang S, Li X, Chao B, Wu L, Cheng Z, Duan Y, Wu D, Zhan Y, Chen J, Liu B, Ji X, Nie P, Wang X",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionText": "Yang S, Li X, Chao B, Wu L, Cheng Z, Duan Y, Wu D, Zhan Y, Chen J, Liu B, Ji X, Nie P, Wang X — Abdominal Aortic Intimal Flap Motion Characterization in Acute Aortic Dissection Assessed with Retrospective ECG-Gated CT (PLOS ONE 2014, CC BY 4.0) (CC BY 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic PLOS ONE (DOI: 10.1371/journal.pone.0087664) retrospective ECG-gated 4D CT cine loop demonstrating dynamic systolic-diastolic oscillation of the aortic dissection intimal flap and cyclic true-lumen area variation.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single retrospective ECG-gated 4D dynamic CT cine acquisition.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_012",
+      "caseCode": "CT-CASE-012",
+      "diagnosticTitle": "Calcific Constrictive Pericarditis (\"Porcelain Pericardium\") — Axial Cardiac CT",
+      "learnerSafeTitle": "Cardiac CT Case 012 — Pericardial High-Attenuation Shell on Axial Cardiac CT",
+      "category": "Pericardial, left atrial appendage & structural cardiac disease",
+      "difficulty": "Foundation",
+      "acquisitionModesIncluded": [
+        "NON_CONTRAST_CAC"
+      ],
+      "reconstructionViewsIncluded": [
+        "AXIAL_THIN"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 62-year-old patient presents with progressive peripheral oedema, elevated JVP with Kussmaul sign, and hepatic congestion years after remote tuberculous pericarditis. Evaluate the pericardial contour and attenuation distribution.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_012a",
+          "opaqueFilename": "ct_asset_012a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Axial Cardiac CT",
+          "acquisitionMode": "NON_CONTRAST_CAC",
+          "reconstructionView": "AXIAL_THIN",
+          "anatomicalRegion": "Pericardial sac & ventricular epicardium",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 640,
+          "originalHeight": 517,
+          "convertedWidth": 640,
+          "convertedHeight": 517,
+          "originalFileSizeBytes": 26302,
+          "fileSizeBytes": 26302,
+          "sourceChecksumSha256": "4014d2ff725a0b9932c2b394c92d3d2e3c59b7ed346bafa16a43742389a34d06",
+          "checksumSha256": "4014d2ff725a0b9932c2b394c92d3d2e3c59b7ed346bafa16a43742389a34d06",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic clinical axial cardiac CT demonstrating dense circumferential pericardial calcification characteristic of chronic calcific constrictive pericarditis.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Calcific constrictive pericarditis",
+        "Extensive epicardial coronary calcification",
+        "Calcified myocardial infarction / LV aneurysm"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "eacvi-scct-2020-structural-ct",
+        "scct-2014-coronary-reporting"
+      ],
+      "studyReferenceIds": [
+        "study-scot-heart-5yr"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Calcific Constrictive Pericarditis CT (Doc. MUDr. Jan Šprindrich CSc., Wikimedia Commons CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ZP_pericarditis_%2B_pericarditis_calcarea_(31).jpg",
+        "sourceTitle": "File:ZP pericarditis + pericarditis calcarea (31).jpg",
+        "doi": null,
+        "authorAttribution": "Doc. MUDr. Jan Šprindrich CSc.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attributionText": "Doc. MUDr. Jan Šprindrich CSc. — Calcific Constrictive Pericarditis CT (Doc. MUDr. Jan Šprindrich CSc., Wikimedia Commons CC BY-SA 3.0) (CC BY-SA 3.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic clinical axial cardiac CT demonstrating dense circumferential pericardial calcification characteristic of chronic calcific constrictive pericarditis.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical axial CT slice.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_013",
+      "caseCode": "CT-CASE-013",
+      "diagnosticTitle": "Purulent / Inflammatory Pericarditis with Enhancing Thickened Pericardium & Effusion",
+      "learnerSafeTitle": "Cardiac CT Case 013 — Contrast-Enhanced Pericardial Space & Effusion Axial CT",
+      "category": "Pericardial, left atrial appendage & structural cardiac disease",
+      "difficulty": "Advanced",
+      "acquisitionModesIncluded": [
+        "VENOUS_LAA_DELAYED"
+      ],
+      "reconstructionViewsIncluded": [
+        "AXIAL_THIN"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 50-year-old febrile patient with pleuritic chest pain and raised inflammatory markers undergoes contrast-enhanced chest/cardiac CT. Assess pericardial thickness, contrast enhancement, and effusion attenuation.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_013a",
+          "opaqueFilename": "ct_asset_013a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Axial Contrast-Enhanced CT",
+          "acquisitionMode": "VENOUS_LAA_DELAYED",
+          "reconstructionView": "AXIAL_THIN",
+          "anatomicalRegion": "Pericardium, epicardial fat & mediastinum",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1492,
+          "originalHeight": 1048,
+          "convertedWidth": 1492,
+          "convertedHeight": 1048,
+          "originalFileSizeBytes": 154894,
+          "fileSizeBytes": 154894,
+          "sourceChecksumSha256": "abd27b53601beec638796ebc954c2a9aa66b15e2d09a3be260ca0086b0f726ca",
+          "checksumSha256": "abd27b53601beec638796ebc954c2a9aa66b15e2d09a3be260ca0086b0f726ca",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic Hellerhoff contrast-enhanced axial CT demonstrating marked smooth thickening and vivid enhancement of the pericardial layers surrounding a fluid-attenuation pericardial effusion.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Acute inflammatory / purulent pericarditis with effusion",
+        "Haemopericardium / tamponade",
+        "Malignant pericardial involvement"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "eacvi-scct-2020-structural-ct",
+        "scct-2014-coronary-reporting"
+      ],
+      "studyReferenceIds": [
+        "study-romicat-ii-2012"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Eitrige Perikarditis 50M - CT axial KM pv (Hellerhoff, Wikimedia Commons CC BY-SA 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eitrige_Perikarditis_50M_-_CT_axial_KM_pv_-_001.jpg",
+        "sourceTitle": "File:Eitrige Perikarditis 50M - CT axial KM pv - 001.jpg",
+        "doi": null,
+        "authorAttribution": "Hellerhoff",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionText": "Hellerhoff — Eitrige Perikarditis 50M - CT axial KM pv (Hellerhoff, Wikimedia Commons CC BY-SA 4.0) (CC BY-SA 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic Hellerhoff contrast-enhanced axial CT demonstrating marked smooth thickening and vivid enhancement of the pericardial layers surrounding a fluid-attenuation pericardial effusion.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical contrast axial CT acquisition.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_014",
+      "caseCode": "CT-CASE-014",
+      "diagnosticTitle": "Hooked (\"Chicken-Wing\") Left Atrial Appendage Anatomical Variant on Contrast CT",
+      "learnerSafeTitle": "Cardiac CT Case 014 — Left Atrial Appendage Morphology on Contrast Cardiac CT",
+      "category": "Pericardial, left atrial appendage & structural cardiac disease",
+      "difficulty": "Advanced",
+      "acquisitionModesIncluded": [
+        "VENOUS_LAA_DELAYED"
+      ],
+      "reconstructionViewsIncluded": [
+        "AXIAL_THIN"
+      ],
+      "clinicalContext": "Constructed teaching vignette: An 82-year-old patient with persistent atrial fibrillation undergoes pre-procedural cardiac CT to assess left atrial appendage morphology and exclude appendage thrombus prior to structural planning.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_014a",
+          "opaqueFilename": "ct_asset_014a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Axial / MPR Contrast Left Atrial CT",
+          "acquisitionMode": "VENOUS_LAA_DELAYED",
+          "reconstructionView": "AXIAL_THIN",
+          "anatomicalRegion": "Left atrium & left atrial appendage",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 1594,
+          "originalHeight": 1121,
+          "convertedWidth": 1594,
+          "convertedHeight": 1121,
+          "originalFileSizeBytes": 192758,
+          "fileSizeBytes": 192758,
+          "sourceChecksumSha256": "c20256531554a4ea769c21054a230ef208948f353bcde3e030de2efe9519a912",
+          "checksumSha256": "c20256531554a4ea769c21054a230ef208948f353bcde3e030de2efe9519a912",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic Hellerhoff contrast-enhanced cardiac CT illustrating a sharply angulated (\"hooked\" / chicken-wing) left atrial appendage filled homogeneously with contrast without thrombus.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Chicken-wing / hooked LAA anatomical variant",
+        "LAA slow-flow stasis artefact (requires delayed venous phase)",
+        "True LAA thrombus"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "eacvi-scct-2020-structural-ct",
+        "scct-2021-ccta-performance"
+      ],
+      "studyReferenceIds": [
+        "study-discharge-2022"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Hooked Left Atrial Appendage 82W - CT KM (Hellerhoff, Wikimedia Commons CC BY-SA 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hooked_left_atrial_appendage_82W_-_CT_KM_-_001.jpg",
+        "sourceTitle": "File:Hooked left atrial appendage 82W - CT KM - 001.jpg",
+        "doi": null,
+        "authorAttribution": "Hellerhoff",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionText": "Hellerhoff — Hooked Left Atrial Appendage 82W - CT KM (Hellerhoff, Wikimedia Commons CC BY-SA 4.0) (CC BY-SA 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic Hellerhoff contrast-enhanced cardiac CT illustrating a sharply angulated (\"hooked\" / chicken-wing) left atrial appendage filled homogeneously with contrast without thrombus.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical contrast CT acquisition.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    },
+    {
+      "id": "cardio_ct_case_015",
+      "caseCode": "CT-CASE-015",
+      "diagnosticTitle": "Left Atrial Appendage Occluder Device — Post-Implantation Axial & Coronal Cardiac CT",
+      "learnerSafeTitle": "Cardiac CT Case 015 — Left Atrial Structural Device Positioning on Multi-Planar CT",
+      "category": "Pericardial, left atrial appendage & structural cardiac disease",
+      "difficulty": "Specialist / Board Examination",
+      "acquisitionModesIncluded": [
+        "VENOUS_LAA_DELAYED"
+      ],
+      "reconstructionViewsIncluded": [
+        "MPR_CORONAL"
+      ],
+      "clinicalContext": "Constructed teaching vignette: An 87-year-old patient with non-valvular atrial fibrillation and prior major gastrointestinal bleeding undergoes surveillance cardiac CT following percutaneous left atrial appendage closure. Assess device seating, peri-device leak, and absence of device-related thrombus.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CARDIAC CT IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "ct_asset_015a",
+          "opaqueFilename": "ct_asset_015a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Axial & Coronal MPR Surveillance CT",
+          "acquisitionMode": "VENOUS_LAA_DELAYED",
+          "reconstructionView": "MPR_CORONAL",
+          "anatomicalRegion": "Left atrial appendage ostium & left atrium",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "tubeVoltageKvp": null,
+          "cardiacPhasePct": null,
+          "isCineLoop": false,
+          "frameCount": null,
+          "durationSec": null,
+          "fps": null,
+          "originalWidth": 2037,
+          "originalHeight": 876,
+          "convertedWidth": 2037,
+          "convertedHeight": 876,
+          "originalFileSizeBytes": 150175,
+          "fileSizeBytes": 150175,
+          "sourceChecksumSha256": "2db71f3d666f48d806a36482800707b39108df4760ea1e3d5077ebeb5218995d",
+          "checksumSha256": "2db71f3d666f48d806a36482800707b39108df4760ea1e3d5077ebeb5218995d",
+          "conversionNotes": "Preserved authentic source clinical image without diagnostic alteration.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "huCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "calibrationNotes": "Imported published figure/cine without raw DICOM RescaleSlope/RescaleIntercept or PixelSpacing metadata; quantitative HU/mm clinical calibration is locked out (qualitative interpretation only)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "calciumScoringReady": false,
+      "quantitativeStenosisReady": false,
+      "taviMeasurementReady": false,
+      "samePatientMultiViewConfirmed": false,
+      "sourceFindings": "Authentic Hellerhoff paired axial and coronal contrast-enhanced cardiac CT demonstrating a percutaneous left atrial appendage occluder device seated at the LAA ostium.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "acquisitionProtocolAndGating": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "heartRateAndPremedication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "contrastProtocolAndOpacification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "radiationDoseDlpEffectiveDose": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallImageQualityAndArtefacts": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumAgatstonTotal": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryCalciumVesselBreakdown": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryDominance": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOriginAndAnomalies": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftMainArtery": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLad": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalLadAndDiagonals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalLcxAndRamus": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "distalLcxAndObtuseMarginals": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "proximalRca": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "midDistalRcaAndPdaPlv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "plaqueCompositionAndCalcification": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "highRiskPlaqueFeatures": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallPlaqueBurdenPGrade": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "stentPatencyAndInStentRestenosis": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "bypassGraftPatencyAndTouchdowns": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ctFfrOrPerfusionIschaemia": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "cadRads2CompositeCategory": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticValveMorphologyAndCalcium": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "aorticAnnulusAndRootDimensions": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "coronaryOstialHeightsAndSov": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "mitralTricuspidValves": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvRvSizeWallAndFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "atriaAndLeftAtrialAppendage": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pulmonaryVeinsAndSepta": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "thoracicAortaAndGreatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardiumAndEffusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "extracardiacThoracicFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "clinicalImpressionAndCadRadsManagement": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Percutaneous LAA occluder device in situ",
+        "Surgical epicardial LAA clip",
+        "Calcified left circumflex aneurysm"
+      ],
+      "referenceMeasurements": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "eacvi-scct-2020-structural-ct",
+        "scct-2019-tavi-ct-consensus"
+      ],
+      "studyReferenceIds": [
+        "study-discharge-2022"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons / Open-Access Clinical Cardiac CT Collection",
+        "publicationTitle": "Herzohrokkluder 87W - CT KM Axial & Coronal (Hellerhoff, Wikimedia Commons CC BY-SA 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herzohrokkluder_87W_-_CT_KM_-_001.jpg",
+        "sourceTitle": "File:Herzohrokkluder 87W - CT KM - 001.jpg",
+        "doi": null,
+        "authorAttribution": "Hellerhoff",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionText": "Hellerhoff — Herzohrokkluder 87W - CT KM Axial & Coronal (Hellerhoff, Wikimedia Commons CC BY-SA 4.0) (CC BY-SA 4.0)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Publicly published open-access clinical figure/loop free of patient name, DOB, or MRN; final consultant visual de-identification sign-off remains mandatory prior to publication.",
+        "sourceConfirmedFindings": "Authentic Hellerhoff paired axial and coronal contrast-enhanced cardiac CT demonstrating a percutaneous left atrial appendage occluder device seated at the LAA ostium.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single patient paired axial + coronal contrast CT panel.",
+        "importedAtIso": "2026-12-02T07:14:50.331Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndViewVerified": false,
+        "anatomicalPlaneAndSegmentVerified": false,
+        "calibrationAndHuStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T07:14:50.331Z",
+          "actor": "system:phase5c-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Automated open-licensed clinical Cardiac CT media ingestion (published: false; awaiting consultant Cardiac CT specialist validation)."
+        }
+      ],
+      "createdBy": "system:phase5c-ingest",
+      "createdAtIso": "2026-12-02T07:14:50.331Z",
+      "updatedAtIso": "2026-12-02T07:14:50.331Z"
+    }
+  ]
+}

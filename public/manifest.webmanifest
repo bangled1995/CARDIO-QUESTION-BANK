@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "Cardiology Masterclass",
+  "short_name": "CardioMaster",
+  "description": "Postgraduate cardiology training platform for EECC and ACC/AHA board review with ECG, echocardiography, imaging, haemodynamics, and unified mock examinations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0B1F3A",
+  "background_color": "#07111F",
+  "categories": ["education", "medical"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1118 @@
+CARDIOLOGY MASTERCLASS — PHASE 5A: CORONARY ANGIOGRAPHY AND INTERVENTIONAL CARDIOLOGY MASTERCLASS
+
+Proceed with Phase 5A only.
+
+The existing Cardiology Masterclass application has completed Phases 1–4E, including comprehensive ECG and echocardiography modules, authentic clinical media, calculation laboratories, question banks, examination centres, adaptive revision and specialist governance.
+
+Develop a dedicated Coronary Angiography and Interventional Cardiology Masterclass module.
+
+Reuse existing application architecture and shared components.
+
+Do not rebuild the application.
+
+1. PRIMARY OBJECTIVE
+
+Create an advanced coronary angiography and interventional cardiology learning environment for:
+
+* European Exam in Core Cardiology (EECC).
+* Cardiology fellowship examinations.
+* Interventional cardiology trainees.
+* American cardiovascular disease board-style examinations.
+* Advanced coronary physiology and revascularisation education.
+
+The eventual target is 100 original coronary angiography and interventional cardiology questions.
+
+For this phase, prioritise the interactive viewer, curriculum, authentic media architecture, coronary physiology calculators and an initial 30-item question pilot.
+
+Do not generate all 100 questions.
+
+2. APPLICATION ISOLATION AND SAFETY
+
+Preserve the dedicated Cardiology Firestore database:
+
+ai-studio-cardiology-1285fbc8-2fc8-46d6-a8f5-d710ed248cdb
+
+Preserve:
+
+* cardio_* Firestore namespaces.
+* cm_* browser storage namespaces.
+* Existing authentication.
+* Existing administrator roles.
+* All general cardiology infrastructure.
+* All 20 authentic ECG recordings.
+* All 60 ECG question items.
+* All 19 authentic echo cases.
+* All 20 echo cine loops.
+* All 60 echo question items.
+* Existing examination centres.
+* Existing clinical calculators.
+* Existing guideline and trial registries.
+* Existing specialist governance.
+* Existing learner progress.
+
+Never access or modify Nephrology Masterclass.
+
+Do not enable paid billing.
+
+Do not require GEMINI_API_KEY for standard learning, calculations or examinations.
+
+Do not automatically publish clinical content.
+
+Preserve the documented Firebase Starter Tier IAM limitations.
+
+3. CORONARY ANGIOGRAPHY MASTERCLASS NAVIGATION
+
+Create a dedicated navigation entry:
+
+Coronary Angiography & PCI
+
+Include nine sections:
+
+1. Coronary Anatomy Learning Centre.
+2. Standard Angiographic Views.
+3. Coronary Angiography Case Library.
+4. Lesion Interpretation Practice.
+5. Coronary Physiology Laboratory.
+6. IVUS and OCT Learning Centre.
+7. PCI and Revascularisation.
+8. Coronary Angiography Question Bank.
+9. Performance and Readiness Dashboard.
+
+Use honest empty states wherever authentic media or published clinical content are unavailable.
+
+Do not fabricate case counts or learner performance.
+
+4. CORONARY ANATOMY CURRICULUM
+
+Develop a structured coronary anatomy curriculum covering:
+
+Left coronary system
+
+* Left main coronary artery.
+* Left anterior descending artery.
+* Proximal, mid and distal LAD.
+* Diagonal branches.
+* Septal perforators.
+* Left circumflex artery.
+* Obtuse marginal branches.
+* Ramus intermedius.
+* Left posterolateral branches.
+
+Right coronary system
+
+* Proximal, mid and distal RCA.
+* Acute marginal branches.
+* Posterior descending artery.
+* Posterolateral branches.
+* Conus branch.
+* Relevant nodal branches.
+
+Anatomical variants
+
+* Right dominance.
+* Left dominance.
+* Codominance.
+* Separate LAD and LCx ostia.
+* Ramus intermedius.
+* Anomalous coronary origins.
+* Myocardial bridging.
+* Coronary ectasia.
+* Coronary aneurysms.
+* Coronary fistulae.
+
+Use original educational SVG anatomical diagrams where appropriate.
+
+Clearly label these diagrams:
+
+SCHEMATIC CORONARY ANATOMY — NOT A CLINICAL ANGIOGRAM.
+
+Do not generate artificial fluoroscopic images and present them as authentic clinical angiography.
+
+5. INTERACTIVE CORONARY ANATOMY EXPLORER
+
+Implement an interactive coronary artery explorer using SVG or another lightweight rendering method.
+
+Support:
+
+* Selectable coronary artery segments.
+* Vessel highlighting.
+* Branch identification.
+* Coronary dominance selection.
+* Anatomical territory explanation.
+* Associated myocardial territories.
+* Common angiographic projections.
+* Hide-label learning mode.
+* Anatomy identification exercises.
+
+Explain that coronary arterial supply and myocardial territories vary between individuals.
+
+Do not present a schematic vessel map as a patient-specific diagnostic reconstruction.
+
+6. STANDARD ANGIOGRAPHIC PROJECTIONS
+
+Develop a learning guide for common angiographic projections, including:
+
+* LAO caudal.
+* RAO caudal.
+* AP caudal.
+* LAO cranial.
+* RAO cranial.
+* AP cranial.
+* Left lateral where applicable.
+* RCA LAO.
+* RCA RAO.
+* RCA cranial projections.
+
+For each projection explain:
+
+* Typical vessel visualisation.
+* Relevant coronary segments.
+* Bifurcation assessment.
+* Vessel overlap.
+* Foreshortening.
+* Potential blind spots.
+* Advantages.
+* Limitations.
+
+Include an interactive schematic C-arm orientation tool demonstrating:
+
+* LAO versus RAO rotation.
+* Cranial versus caudal angulation.
+* Projection-dependent vessel overlap.
+
+Clearly identify schematic orientation tools as educational representations rather than patient-specific fluoroscopic simulations.
+
+7. INTERACTIVE CORONARY ANGIOGRAPHY VIEWER
+
+Reuse the existing InteractiveEchoViewer architecture where appropriate.
+
+Create a modality-specific angiography viewer supporting:
+
+* MP4.
+* WebM.
+* PNG.
+* JPEG.
+* Verified indexed frame sequences.
+
+Include:
+
+* Play.
+* Pause.
+* Restart.
+* Continuous loop.
+* Playback speed from 0.25× to 2×.
+* Timeline scrubbing.
+* Frame navigation where verified.
+* Zoom.
+* Pan.
+* Full-screen mode.
+* Brightness and contrast adjustments.
+* Reversible grayscale display.
+* Side-by-side projection comparison.
+* Multi-view comparison.
+* Touch-friendly controls.
+* Keyboard shortcuts.
+
+Do not claim native DICOM angiography support unless it is actually implemented and tested.
+
+Preserve original media.
+
+Do not alter clinical image content through AI enhancement.
+
+Clearly disclose approximate browser seeking when exact frame indexing is unavailable.
+
+8. CORONARY ANGIOGRAPHY ANNOTATION TOOLS
+
+Support:
+
+* Vessel labels.
+* Arrow markers.
+* Lesion markers.
+* Stenosis boundaries.
+* Bifurcation markers.
+* Occlusion markers.
+* Collateral vessel annotations.
+* Thrombus-related findings.
+* Stent location.
+* Dissection markers.
+* Contrast extravasation markers.
+* Reference vessel segments.
+* Frame-specific annotations.
+* Time-range annotations.
+
+Store annotations in original media coordinates.
+
+Maintain overlay accuracy during zoom, pan and viewport resizing.
+
+Hide answer-revealing annotations during pre-submission examination delivery.
+
+Do not fabricate specialist annotations.
+
+9. AUTHENTIC CLINICAL MEDIA INTEGRATION
+
+Target a small pilot of up to 15 authentic coronary angiography cases.
+
+Use only sources with verified permission for the intended educational use and redistribution.
+
+Potential sources may include:
+
+* Open-access clinical case reports.
+* PubMed Central supplementary angiography videos.
+* Official open educational resources.
+* Wikimedia Commons clinical angiography media.
+* Appropriately licensed research datasets.
+
+Do not assume all open-access articles permit redistribution of their supplementary media.
+
+For every imported asset verify:
+
+* Exact source URL.
+* Original publication.
+* Author attribution.
+* Licence.
+* Licence URL.
+* Redistribution permission.
+* Modification permission.
+* ShareAlike requirements.
+* De-identification status.
+* Source clinical findings.
+* Actual angiographic projection.
+* Media checksum.
+* File format.
+* Storage footprint.
+
+Do not scrape commercial question banks, restricted teaching websites or copyrighted clinical videos without permission.
+
+Do not bypass login restrictions.
+
+Do not import identifiable patient information.
+
+Do not invent media URLs, recordings or licence information.
+
+If fewer than 15 appropriately licensed cases are available, report the actual count.
+
+Zero authentic imported cases is an acceptable infrastructure outcome if licensing or access is blocked.
+
+10. AUTHENTIC MEDIA PILOT DISTRIBUTION
+
+Where suitable authentic recordings are available, target:
+
+* Normal coronary anatomy: 2.
+* LAD stenosis or occlusion: 3.
+* LCx stenosis or occlusion: 2.
+* RCA stenosis or occlusion: 2.
+* Left main or multivessel disease: 2.
+* Bifurcation disease: 1.
+* Chronic total occlusion: 1.
+* PCI before-and-after comparison: 1.
+* Coronary anomaly or procedural complication: 1.
+
+Total target: 15 cases.
+
+Do not force unsupported diagnostic categories.
+
+Do not infer acute versus chronic coronary occlusion from angiography alone.
+
+Do not infer original patient symptoms or clinical history.
+
+11. MEDIA STORAGE AND SECURITY
+
+Reuse the existing protected clinical media architecture.
+
+Suggested protected repository directory:
+
+server/private-angio-assets/
+
+Create an authoritative manifest containing:
+
+* Opaque case ID.
+* Opaque asset ID.
+* Source provenance.
+* Clinical metadata.
+* Licence metadata.
+* File checksum.
+* File size.
+* Media format.
+* Specialist validation status.
+* Storage persistence classification.
+
+Target a maximum initial media footprint of 50 MB.
+
+Use smaller files where feasible without compromising clinically important visual information.
+
+Do not store clinical video binaries in Firestore.
+
+Do not embed large base64 videos in client bundles.
+
+Use authenticated protected streaming with HTTP Range support.
+
+Preserve bounded caching, lazy loading and request cancellation.
+
+Do not represent ephemeral runtime disk uploads as durable storage.
+
+Do not expose diagnostic filenames or protected source labels in learner payloads.
+
+12. CORONARY ANGIOGRAPHY CASE SCHEMA
+
+Create protected clinical case documents under:
+
+cardio_angio_cases
+
+Create answer-free learner projections under:
+
+cardio_angio_learner_cases
+
+Include:
+
+* Case ID.
+* Linked asset IDs.
+* Imaging projections.
+* Coronary dominance.
+* Vessel and segment.
+* Lesion morphology.
+* Qualitative stenosis assessment.
+* Verified quantitative stenosis where available.
+* Flow assessment.
+* Collateral assessment.
+* Clinical context.
+* Source clinical findings.
+* Specialist interpretation.
+* Reference annotations.
+* Provenance.
+* Licence.
+* De-identification status.
+* Calibration status.
+* Approval history.
+* Publication status.
+* Examination eligibility.
+* Version.
+
+Keep protected clinical interpretations outside learner-readable documents.
+
+Do not automatically publish cases.
+
+13. STRUCTURED ANGIOGRAPHY INTERPRETATION
+
+Create a structured interpretation form covering:
+
+1. Image quality.
+2. Angiographic projection.
+3. Coronary dominance.
+4. Left main assessment.
+5. LAD assessment.
+6. Diagonal branch assessment.
+7. LCx assessment.
+8. Obtuse marginal branch assessment.
+9. RCA assessment.
+10. PDA and posterolateral branch assessment.
+11. Lesion location.
+12. Lesion severity.
+13. Lesion length.
+14. Calcification.
+15. Tortuosity.
+16. Bifurcation involvement.
+17. Thrombus-related findings.
+18. Total occlusion.
+19. Collateral circulation.
+20. Distal flow.
+21. Previous stents or grafts.
+22. Procedural complications.
+23. Overall angiographic conclusion.
+24. Further physiological or imaging assessment.
+25. Clinical management considerations.
+
+Support:
+
+* Normal.
+* Abnormal.
+* Not assessable.
+* Additional views required.
+* Not applicable.
+* Free-text notes.
+
+Do not force interpretation of coronary segments not visualised in the available recording.
+
+14. CORONARY LESION ASSESSMENT
+
+Develop educational modules for:
+
+* Focal versus diffuse disease.
+* Ostial lesions.
+* Proximal lesions.
+* Bifurcation lesions.
+* Calcified lesions.
+* Tortuous vessels.
+* Thrombus-related lesions.
+* Chronic total occlusions.
+* In-stent restenosis.
+* Stent thrombosis.
+* Spontaneous coronary artery dissection.
+* Coronary embolism.
+* Coronary ectasia.
+
+Teach the limitations of visual stenosis estimation.
+
+Do not automatically derive exact stenosis percentages from uncalibrated clinical videos.
+
+Do not claim automated quantitative coronary angiography.
+
+Support qualitative specialist-reviewed assessment where appropriate.
+
+15. QUANTITATIVE CORONARY ANGIOGRAPHY LABORATORY
+
+Implement deterministic educational calculations.
+
+Diameter stenosis
+
+Diameter stenosis (%) = [1 − (minimum lumen diameter / reference vessel diameter)] × 100
+
+Area stenosis
+
+Area stenosis (%) = [1 − (minimum lumen area / reference lumen area)] × 100
+
+Circular area
+
+Area = π × (diameter / 2)²
+
+Distinguish diameter stenosis from area stenosis.
+
+Require validated measurement methodology and appropriate reference segments.
+
+For absolute measurements in millimetres, require verified physical calibration.
+
+Do not infer physical dimensions from ordinary video pixel spacing.
+
+For relative diameter measurements, explain that valid ratios require appropriate projection, comparable magnification and reliable vessel boundaries.
+
+Use manual-input educational scenarios when clinical calibration is unavailable.
+
+Do not label manual calculations as validated clinical QCA.
+
+16. CORONARY PHYSIOLOGY LABORATORY
+
+Create a deterministic coronary physiology calculation engine.
+
+Implement:
+
+Fractional flow reserve
+
+FFR = distal coronary pressure / aortic pressure during maximal hyperaemia
+
+Explain the physiological assumptions and clinical limitations.
+
+Instantaneous wave-free ratio
+
+Explain resting wave-free period pressure assessment.
+
+Do not calculate true iFR from arbitrary mean resting pressure values.
+
+Use manually supplied validated iFR measurements or appropriately sampled pressure data.
+
+Coronary flow reserve
+
+CFR = hyperaemic coronary flow / resting coronary flow
+
+Support thermodilution-derived CFR using appropriately defined transit times.
+
+Index of microcirculatory resistance
+
+IMR = distal coronary pressure during hyperaemia × hyperaemic mean transit time
+
+Explain when additional correction or methodological considerations are required.
+
+Resting full-cycle pressure ratios
+
+Explain relevant non-hyperaemic pressure ratio concepts and limitations.
+
+Pullback physiology
+
+Teach:
+
+* Focal pressure loss.
+* Diffuse pressure loss.
+* Serial lesions.
+* Pressure drift.
+* Hydrostatic effects.
+* Inadequate hyperaemia.
+* Microvascular dysfunction.
+
+Do not fabricate pressure-wire recordings.
+
+Use clearly labelled constructed numerical examples and mathematical test fixtures.
+
+17. CORONARY PHYSIOLOGY INTERPRETATION
+
+Develop guideline-versioned educational pathways covering:
+
+* Intermediate coronary stenosis.
+* Physiological lesion significance.
+* Discordant FFR and iFR.
+* Serial coronary lesions.
+* Diffuse coronary disease.
+* Left main physiological assessment.
+* Acute coronary syndrome limitations.
+* Microvascular dysfunction.
+* ANOCA and INOCA.
+* Coronary vasospasm.
+* Coronary function testing.
+
+Verify all clinical thresholds against current official ESC and ACC/AHA documents.
+
+Do not treat one physiological index as an automatic indication for PCI.
+
+Integrate symptoms, anatomy, clinical context, myocardial territory and guideline recommendations.
+
+18. IVUS LEARNING CENTRE
+
+Develop an intravascular ultrasound educational module covering:
+
+* Basic IVUS image orientation.
+* Lumen area.
+* External elastic membrane area.
+* Plaque area.
+* Plaque burden.
+* Minimum lumen area.
+* Reference vessel dimensions.
+* Calcium distribution.
+* Stent expansion.
+* Stent apposition.
+* Edge dissection.
+* Geographic miss.
+
+Implement:
+
+Plaque area = EEM area − lumen area
+
+Plaque burden (%) = plaque area / EEM area × 100
+
+Stent expansion (%) = minimum stent area / specified reference lumen area × 100
+
+Clearly identify the reference-area method used.
+
+Do not apply a universal minimum lumen area threshold to every coronary vessel.
+
+Use guideline- and anatomy-specific interpretation.
+
+Only include authentic IVUS images if their provenance and redistribution licence are verified.
+
+Otherwise, provide schematic diagrams and constructed numerical scenarios.
+
+19. OCT LEARNING CENTRE
+
+Develop an optical coherence tomography educational module covering:
+
+* OCT image orientation.
+* Fibrous plaque.
+* Lipid-rich plaque.
+* Calcification.
+* Plaque rupture.
+* Plaque erosion.
+* Calcified nodules.
+* Thrombus.
+* Stent strut assessment.
+* Malapposition.
+* Underexpansion.
+* Edge dissection.
+* Neointimal hyperplasia.
+* Neoatherosclerosis.
+
+Do not claim a diagnosis from an inadequate or unverified image.
+
+Do not fabricate OCT clinical recordings.
+
+Provide honest empty states when authentic OCT media are unavailable.
+
+20. PCI AND REVASCULARISATION CURRICULUM
+
+Develop structured learning modules covering:
+
+Revascularisation decision-making
+
+* Medical therapy.
+* PCI versus CABG.
+* Left main disease.
+* Multivessel coronary disease.
+* Diabetes mellitus.
+* Reduced LVEF.
+* Heart Team assessment.
+* Anatomical and clinical complexity.
+* Complete versus culprit-only revascularisation.
+* Stable coronary disease versus acute coronary syndromes.
+
+Interventional principles
+
+* Balloon angioplasty.
+* Drug-eluting stents.
+* Drug-coated balloons.
+* Lesion preparation.
+* Coronary calcification modification.
+* Bifurcation strategies.
+* Chronic total occlusion principles.
+* Imaging-guided PCI.
+* Physiology-guided PCI.
+* Post-PCI optimisation.
+
+Procedural complications
+
+* Coronary dissection.
+* Coronary perforation.
+* No-reflow.
+* Distal embolisation.
+* Acute vessel closure.
+* Stent thrombosis.
+* Access-site bleeding.
+* Contrast-associated acute kidney injury.
+* Radiation-related considerations.
+
+Focus on educational clinical reasoning.
+
+Do not represent the application as a substitute for supervised procedural training.
+
+21. ANTITHROMBOTIC THERAPY MODULE
+
+Include guideline-based educational pathways covering:
+
+* Aspirin.
+* P2Y12 inhibitors.
+* Dual antiplatelet therapy.
+* Acute coronary syndrome versus chronic coronary syndrome.
+* High bleeding risk.
+* Oral anticoagulation after PCI.
+* Triple versus dual antithrombotic therapy.
+* De-escalation strategies.
+* Shortened DAPT.
+* Extended antithrombotic treatment.
+* Periprocedural anticoagulation.
+* Management of bleeding complications.
+
+Verify current guideline recommendations and applicable patient populations.
+
+Distinguish treatment indications from risk assessment.
+
+Do not implement medication recommendations without relevant contraindications and clinical limitations.
+
+22. GUIDELINE REGISTRY EXPANSION
+
+Verify the latest official documents from:
+
+* ESC.
+* EACTS.
+* ACC.
+* AHA.
+* SCAI.
+* EAPCI.
+
+Prioritise:
+
+* Chronic coronary syndromes.
+* Acute coronary syndromes.
+* Coronary revascularisation.
+* Coronary physiology.
+* Intracoronary imaging.
+* High bleeding risk.
+* Antithrombotic therapy.
+* Coronary microvascular dysfunction.
+* ANOCA and INOCA.
+* Complex PCI.
+
+For every reference retain:
+
+* Exact title.
+* Publication year.
+* Publishing organisation.
+* DOI or official URL.
+* Verification date.
+* Current or superseded status.
+* Relevant recommendation section.
+* Recommendation class where verified.
+* Evidence level where verified.
+
+Check for newly published documents and focused updates.
+
+Do not assume existing registry entries are still current.
+
+Do not fabricate citations.
+
+23. LANDMARK INTERVENTIONAL CARDIOLOGY TRIALS
+
+Expand the existing landmark trial registry using verified primary publications.
+
+Prioritise relevant trials such as:
+
+* COURAGE.
+* ISCHEMIA.
+* ISCHEMIA-CKD.
+* FAME.
+* FAME 2.
+* DEFINE-FLAIR.
+* iFR-SWEDEHEART.
+* SYNTAX.
+* FREEDOM.
+* EXCEL.
+* NOBLE.
+* COMPLETE.
+* CULPRIT-SHOCK.
+* REVIVED-BCIS2.
+* ORBITA.
+* ORBITA-2.
+* IVUS-XPL.
+* ULTIMATE.
+* ILUMIEN IV.
+* OCTOBER.
+* RENOVATE-COMPLEX-PCI.
+* MASTER DAPT.
+* TWILIGHT.
+
+For each trial verify:
+
+* Original publication.
+* Population.
+* Intervention.
+* Comparator.
+* Primary endpoint.
+* Follow-up duration.
+* Principal result.
+* Important limitations.
+* Clinical implications.
+* Guideline relevance.
+* DOI or primary source URL.
+
+Do not invent numerical trial results.
+
+Do not force every trial into the registry if primary source verification is unavailable.
+
+24. FINAL 100-QUESTION CURRICULUM
+
+Create a tracking blueprint:
+
+* Coronary anatomy and angiographic views: 15.
+* Coronary lesion interpretation: 15.
+* Acute coronary syndromes: 15.
+* PCI techniques and stent selection: 15.
+* FFR, iFR and coronary physiology: 10.
+* IVUS and OCT: 10.
+* Complex PCI and revascularisation: 10.
+* Complications and antithrombotic therapy: 10.
+
+Total: 100.
+
+Track authored, incomplete, specialist-approved and published counts separately.
+
+25. INITIAL 30-QUESTION PILOT
+
+Author 30 original Best-of-Five question items.
+
+Suggested distribution:
+
+* 10 angiographic anatomy or authentic media-linked interpretation items.
+* 10 constructed coronary physiology and quantitative calculation items.
+* 10 guideline-based PCI and revascularisation reasoning items.
+
+If authentic media cannot be inspected, create explicitly incomplete visual templates or substitute clearly identified media-free anatomy questions.
+
+Do not fabricate clinical media.
+
+Target difficulty:
+
+* Foundation: 5.
+* Advanced: 15.
+* Specialist: 10.
+
+Every complete draft must contain:
+
+* Clinical vignette.
+* Five plausible answer options.
+* One best answer.
+* Correct answer explanation.
+* Four individual distractor explanations.
+* Clinical reasoning.
+* Clinical pearl.
+* Examination trap.
+* Verified guideline references.
+* Relevant landmark trial references where applicable.
+* Difficulty.
+* Curriculum category.
+* Version.
+* Governance status.
+
+Do not copy proprietary examination questions.
+
+Do not generate the remaining 70 questions.
+
+26. CONSTRUCTED SCENARIO DISCLOSURE
+
+For independent numerical scenarios display:
+
+CONSTRUCTED EDUCATIONAL NUMERICAL SCENARIO — NOT DERIVED FROM AN AUTHENTIC CLINICAL ANGIOGRAM.
+
+For constructed clinical history linked to authentic media display:
+
+SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE ANGIOGRAPHY RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.
+
+Keep source patient information, constructed clinical information and specialist-confirmed findings distinct.
+
+Never imply constructed pressure-wire values or clinical findings belong to the original patient.
+
+27. QUESTION BANK SECURITY
+
+Reuse the existing cardiology question schema.
+
+Add modality: ‘angio’ where appropriate.
+
+Use:
+
+* cardio_questions for protected authoritative question documents.
+* cardio_angio_learner_questions for answer-free learner projections.
+* cardio_angio_cases for protected clinical cases.
+* cardio_angio_learner_cases for learner-safe clinical case projections.
+
+Extend existing modality protections without weakening ECG or echo security.
+
+Keep all unpublished question answers in protected server or administrator-only storage.
+
+Do not import protected draft answer keys into frontend components.
+
+Do not expose answers through:
+
+* Client bundles.
+* Firestore learner projections.
+* Diagnostic filenames.
+* Protected annotations.
+* Hidden calculator values.
+* Media metadata.
+* Alternative grading endpoints.
+
+Preserve mandatory media attribution.
+
+Classify diagnosis-revealing attribution questions as teaching-only where compliant attribution would reveal the answer.
+
+28. SPECIALIST REVIEW GOVERNANCE
+
+Reuse the existing governance workflow:
+
+Draft → Evidence Verification → Specialist Review → Approved → Published.
+
+Require:
+
+* Verified source provenance.
+* Appropriate media licence.
+* De-identification.
+* Specialist-confirmed clinical interpretation.
+* Appropriate calibration where quantitative measurement is required.
+* Accurate calculation results.
+* One unambiguous best answer.
+* Verified guideline references.
+* No premature answer disclosure.
+* Appropriate scenario disclosure.
+
+All initial cases and questions must remain unpublished.
+
+Do not automatically mark clinical content as specialist approved.
+
+29. ADMIN CORONARY ANGIOGRAPHY STUDIO
+
+Create an administrator workspace supporting:
+
+* Media import.
+* Licence verification.
+* Source provenance review.
+* Clinical case authoring.
+* Angiography viewer preview.
+* Projection selection.
+* Vessel and lesion annotations.
+* Calibration assessment.
+* Structured specialist interpretation.
+* Question authoring.
+* Guideline selection.
+* Trial selection.
+* Calculation verification.
+* Specialist review.
+* Publication eligibility.
+* Audit history.
+
+Provide idempotent authenticated Firestore seeding and authoritative readback.
+
+Preserve existing specialist-edited records.
+
+Do not claim successful live seeding unless actually verified.
+
+30. READINESS DASHBOARD
+
+Display:
+
+* Authentic angiography case count.
+* Authentic media asset count.
+* Media storage footprint.
+* Verified licence count.
+* Specialist-reviewed case count.
+* Published case count.
+* Calibration readiness.
+* IVUS media availability.
+* OCT media availability.
+* Question target.
+* Authored drafts.
+* Incomplete templates.
+* Specialist approval backlog.
+* Published questions.
+* Examination eligibility.
+* Guideline registry additions.
+* Landmark trial additions.
+
+Use actual data only.
+
+Maintain honest empty states.
+
+31. FIREBASE STARTER TIER LIMITATION
+
+Preserve the documented server IAM boundary.
+
+Do not attempt to bypass Firebase permissions.
+
+Do not enable paid billing.
+
+Do not create service account credentials without explicit user approval.
+
+Do not claim durable server-authoritative grading of Firestore-only questions unless demonstrated.
+
+Keep affected production scored examinations disabled.
+
+Administrator preview functionality may reuse the existing protected server catalog architecture.
+
+Do not build another independent examination engine during Phase 5A.
+
+Reuse the existing shared examination infrastructure in future phases.
+
+32. FREE-TIER PERFORMANCE
+
+Maintain:
+
+* Lazy media loading.
+* Bounded LRU caching.
+* Request cancellation.
+* Protected HTTP Range streaming.
+* Small repository-backed media assets where permitted.
+* Paginated Firestore queries.
+* Bounded writes.
+* Responsive mobile layouts.
+* Minimum 44px primary touch targets.
+
+Do not duplicate ECG or echo assets.
+
+Do not introduce unnecessary heavyweight dependencies.
+
+Do not continuously poll Firestore.
+
+33. AUTOMATED VERIFICATION
+
+Create:
+
+scripts/verify-cardiology-phase5a.ts
+
+Test:
+
+* Cardiology database isolation.
+* Coronary anatomy curriculum.
+* Angiographic projection registry.
+* Viewer playback and coordinate transforms.
+* Annotation visibility.
+* Media provenance.
+* Licence verification requirements.
+* Opaque asset identifiers.
+* Protected media access.
+* Clinical calibration safeguards.
+* Diameter stenosis calculation.
+* Area stenosis calculation.
+* FFR calculation.
+* CFR calculation.
+* IMR calculation.
+* IVUS plaque burden calculation.
+* Stent expansion calculation.
+* Invalid input handling.
+* Numerical unit conversion.
+* Question inventory.
+* Curriculum target arithmetic.
+* Question difficulty distribution.
+* Scenario disclosures.
+* Guideline reference resolution.
+* Trial reference resolution.
+* Incomplete template exclusion.
+* Specialist publication gates.
+* Protected answer sanitisation.
+* Production bundle leakage.
+* Firestore schema and security rules.
+* Existing ECG functionality.
+* Existing echo functionality.
+* Free-tier compatibility.
+
+Distinguish unit tests, static checks, mocked integration tests and actual live integration tests.
+
+Do not claim clinical specialist validation or physical device testing unless performed.
+
+34. FULL REGRESSION VERIFICATION
+
+Run:
+
+* npm run lint.
+* npm run build.
+* All Phase 2 verification tests.
+* All Phase 3A–3D verification tests.
+* All Phase 4A–4E verification tests.
+* Phase 5A verification tests.
+* Firestore rules validation where modified.
+* Production bundle leakage checks.
+* Available live API endpoint checks.
+
+Preserve the existing 167 reported passing verification checks.
+
+Report actual executed test counts.
+
+35. FINAL COMPLETION REPORT
+
+Report:
+
+1. Files created and modified.
+2. Existing components reused.
+3. Coronary anatomy learning functionality.
+4. Angiographic projection learning functionality.
+5. Interactive angiography viewer functionality.
+6. Authentic imported case count.
+7. Actual media asset count.
+8. Media source and licence breakdown.
+9. Storage footprint.
+10. Clinical calibration status.
+11. Structured interpretation functionality.
+12. Coronary physiology calculators.
+13. IVUS learning functionality.
+14. OCT learning functionality.
+15. PCI curriculum.
+16. Verified guideline additions.
+17. Verified landmark trial additions.
+18. Actual authored question count.
+19. Complete draft count.
+20. Incomplete template count.
+21. Difficulty distribution.
+22. Specialist approval backlog.
+23. Published case and question counts.
+24. Firestore seeding and readback status.
+25. Protected media and answer security.
+26. Firebase Starter Tier limitations.
+27. Automated verification results.
+28. Full regression results.
+29. TypeScript and production build results.
+30. Remaining limitations.
+
+Do not automatically publish clinical content.
+
+Do not generate the remaining 70 questions.
+
+Do not access Nephrology Masterclass.
+
+Do not enable paid billing.
+
+Do not proceed to Phase 5B automatically.
+
+If all mandatory infrastructure and safety checks pass, end with:
+
+CARDIOLOGY MASTERCLASS — PHASE 5A COMPLETE. READY FOR CARDIAC MRI MASTERCLASS DEVELOPMENT.
+
+Explicitly distinguish software infrastructure, authentic clinical media availability, specialist clinical validation and production learner readiness.

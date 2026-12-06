@@ -1,0 +1,1066 @@
+CARDIOLOGY MASTERCLASS — PHASE 4E: ECHOCARDIOGRAPHY EXAMINATIONS, STRUCTURED VIVA, ADAPTIVE REVISION AND PERFORMANCE ANALYTICS
+
+Proceed with Phase 4E only.
+
+Phase 4D has successfully implemented a 60-item echocardiography question pilot, comprising 41 complete drafts and 19 incomplete visual-verification templates.
+
+Reuse the existing ECG Examination Centre architecture, echocardiography viewer, question workspace, calculation laboratory, guideline registry, specialist governance and learner progress infrastructure.
+
+Do not rebuild the application or unnecessarily duplicate existing components.
+
+1. PRIMARY OBJECTIVE
+
+Develop a comprehensive specialist-level Echocardiography Examination Centre for cardiology trainees preparing for:
+
+* European Exam in Core Cardiology (EECC).
+* EACVI echocardiography educational assessments.
+* Cardiology fellowship examinations.
+* American cardiovascular disease board-style examinations.
+* Advanced clinical echocardiography training.
+
+The module must support:
+
+* Timed mock examinations.
+* Authentic video interpretation.
+* Haemodynamic calculation examinations.
+* Structured echocardiography viva.
+* Guideline-based clinical reasoning.
+* Daily echo challenges.
+* Adaptive revision.
+* Spaced repetition.
+* Comprehensive performance analytics.
+* Durable examination session persistence.
+* Secure server-side grading.
+
+Do not generate additional clinical questions during this phase.
+
+2. APPLICATION ISOLATION AND SAFETY
+
+Preserve the dedicated Cardiology Firestore database:
+
+ai-studio-cardiology-1285fbc8-2fc8-46d6-a8f5-d710ed248cdb
+
+Preserve:
+
+* cardio_* Firestore collection namespaces.
+* cm_* browser storage namespaces.
+* Existing authentication and administrator roles.
+* General cardiology question-bank infrastructure.
+* All 20 authentic ECG recordings.
+* All 60 ECG question items.
+* ECG Examination Centre and analytics.
+* All 19 authentic echocardiography cases.
+* All 20 echocardiography cine loops.
+* All 60 echocardiography question items.
+* Existing calculation engines.
+* Existing guideline and landmark trial registries.
+* Existing specialist review workflows.
+
+Never access or modify Nephrology Masterclass.
+
+Do not enable paid billing.
+
+Do not require GEMINI_API_KEY for standard examinations, calculations, analytics or adaptive revision.
+
+Do not automatically publish any clinical content.
+
+3. AUTHORITATIVE QUESTION BANK RECONCILIATION
+
+Reconcile the existing 60 Phase 4D question items.
+
+Expected inventory:
+
+* 38 authentic video-linked items.
+* 14 constructed haemodynamic calculation items.
+* 8 guideline-based clinical reasoning items.
+* 41 complete drafts.
+* 19 incomplete visual-verification templates.
+* 0 specialist-approved questions.
+* 0 published questions.
+
+Preserve all existing question IDs and versions.
+
+The 41 complete drafts comprise:
+
+* 19 video-linked conceptual or clinical management questions.
+* 14 constructed numerical questions.
+* 8 guideline-based clinical reasoning questions.
+
+The 19 incomplete templates must remain excluded from standard examinations.
+
+Do not treat repository-backed draft files as proof of successful Firestore persistence.
+
+Do not overwrite existing administrator-edited Firestore documents.
+
+4. AUTHENTICATED FIRESTORE SEEDING AND READBACK
+
+Enhance the existing Echo Question Studio seeding workflow.
+
+Provide an administrator-only action:
+
+Seed and Verify Echo Pilot Question Bank
+
+The action must:
+
+1. Confirm authenticated administrator identity.
+2. Confirm the dedicated Cardiology database.
+3. Identify existing question documents.
+4. Insert only missing pilot question documents.
+5. Preserve existing specialist edits.
+6. Use bounded batches and resumable checkpoints.
+7. Perform authoritative server readback.
+8. Reconcile expected and actual question IDs.
+9. Report inserted, preserved, missing and failed documents.
+10. Confirm that no content has been automatically published.
+
+Display explicit states:
+
+* Repository drafts available.
+* Firestore seeding pending.
+* Firestore seeding in progress.
+* Firestore readback verified.
+* Partial seeding requiring retry.
+* Seeding failed.
+
+If the coding environment cannot authenticate as the administrator, leave the action ready for manual execution and report that live seeding remains pending.
+
+Never fabricate successful Firestore writes.
+
+5. ECHOCARDIOGRAPHY EXAMINATION CENTRE
+
+Implement or extend:
+
+* src/components/echo/EchoExaminationCentre.tsx
+* src/utils/echoExamEngine.ts
+* src/types/echoExamination.ts
+
+Reuse shared examination components from the existing ECG Examination Centre where practical.
+
+Support the following 18 examination modes:
+
+1. Quick Echo Quiz — 5 questions.
+2. Standard Echo Quiz — 10 questions.
+3. Echo Mock Examination — 20 questions.
+4. Extended Echo Examination — 30 questions.
+5. Comprehensive Echo Examination — 50 questions.
+6. Standard Views and Anatomy Challenge.
+7. LV Function and Wall Motion Challenge.
+8. Diastolic Function Challenge.
+9. Valvular Heart Disease Challenge.
+10. RV Function and Pulmonary Hypertension Challenge.
+11. Cardiomyopathy and Strain Challenge.
+12. Haemodynamic Calculation Challenge.
+13. Authentic Video Interpretation Challenge.
+14. Guideline-Based Clinical Reasoning Challenge.
+15. Structured Echocardiography Viva.
+16. Adaptive Echo Revision.
+17. Daily Echo Challenge.
+18. Custom Echo Examination Builder.
+
+Only enable examination modes with sufficient eligible content.
+
+Do not inflate question counts by duplicating recordings or questions.
+
+6. HONEST EXAMINATION READINESS
+
+The current published learner-facing question pool contains zero questions.
+
+Therefore:
+
+* Ordinary learners must see honest empty states.
+* Administrators may explicitly enter Admin Preview Mode.
+* Admin Preview Mode may access complete drafts for software testing.
+* Incomplete templates must remain excluded from standard scored preview examinations.
+* Administrator preview attempts must never contaminate genuine learner analytics.
+
+Distinguish:
+
+* Total authored items.
+* Complete drafts.
+* Specialist-approved items.
+* Published items.
+* Examination-eligible items.
+* Teaching-only items.
+* Measurement-eligible items.
+* Unique available clinical recordings.
+
+Do not display an examination as ready merely because its interface has been implemented.
+
+7. EXAMINATION CONFIGURATION
+
+Allow users to configure:
+
+* Examination mode.
+* Number of questions.
+* Curriculum categories.
+* Difficulty.
+* Question domain.
+* Guideline framework.
+* Video-linked questions.
+* Media-free numerical questions.
+* Clinical reasoning questions.
+* Previously incorrect questions.
+* Bookmarked questions.
+* Unattempted questions.
+* Timed or untimed delivery.
+* Examination duration.
+* Randomised question order.
+* Randomised answer option order.
+* Tutor Mode or Exam Mode.
+* Explicit teaching-mode recording repetition.
+
+Display the number of eligible questions before starting.
+
+If the requested number exceeds the available eligible pool, offer a shorter examination rather than silently repeating items.
+
+8. INTELLIGENT QUESTION SELECTION
+
+Implement a deterministic selection engine.
+
+Support:
+
+* Balanced curriculum category distribution.
+* Balanced difficulty distribution.
+* Mixed question domains.
+* Adaptive weighting.
+* Previously incorrect questions.
+* Underrepresented learning objectives.
+* Unattempted question prioritisation.
+* Stable seeded randomisation.
+* Per-session answer option permutation.
+
+Use the existing ECG anti-repeat architecture where appropriate.
+
+Prevent repeated authentic echo cases within a single examination by default.
+
+Prevent duplicate media assets across different questions.
+
+Allow repeated recordings only in explicitly selected Structured Teaching Mode.
+
+Independent numerical and guideline-based questions do not require a linked clinical recording.
+
+Preserve canonical answer option mappings on the server.
+
+9. TIMED EXAMINATION ENGINE
+
+Implement:
+
+* Server-authoritative start timestamp.
+* Server-authoritative deadline.
+* Persistent examination session ID.
+* Remaining time display.
+* Current question index.
+* Answer selection.
+* Flag for review.
+* Question navigation.
+* Unanswered question indicator.
+* Answered question indicator.
+* Review flagged questions.
+* Final submission confirmation.
+* Automatic expiry handling.
+* Interrupted examination resume.
+* Network reconnection recovery.
+
+Do not reset examination time on page refresh.
+
+Do not trust the learner’s device clock as the authoritative deadline.
+
+Use server timestamps and server-side deadline enforcement.
+
+Timed examinations must continue counting down when the browser is closed unless an explicitly defined server-authorised pause policy applies.
+
+Untimed Tutor Mode may allow unrestricted pause and resume.
+
+10. DURABLE EXAMINATION SESSION PERSISTENCE
+
+Create isolated learner session storage using:
+
+cardio_users/{uid}/echoExamSessions/{sessionId}
+
+Store appropriate session metadata:
+
+* Session ID.
+* Owner UID.
+* Examination mode.
+* Question IDs.
+* Frozen question versions.
+* Question order.
+* Learner responses.
+* Flagged questions.
+* Start timestamp.
+* Deadline timestamp.
+* Last activity timestamp.
+* Session status.
+* Submission timestamp.
+* Scored question count.
+* Withdrawn question count.
+* Final result where securely calculated.
+
+Support:
+
+* in_progress.
+* submitted.
+* expired.
+* abandoned.
+* invalidated.
+
+Keep answer keys and protected grading data outside learner-readable session documents.
+
+Do not rely exclusively on server memory or localStorage for authoritative examination persistence.
+
+If server-side durable session verification is unavailable under the existing Firebase Starter Tier architecture, implement a clearly labelled limited preview mode and report the production blocker.
+
+Never claim restart-safe examination persistence unless it has been demonstrated.
+
+11. SERVER-SIDE GRADING AND EXAMINATION SECURITY
+
+Extend the existing protected server architecture.
+
+Suggested endpoints:
+
+* POST /api/cardiology/echo-exams/start
+* POST /api/cardiology/echo-exams/progress
+* GET /api/cardiology/echo-exams/:sessionId
+* POST /api/cardiology/echo-exams/reveal
+* POST /api/cardiology/echo-exams/submit
+* GET /api/cardiology/echo-exams/:sessionId/results
+
+Require verified Firebase ID tokens.
+
+Enforce examination ownership.
+
+Determine examination state from authoritative server-side session records.
+
+Do not rely on a client-supplied examModeActive boolean to prevent answer disclosure.
+
+Prevent direct grading endpoint calls from bypassing active examination restrictions.
+
+During an active Exam Mode session, prevent premature answer access through:
+
+* Question grading endpoints.
+* Tutor reveal endpoints.
+* Question detail endpoints.
+* Calculation reference endpoints.
+* Protected annotation endpoints.
+* Administrative endpoints.
+* Alternative client routes.
+
+Keep canonical answer keys server-side.
+
+Implement idempotent final submission.
+
+Reject duplicate scoring requests.
+
+Reject cross-user session access.
+
+Reject expired or invalid session modifications.
+
+Preserve the existing documented Firebase Starter Tier IAM limitation.
+
+Do not expose answer keys to the frontend as a workaround.
+
+Do not enable billing or create service account credentials without explicit user approval.
+
+12. AUTHORITATIVE QUESTION VERSION MANAGEMENT
+
+Freeze question versions when an examination begins.
+
+Ensure the server grades against the exact question version delivered to the learner.
+
+Do not grade an edited Firestore question against an outdated repository answer key.
+
+For newly authored or modified Firestore-only questions:
+
+* Verify that an authoritative protected grading version is available.
+* Verify version consistency.
+* Block scored learner examinations if authoritative grading is unavailable.
+
+A clinically withdrawn question must be excluded from scoring even if its original version was frozen at examination start.
+
+Report excluded items transparently.
+
+Do not silently replace questions after an examination has started.
+
+13. MEDIA LICENCE AND EXAMINATION ELIGIBILITY
+
+Reconcile all 19 authentic echo cases and 38 video-linked questions.
+
+The Phase 4D report identifies 28 video-linked items with diagnosis-revealing source publication titles.
+
+Verify applicable Creative Commons attribution requirements.
+
+Preserve:
+
+* Author attribution.
+* Source attribution.
+* Licence information.
+* Required source links.
+* Modification disclosures.
+* Applicable ShareAlike obligations.
+
+Do not assume post-submission attribution alone satisfies licence requirements.
+
+Where compliant attribution reveals the correct answer, classify the affected question as teaching-only or redesign the question so the attribution no longer discloses the answer.
+
+Do not remove legally required attribution.
+
+Inspect for answer-revealing information in:
+
+* Burned-in video text.
+* Video filenames.
+* Source titles.
+* Media metadata.
+* Accessibility labels.
+* Network payloads.
+* Thumbnail labels.
+* URLs.
+* Diagnostic annotations.
+
+Create an explicit examinationEligibility status with reason codes.
+
+14. ECHOCARDIOGRAPHY EXAMINATION WORKSPACE
+
+Reuse EchoQuestionWorkspace and InteractiveEchoViewer.
+
+Support:
+
+* Clinical vignette.
+* Relevant investigations.
+* Interactive clinical video playback.
+* Play, pause and continuous loop.
+* Playback speed controls.
+* Zoom and pan.
+* Full-screen mode.
+* Verified frame navigation.
+* Multi-view comparison.
+* Five answer options.
+* Confidence rating.
+* Question flagging.
+* Question navigation.
+* Compact examination timer.
+* Progress indicator.
+
+For constructed numerical questions, display a dedicated haemodynamic data panel.
+
+For guideline-based questions, display the relevant clinical investigations.
+
+Do not attach unrelated clinical videos to media-free questions.
+
+Do not reveal answers or diagnostic annotations during Exam Mode.
+
+15. EXAMINATION CALCULATOR POLICY
+
+Support three explicitly labelled calculation assistance settings:
+
+Unassisted examination
+
+* No domain-specific calculator formulas.
+* No automatic clinical interpretation.
+* No worked examples.
+* No prefilled reference values.
+
+Calculator-assisted examination
+
+* Basic arithmetic calculator.
+* Unit conversion where explicitly permitted.
+* No automated answer generation.
+
+Structured Teaching Mode
+
+* Full Echo Calculation Laboratory.
+* Step-by-step formulas.
+* Clinical interpretation.
+* Worked examples.
+* Guideline explanations.
+
+Record the selected assistance setting in the examination session.
+
+Do not combine assisted and unassisted results without clearly identifying the difference.
+
+Prevent hidden calculator defaults or reference inputs from disclosing correct answers.
+
+16. HAEMODYNAMIC CALCULATION EXAMINATIONS
+
+Reuse the Phase 4C deterministic calculation engines.
+
+Support:
+
+* LVEF and ventricular volumes.
+* Simpson’s biplane principles.
+* LV mass and geometry.
+* Chamber indexing.
+* RV fractional area change.
+* TAPSE.
+* LVOT stroke volume.
+* Cardiac output and cardiac index.
+* Aortic valve area.
+* Dimensionless index.
+* Mitral valve area.
+* PISA.
+* EROA.
+* Regurgitant volume and fraction.
+* RVSP and PASP.
+* Diastolic function.
+* GLS relative change.
+
+Use only validated numerical question inputs.
+
+For Best-of-Five questions, grade the selected answer against the protected canonical answer.
+
+For numerical-entry questions, use documented parameter-specific tolerances and accepted units.
+
+Do not infer quantitative measurements from uncalibrated clinical video recordings.
+
+17. STRUCTURED ECHOCARDIOGRAPHY VIVA
+
+Implement:
+
+src/components/echo/EchoStructuredVivaView.tsx
+
+Reuse the existing 25-field structured echocardiography interpretation form.
+
+Organise the viva into:
+
+1. Image quality and imaging view.
+2. LV size and geometry.
+3. LV systolic function.
+4. Regional wall motion.
+5. Diastolic function.
+6. RV size and function.
+7. Atrial assessment.
+8. Aortic valve assessment.
+9. Mitral valve assessment.
+10. Tricuspid and pulmonary valve assessment.
+11. Pericardium.
+12. Aorta and other structures.
+13. Haemodynamic interpretation.
+14. Overall conclusion.
+15. Differential diagnoses and further investigations.
+
+Allow:
+
+* Structured findings.
+* Free-text interpretation.
+* Not assessable.
+* Additional views required.
+* Diagnostic confidence.
+* Clinical management implications.
+
+Never force assessment of structures that cannot be visualised in the available recording.
+
+Use specialist-confirmed findings for reference comparison.
+
+18. STRUCTURED VIVA SCORING
+
+Separate viva assessment into:
+
+* Anatomical recognition.
+* Image acquisition understanding.
+* Abnormality recognition.
+* Quantitative interpretation.
+* Haemodynamic reasoning.
+* Clinical integration.
+* Recognition of limitations.
+* Appropriate further investigations.
+
+Use deterministic scoring only for objective, validated criteria.
+
+For free-text interpretations, provide a structured self-assessment rubric or specialist review.
+
+Do not claim automated specialist-equivalent assessment of free-text answers.
+
+Do not fabricate reference interpretations.
+
+Do not assign numerical scores to unvalidated visual findings.
+
+Optional AI viva feedback may be offered only when the existing server-side AI service is configured.
+
+Standard viva functionality must not require Gemini API access.
+
+19. ECHO MEASUREMENT CHALLENGE
+
+Integrate the Phase 4C measurement laboratory.
+
+Maintain separate categories:
+
+* Authentic calibrated clinical measurements.
+* Constructed numerical calculation exercises.
+* Non-clinical software test fixtures.
+
+Current authentic clinical measurement readiness is zero.
+
+Display this limitation clearly.
+
+Do not include uncalibrated clinical recordings in scored quantitative measurement examinations.
+
+Do not count software test fixture performance as clinical examination performance.
+
+Enable authentic measurement examinations only after:
+
+* Verified clinical calibration.
+* Specialist-confirmed reference measurements.
+* Documented measurement methodology.
+* Clinically justified acceptance tolerances.
+* Explicit specialist approval.
+
+20. DAILY ECHO CHALLENGE
+
+Implement:
+
+src/components/echo/DailyEchoChallengeView.tsx
+
+Select one eligible published question per day.
+
+Support:
+
+* Authentic video interpretation.
+* Haemodynamic calculations.
+* Guideline-based clinical reasoning.
+
+Use deterministic date-based selection.
+
+Document the timezone policy and display the reset time in the learner’s local timezone.
+
+Store history under:
+
+cardio_users/{uid}/dailyEchoChallenges/{dateKey}
+
+Track:
+
+* Completion status.
+* Correctness.
+* Time spent.
+* Current streak.
+* Longest streak.
+* Historical performance.
+* Bookmark status.
+* Flashcard creation.
+
+Prevent repeated submissions from inflating streaks.
+
+Do not fabricate daily challenges while the published pool remains empty.
+
+21. POST-EXAMINATION RESULTS DASHBOARD
+
+Display:
+
+* Total questions delivered.
+* Total questions scored.
+* Correct answers.
+* Incorrect answers.
+* Unanswered questions.
+* Excluded or withdrawn questions.
+* Percentage score.
+* Total examination duration.
+* Average time per question.
+* Accuracy by curriculum category.
+* Accuracy by difficulty.
+* Accuracy by question domain.
+* Confidence versus correctness.
+* Frequently missed clinical concepts.
+* Recommended revision priorities.
+
+Provide full item-by-item review after final submission.
+
+Include:
+
+* Correct answer.
+* Individual distractor explanations.
+* Authentic video replay.
+* Specialist annotations where available.
+* Calculation steps.
+* Guideline references.
+* Relevant landmark trials.
+* Clinical pearls.
+* Examination traps.
+
+Do not claim official EECC or EACVI pass marks unless independently verified and applicable.
+
+Do not generate fabricated examination pass probabilities.
+
+22. COMPREHENSIVE ECHO PERFORMANCE ANALYTICS
+
+Implement:
+
+src/utils/echoAnalytics.ts
+
+Reuse shared ECG analytics components where practical.
+
+Calculate the following from genuine learner attempts:
+
+1. Overall accuracy.
+2. Accuracy across all 10 curriculum categories.
+3. Accuracy by difficulty.
+4. Accuracy by question domain.
+5. Authentic video interpretation accuracy.
+6. Haemodynamic calculation accuracy.
+7. Guideline reasoning accuracy.
+8. Accuracy by imaging view.
+9. Accuracy by guideline framework.
+10. Average interpretation time.
+11. Average calculation time.
+12. Confidence calibration.
+13. Frequently missed diagnoses and concepts.
+14. Unique clinical recordings attempted.
+15. Unique questions attempted.
+16. First-attempt accuracy.
+17. Repeat-attempt accuracy.
+18. Improvement over time.
+19. Study consistency.
+20. Daily challenge streaks.
+
+Display explicit sample sizes.
+
+Flag insufficient data when fewer than five relevant attempts are available.
+
+Do not treat unattempted categories as zero-percent accuracy.
+
+Do not count administrator preview attempts, software fixtures or unscored viva responses as genuine scored clinical attempts.
+
+23. ADAPTIVE ECHO REVISION ENGINE
+
+Implement:
+
+src/utils/echoAdaptiveRevision.ts
+
+Use deterministic priority scoring.
+
+Prioritise:
+
+* Previously incorrect questions.
+* Weak curriculum categories.
+* Weak haemodynamic calculation domains.
+* Weak imaging views.
+* Overdue spaced-repetition items.
+* Low-confidence correct answers.
+* High-confidence incorrect answers.
+* Slow interpretation times.
+* Underrepresented curriculum categories.
+* Unattempted questions.
+
+Distinguish lack of exposure from poor performance.
+
+Avoid repeatedly selecting the same clinical recording.
+
+Provide:
+
+* Recommended next examination.
+* Recommended calculation exercises.
+* Recommended clinical cases.
+* Recommended guideline reading.
+* Recommended flashcard revision.
+
+Every recommendation should explain why it was selected.
+
+Do not require AI.
+
+24. PERSONALISED STUDY PLAN
+
+Create an optional deterministic echo study planner.
+
+Allow learners to select:
+
+* Examination date.
+* Available study days.
+* Daily study duration.
+* Target curriculum coverage.
+* Preferred learning modes.
+
+Generate a structured study plan using actual available published content.
+
+Include:
+
+* Standard view recognition.
+* Chamber quantification.
+* LV and RV function.
+* Diastolic assessment.
+* Valvular disease.
+* Doppler calculations.
+* Cardiomyopathy.
+* Pericardial disease.
+* Advanced imaging.
+* Mixed mock examinations.
+
+Do not schedule unavailable clinical questions as though they already exist.
+
+Update the plan based on genuine learner progress.
+
+25. ADMIN EXAMINATION READINESS DASHBOARD
+
+Implement:
+
+src/components/echo/EchoAdminExamReadinessPanel.tsx
+
+Display:
+
+* 60-item pilot inventory.
+* 41 complete drafts.
+* 19 incomplete templates.
+* Firestore seeding status.
+* Specialist review backlog.
+* Visual verification backlog.
+* Calibration readiness.
+* Linked case publication readiness.
+* Media licence review status.
+* Diagnosis-revealing attribution issues.
+* Teaching-only question count.
+* Examination-eligible question count.
+* Authoritative grading readiness.
+* Published question count.
+* Available examination modes.
+* Final 200-question curriculum progress.
+
+Calculate all metrics from actual authoritative data.
+
+Provide direct navigation to:
+
+* Echo Question Studio.
+* Echo Media Manager.
+* Calibration Validator.
+* Specialist Review Queue.
+* Firestore Seeding and Readback.
+* Media Licence Review.
+* Examination Preview.
+
+Do not display fabricated readiness metrics.
+
+26. MOBILE-FIRST EXAMINATION EXPERIENCE
+
+Optimise for:
+
+* iPhone.
+* Android smartphones.
+* iPad and tablets.
+* Desktop browsers.
+
+Implement:
+
+* Compact sticky examination timer.
+* Collapsible clinical vignette.
+* Responsive video player.
+* Full-screen media review.
+* Landscape examination support.
+* Touch-friendly answer selection.
+* Question navigation drawer.
+* Accessible playback controls.
+* Minimum 44px primary touch targets.
+* Clear loading and network error states.
+
+Prevent the examination timer or navigation panel from unnecessarily reducing the visible clinical video area.
+
+Reuse existing responsive design patterns.
+
+Do not claim physical device testing unless actually performed.
+
+27. FREE-TIER PERFORMANCE
+
+Preserve free-tier compatibility.
+
+Do not:
+
+* Enable paid billing.
+* Download additional clinical media.
+* Duplicate existing clinical videos.
+* Store video binaries in Firestore.
+* Require paid AI services.
+* Introduce unnecessary heavyweight dependencies.
+* Continuously poll Firestore without limits.
+
+Use:
+
+* Lazy media loading.
+* Existing bounded media caches.
+* Request cancellation.
+* Paginated question queries.
+* Batched writes.
+* Controlled examination checkpoints.
+* Idempotent submission.
+* Appropriate cache invalidation.
+
+Avoid loading all clinical videos when an examination begins.
+
+Load only the current question’s required media and, if appropriate, a bounded next-question preload.
+
+28. SECURITY RULES
+
+Extend existing Firestore rules only where required.
+
+Protect:
+
+* cardio_questions with modality == ‘echo’.
+* cardio_echo_learner_questions.
+* cardio_echo_cases.
+* cardio_echo_learner_cases.
+* cardio_users/{uid}/echoExamSessions.
+* cardio_users/{uid}/dailyEchoChallenges.
+
+Enforce:
+
+* User ownership.
+* Administrator-only protected content.
+* Answer-free learner projections.
+* Dual publication for video-linked questions.
+* Specialist review requirements.
+* Incomplete template exclusion.
+* Measurement calibration requirements.
+* Appropriate session field validation.
+
+Do not allow learners to write their own authoritative scores, correct-answer fields or approval states.
+
+Validate actual authenticated access behaviour, not only rule syntax.
+
+If required rule enforcement cannot be demonstrated, report the limitation and keep the affected feature unavailable for production learners.
+
+29. CROSS-MODALITY ARCHITECTURE
+
+Where appropriate, extract reusable examination infrastructure shared between ECG and echocardiography.
+
+Potential shared components:
+
+* Examination timer.
+* Question navigation.
+* Session persistence.
+* Answer option randomisation.
+* Confidence rating.
+* Result summaries.
+* Adaptive revision weighting.
+* Analytics sample-size handling.
+* Daily challenge streak calculation.
+
+Preserve modality-specific clinical viewers and scoring logic.
+
+Do not introduce breaking changes to the existing ECG Examination Centre.
+
+Do not build a combined general cardiology mock examination during this phase.
+
+30. AUTOMATED VERIFICATION
+
+Create:
+
+scripts/verify-cardiology-phase4e.ts
+
+Test:
+
+* All 18 examination modes.
+* Honest zero-published-question empty states.
+* Admin preview access.
+* Incomplete template exclusion.
+* Teaching-only question exclusion.
+* Attribution-related examination eligibility.
+* Unique clinical case selection.
+* Duplicate media prevention.
+* Independent numerical question selection.
+* Balanced category and difficulty selection.
+* Deterministic option randomisation.
+* Canonical answer remapping.
+* Timer persistence across refresh.
+* Server deadline enforcement.
+* Session ownership.
+* Cross-user access rejection.
+* Premature answer reveal prevention.
+* Direct grading endpoint bypass prevention.
+* Question version consistency.
+* Withdrawn question exclusion.
+* Idempotent final submission.
+* Session persistence across server restart where supported.
+* Numerical calculation scoring.
+* Uncalibrated clinical measurement exclusion.
+* Structured viva scoring limitations.
+* Daily challenge selection.
+* Streak integrity.
+* Adaptive revision weighting.
+* Analytics denominator accuracy.
+* Administrator preview exclusion from analytics.
+* Firestore seeding idempotency.
+* Firestore authoritative readback.
+* Protected answer leakage.
+* Production client bundle leakage.
+* Existing ECG functionality.
+* Cardiology database isolation.
+
+Distinguish mocked tests from live integration tests.
+
+Do not report mocked persistence as proof of actual durable Firestore persistence.
+
+31. FULL REGRESSION VERIFICATION
+
+Run:
+
+* npm run lint.
+* npm run build.
+* Phase 2 verification suite.
+* Phase 3A verification suite.
+* Phase 3B verification suite.
+* Phase 3C verification suite.
+* Phase 3D verification suite.
+* Phase 4A verification suite.
+* Phase 4B verification suite.
+* Phase 4C verification suite.
+* Phase 4D verification suite.
+* Phase 4E verification suite.
+* Firestore rules validation where modified.
+* Production client bundle leakage scan.
+* Live authenticated and unauthenticated endpoint checks where possible.
+
+Preserve the existing 131 passing verification checks.
+
+Do not claim all regression tests passed unless actually executed.
+
+32. FINAL COMPLETION REPORT
+
+Report:
+
+1. Files created and modified.
+2. Existing examination components reused.
+3. All 18 examination modes implemented.
+4. Actual examination-eligible question count.
+5. Published learner question count.
+6. Administrator preview question count.
+7. Incomplete template exclusions.
+8. Teaching-only question exclusions.
+9. Media attribution and licence findings.
+10. Firestore seeding and readback status.
+11. Timed examination functionality.
+12. Durable session persistence status.
+13. Server restart recovery verification.
+14. Server-side grading architecture.
+15. Question version consistency.
+16. Premature answer reveal protection.
+17. Structured viva functionality.
+18. Haemodynamic examination functionality.
+19. Authentic measurement examination readiness.
+20. Daily challenge functionality.
+21. Performance analytics.
+22. Adaptive revision.
+23. Personalised study planner.
+24. Administrator readiness dashboard.
+25. Mobile responsiveness.
+26. Firestore security results.
+27. Automated verification results.
+28. Full regression results.
+29. TypeScript and production build results.
+30. Remaining production blockers.
+
+Do not generate additional clinical questions.
+
+Do not automatically publish clinical content.
+
+Do not enable paid billing.
+
+Do not access Nephrology Masterclass.
+
+Do not proceed to Phase 5 automatically.
+
+If all mandatory infrastructure and safety checks pass, end with:
+
+CARDIOLOGY MASTERCLASS — PHASE 4E COMPLETE. READY FOR ADVANCED CARDIOVASCULAR IMAGING AND INTEGRATED CLINICAL CASE DEVELOPMENT.
+
+Explicitly distinguish:
+
+* Software infrastructure readiness.
+* Administrator preview readiness.
+* Specialist clinical validation.
+* Published learner examination readiness.
+* Production security readiness.
+
+If durable server-side grading or session persistence remains blocked by the existing Firebase Starter Tier IAM architecture, report that limitation explicitly and keep affected production examination features disabled.

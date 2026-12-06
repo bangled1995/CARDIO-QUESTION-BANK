@@ -1,0 +1,30 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Environment & Secret Files
+.env
+.env.local
+.env.*.local
+.env*
+!.env.example
+
+# Service Account & Private Key Credentials
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+*.p12
+
+# Runtime Local Data, Uploads & Database Backups
+/data/*
+!/data/curated-eseneph-bank.json
+/uploads/
+uploads/
+/backups/
+backups/
+*.bak

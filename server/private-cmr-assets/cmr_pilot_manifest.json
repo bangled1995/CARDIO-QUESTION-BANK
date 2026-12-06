@@ -1,0 +1,3943 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAtIso": "2026-12-01T14:17:48.234Z",
+  "totalCases": 15,
+  "totalAssets": 19,
+  "cineLoopCount": 16,
+  "staticImageCount": 3,
+  "orderedSliceStackCount": 0,
+  "totalStorageBytes": 3499467,
+  "samePatientMultiSequenceCasesCount": 4,
+  "spatiallyCalibratedCasesCount": 0,
+  "volumetryReadyCasesCount": 0,
+  "mappingReadyCasesCount": 0,
+  "flowReadyCasesCount": 0,
+  "dicomNativeSupported": false,
+  "niftiNativeSupported": false,
+  "cases": [
+    {
+      "id": "cardio_cmr_case_001",
+      "caseCode": "CMR-CASE-001",
+      "diagnosticTitle": "Normal Biventricular Function — Mid-Ventricular Short-Axis bSSFP Cine",
+      "learnerSafeTitle": "CMR Case 001 — Short-Axis Ventricular Cine Acquisition",
+      "category": "Normal cardiac anatomy and ventricular function",
+      "difficulty": "Foundation",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "SAX_MID"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 34-year-old asymptomatic individual undergoes baseline cardiac MRI for structural ventricular assessment. Evaluate chamber dimensions, wall motion symmetry, and cine sequence contrast.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_001a",
+          "opaqueFilename": "cmr_asset_001a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — bSSFP Cine",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Mid-ventricular short-axis slice",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 36,
+          "frameTimingMs": 33.4,
+          "durationSec": 1.2,
+          "fps": 29.97,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 640,
+          "originalHeight": 480,
+          "convertedWidth": 640,
+          "convertedHeight": 480,
+          "originalFileSizeBytes": 304267,
+          "fileSizeBytes": 108622,
+          "sourceChecksumSha256": "92998767596fa50f5252c0ddbdd88fdcfa2dc9b4722138de512ca93525d99c39",
+          "checksumSha256": "46e8475846decd06ac4cc7e5b3e68ebb575847f3a45549877afd302e997babb4",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Quantification-of-biventricular-myocardial-function-using-cardiac-magnetic-resonance-feature-1532-429X-14-32-S2.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic JCMR open-access bSSFP cine loop demonstrating normal biventricular myocardial contraction used in CMR feature-tracking validation.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Normal biventricular systolic function",
+        "Early athletic physiological remodelling",
+        "Subclinical cardiomyopathy"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scmr-2020-standardized-protocols",
+        "scmr-2020-cmr-reference-ranges"
+      ],
+      "studyReferenceIds": [
+        "study-eurocmr-registry"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Quantification of biventricular myocardial function using cardiac magnetic resonance feature tracking, endocardial border delineation and echocardiographic speckle tracking in patients with repaired tetralogy of Fallot and healthy controls (JCMR 2012)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quantification-of-biventricular-myocardial-function-using-cardiac-magnetic-resonance-feature-1532-429X-14-32-S2.ogv",
+        "sourceTitle": "File:Quantification-of-biventricular-myocardial-function-using-cardiac-magnetic-resonance-feature-1532-429X-14-32-S2.ogv",
+        "doi": "10.1186/1532-429X-14-32",
+        "authorAttribution": "Kempny A, Fernandez-Jimenez R, Orwat S, Schuler P, Bunck A, Maintz D, Baumgartner H, Diller G",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Quantification of biventricular myocardial function using cardiac magnetic resonance feature tracking, endocardial border delineation and echocardiographic speckle tracking in patients with repaired tetralogy of Fallot and healthy controls (JCMR 2012) — Kempny A, Fernandez-Jimenez R, Orwat S, Schuler P, Bunck A, Maintz D, Baumgartner H, Diller G (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Quantification-of-biventricular-myocardial-function-using-cardiac-magnetic-resonance-feature-1532-429X-14-32-S2.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "examinationEligibility": "exam_eligible_after_specialist_approval",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR open-access bSSFP cine loop demonstrating normal biventricular myocardial contraction used in CMR feature-tracking validation.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_002",
+      "caseCode": "CMR-CASE-002",
+      "diagnosticTitle": "High-Resolution Retrospective bSSFP Cine — Normal Ventricular Contraction",
+      "learnerSafeTitle": "CMR Case 002 — High-Temporal-Resolution Cine Acquisition",
+      "category": "Normal cardiac anatomy and ventricular function",
+      "difficulty": "Foundation",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "4CH_LAX"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 29-year-old healthy volunteer undergoes high-spatial and high-temporal resolution retrospectively ECG-gated bSSFP cine imaging. Assess endocardial border sharpness and systolic excursion.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_002a",
+          "opaqueFilename": "cmr_asset_002a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Retrospective bSSFP Cine",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Four-chamber long-axis plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 30,
+          "frameTimingMs": 33.3,
+          "durationSec": 1,
+          "fps": 30,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 1069,
+          "originalHeight": 407,
+          "convertedWidth": 1068,
+          "convertedHeight": 406,
+          "originalFileSizeBytes": 609578,
+          "fileSizeBytes": 211191,
+          "sourceChecksumSha256": "ca99842e0b923d6a1ffe3af24eff13adc1725d5ee47ed1852ca7cf0b9c4b2a33",
+          "checksumSha256": "3cdd6120a4124cd7f79f537b21271d10b5e4110b5fcf34348d7904bbad5fce3f",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:High-spatial-and-temporal-resolution-retrospective-cine-cardiovascular-magnetic-resonance-from-1532-429X-15-102-S4.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic JCMR open-access high-spatial and temporal resolution retrospectively gated cine CMR clip.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Normal myocardial motion",
+        "Mild hyperdynamic LV",
+        "Subtle regional wall motion abnormality"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scmr-2020-standardized-protocols",
+        "scmr-2020-standardized-postprocessing"
+      ],
+      "studyReferenceIds": [
+        "study-eurocmr-registry"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "High spatial and temporal resolution retrospective cine cardiovascular magnetic resonance from shortened free breathing real-time acquisitions (JCMR 2013)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:High-spatial-and-temporal-resolution-retrospective-cine-cardiovascular-magnetic-resonance-from-1532-429X-15-102-S4.ogv",
+        "sourceTitle": "File:High-spatial-and-temporal-resolution-retrospective-cine-cardiovascular-magnetic-resonance-from-1532-429X-15-102-S4.ogv",
+        "doi": "10.1186/1532-429X-15-102",
+        "authorAttribution": "Xue H, Kellman P, LaRocca G, Arai A, Hansen M",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "High spatial and temporal resolution retrospective cine cardiovascular magnetic resonance from shortened free breathing real-time acquisitions (JCMR 2013) — Xue H, Kellman P, LaRocca G, Arai A, Hansen M (CC BY 2.0; https://commons.wikimedia.org/wiki/File:High-spatial-and-temporal-resolution-retrospective-cine-cardiovascular-magnetic-resonance-from-1532-429X-15-102-S4.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "examinationEligibility": "exam_eligible_after_specialist_approval",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR open-access high-spatial and temporal resolution retrospectively gated cine CMR clip.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_003",
+      "caseCode": "CMR-CASE-003",
+      "diagnosticTitle": "Post-Myocardial Infarction & Dressler Pericarditis — Paired Same-Patient 4CH & SAX Cine",
+      "learnerSafeTitle": "CMR Case 003 — Paired Multi-Plane Cine Study (4CH & SAX)",
+      "category": "Ischaemic scar and myocardial infarction",
+      "difficulty": "Advanced",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "4CH_LAX",
+        "SAX_MID"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 61-year-old patient presents 3 weeks after acute myocardial infarction with pleuritic chest pain and low-grade fever. Review paired long-axis and short-axis cine loops for regional wall motion and pericardial abnormality.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_003a",
+          "opaqueFilename": "cmr_asset_003a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Four-Chamber Cine (Same Patient)",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Four-chamber long-axis plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 39,
+          "frameTimingMs": 40,
+          "durationSec": 1.56,
+          "fps": 25,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 582,
+          "originalHeight": 546,
+          "convertedWidth": 546,
+          "convertedHeight": 546,
+          "originalFileSizeBytes": 391763,
+          "fileSizeBytes": 126827,
+          "sourceChecksumSha256": "d8024944ed8f15b8cc6cf4cb9248328a4a5fe4267bf4f2e7e6237eb6c43215f8",
+          "checksumSha256": "267ccab3f88a4e95e6d04c0fc94f99eed8cdbfe54ec1fea227e45c6e29a89bce",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        },
+        {
+          "assetId": "cmr_asset_003b",
+          "opaqueFilename": "cmr_asset_003b.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition B — Short-Axis Cine (Same Patient)",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Mid-ventricular short-axis plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 39,
+          "frameTimingMs": 40,
+          "durationSec": 1.56,
+          "fps": 25,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 582,
+          "originalHeight": 546,
+          "convertedWidth": 546,
+          "convertedHeight": 546,
+          "originalFileSizeBytes": 361445,
+          "fileSizeBytes": 107879,
+          "sourceChecksumSha256": "924030c95e2ce840a5d64c781b48b6a5295803116ef880168e19abcd65cd7cf6",
+          "checksumSha256": "26eb3dc86727402652d8996ea19beb05c6f575abe21af82fda4b4ad79af091a5",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Dresslers-syndrome-demonstrated-by-late-gadolinium-enhancement-cardiovascular-magnetic-resonance-1532-429X-11-23-S1.ogv | File:Dresslers-syndrome-demonstrated-by-late-gadolinium-enhancement-cardiovascular-magnetic-resonance-1532-429X-11-23-S2.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": true,
+      "sourceFindings": "Authentic JCMR case report (1532-429X-11-23) showing paired same-patient 4CH (S1) and short-axis (S2) cine acquisitions in post-MI Dressler syndrome with pericardial effusion and regional wall motion abnormality.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Post-MI Dressler's pericarditis",
+        "Subacute myocardial infarction with reactive pericardial effusion",
+        "Acute viral myopericarditis"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scmr-2020-standardized-protocols",
+        "esc-2023-acs"
+      ],
+      "studyReferenceIds": [
+        "study-kim-2000-viability",
+        "study-eurocmr-registry"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Dressler's syndrome demonstrated by late gadolinium enhancement cardiovascular magnetic resonance (JCMR 2009)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dresslers-syndrome-demonstrated-by-late-gadolinium-enhancement-cardiovascular-magnetic-resonance-1532-429X-11-23-S1.ogv",
+        "sourceTitle": "File:Dresslers-syndrome-demonstrated-by-late-gadolinium-enhancement-cardiovascular-magnetic-resonance-1532-429X-11-23-S1.ogv",
+        "doi": "10.1186/1532-429X-11-23",
+        "authorAttribution": "Steadman C, Khoo J, Kovac J, McCann G",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Dressler's syndrome demonstrated by late gadolinium enhancement cardiovascular magnetic resonance (JCMR 2009) — Steadman C, Khoo J, Kovac J, McCann G (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Dresslers-syndrome-demonstrated-by-late-gadolinium-enhancement-cardiovascular-magnetic-resonance-1532-429X-11-23-S1.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR case report (1532-429X-11-23) showing paired same-patient 4CH (S1) and short-axis (S2) cine acquisitions in post-MI Dressler syndrome with pericardial effusion and regional wall motion abnormality.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Confirmed single-patient case report (JCMR 2009;11:23): S1 and S2 are paired cine views from the same CMR examination.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_004",
+      "caseCode": "CMR-CASE-004",
+      "diagnosticTitle": "Acute Myocardial Infarction — Contrast-Enhanced bSSFP Myocardium-at-Risk Cine",
+      "learnerSafeTitle": "CMR Case 004 — Contrast-Enhanced bSSFP Short-Axis Cine",
+      "category": "Ischaemic scar and myocardial infarction",
+      "difficulty": "Advanced",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "SAX_MID"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 58-year-old patient undergoes early post-reperfusion CMR following acute coronary occlusion. Inspect the contrast-enhanced bSSFP cine for regional hypokinesia and enhanced myocardium-at-risk.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_004a",
+          "opaqueFilename": "cmr_asset_004a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Contrast-Enhanced bSSFP Cine",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Mid-ventricular short-axis slice (post-contrast bSSFP)",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 25,
+          "frameTimingMs": 66.7,
+          "durationSec": 1.67,
+          "fps": 15,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 444,
+          "originalHeight": 354,
+          "convertedWidth": 444,
+          "convertedHeight": 354,
+          "originalFileSizeBytes": 153672,
+          "fileSizeBytes": 69860,
+          "sourceChecksumSha256": "185f318a64ed77dddf2ab8ce4f034f172bcd4def17ac9ea03998782f1428347f",
+          "checksumSha256": "cd95148b51a1b4f9dd121250d7bf35bd29cbeacc64355885f1f02ee9293d9859",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Assessment-of-myocardium-at-risk-with-contrast-enhanced-steady-state-free-precession-cine-1532-429X-12-25-S1.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic JCMR open-access contrast-enhanced bSSFP cine loop demonstrating regional myocardial hyperenhancement corresponding to acute ischaemic myocardium-at-risk.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Acute myocardial infarction with myocardium-at-risk",
+        "Focal acute myocarditis",
+        "Microvascular obstruction"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scmr-2020-standardized-protocols",
+        "esc-2023-acs"
+      ],
+      "studyReferenceIds": [
+        "study-kim-2000-viability",
+        "study-revived-viability-2023"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Assessment of myocardium at risk with contrast enhanced steady-state free precession cine cardiovascular magnetic resonance compared to single-photon emission computed tomography (JCMR 2010)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assessment-of-myocardium-at-risk-with-contrast-enhanced-steady-state-free-precession-cine-1532-429X-12-25-S1.ogv",
+        "sourceTitle": "File:Assessment-of-myocardium-at-risk-with-contrast-enhanced-steady-state-free-precession-cine-1532-429X-12-25-S1.ogv",
+        "doi": "10.1186/1532-429X-12-25",
+        "authorAttribution": "Sorensson P, Heiberg E, Saleh N, Bouvier F, Caidahl K, Tornvall P, Ryden L, Pernow J, Arheden H",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Assessment of myocardium at risk with contrast enhanced steady-state free precession cine cardiovascular magnetic resonance compared to single-photon emission computed tomography (JCMR 2010) — Sorensson P, Heiberg E, Saleh N, Bouvier F, Caidahl K, Tornvall P, Ryden L, Pernow J, Arheden H (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Assessment-of-myocardium-at-risk-with-contrast-enhanced-steady-state-free-precession-cine-1532-429X-12-25-S1.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR open-access contrast-enhanced bSSFP cine loop demonstrating regional myocardial hyperenhancement corresponding to acute ischaemic myocardium-at-risk.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_005",
+      "caseCode": "CMR-CASE-005",
+      "diagnosticTitle": "Mechanical Complication of Acute MI — Impending LV Free-Wall Rupture / Pseudoaneurysm",
+      "learnerSafeTitle": "CMR Case 005 — Urgent Post-ACS Structural Cine Acquisition",
+      "category": "Ischaemic scar and myocardial infarction",
+      "difficulty": "Specialist / Board Examination",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "SAX_MID"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 67-year-old patient with late-presenting myocardial infarction develops haemodynamic instability and pericardial effusion. Evaluate the cine loop for focal wall thinning, myocardial breach, and containment.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_005a",
+          "opaqueFilename": "cmr_asset_005a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Structural Cine",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Short-axis plane through infarcted free wall",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 39,
+          "frameTimingMs": 40,
+          "durationSec": 1.56,
+          "fps": 25,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 586,
+          "originalHeight": 550,
+          "convertedWidth": 550,
+          "convertedHeight": 550,
+          "originalFileSizeBytes": 368717,
+          "fileSizeBytes": 134215,
+          "sourceChecksumSha256": "8961152ee7c66dc8630f0199180b56aabb83e48068a54869ac47d0d9dedda627",
+          "checksumSha256": "236e601370d5d59f2933192168508fc42a26e62712021e51331fcb32163a562d",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Cardiac-CT-and-MRI-guide-surgery-in-impending-left-ventricular-rupture-after-acute-myocardial-1749-8090-4-42-S3.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic Journal of Cardiothoracic Surgery open-access CMR cine demonstrating focal transmural wall defect and impending left ventricular free-wall rupture after acute myocardial infarction.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Impending LV free-wall rupture / pseudoaneurysm",
+        "True post-MI LV aneurysm",
+        "Contained myocardial diverticulum"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "esc-2023-acs",
+        "scmr-2020-standardized-protocols"
+      ],
+      "studyReferenceIds": [
+        "study-kim-2000-viability"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Cardiac CT and MRI guide surgery in impending left ventricular rupture after acute myocardial infarction (J Cardiothorac Surg 2009)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiac-CT-and-MRI-guide-surgery-in-impending-left-ventricular-rupture-after-acute-myocardial-1749-8090-4-42-S3.ogv",
+        "sourceTitle": "File:Cardiac-CT-and-MRI-guide-surgery-in-impending-left-ventricular-rupture-after-acute-myocardial-1749-8090-4-42-S3.ogv",
+        "doi": "10.1186/1749-8090-4-42",
+        "authorAttribution": "Vogel-Claussen J, Skrok J, Fishman E, Lima J, Shah A, Bluemke D",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Cardiac CT and MRI guide surgery in impending left ventricular rupture after acute myocardial infarction (J Cardiothorac Surg 2009) — Vogel-Claussen J, Skrok J, Fishman E, Lima J, Shah A, Bluemke D (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Cardiac-CT-and-MRI-guide-surgery-in-impending-left-ventricular-rupture-after-acute-myocardial-1749-8090-4-42-S3.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic Journal of Cardiothoracic Surgery open-access CMR cine demonstrating focal transmural wall defect and impending left ventricular free-wall rupture after acute myocardial infarction.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_006",
+      "caseCode": "CMR-CASE-006",
+      "diagnosticTitle": "Adrenergic / Catecholamine Myocarditis — Same-Patient Acute vs Recovery Cine Pair",
+      "learnerSafeTitle": "CMR Case 006 — Longitudinal Paired Cine Study (Baseline & Follow-Up)",
+      "category": "Myocarditis and inflammatory cardiomyopathy",
+      "difficulty": "Advanced",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "4CH_LAX"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 43-year-old patient presents with acute chest pain, markedly elevated troponin, unobstructed coronary arteries, and labile blood pressure. Compare Acquisition A (baseline) with Acquisition B (follow-up).",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_006a",
+          "opaqueFilename": "cmr_asset_006a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Acute Presentation Cine (Same Patient)",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Long-axis baseline plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 170,
+          "frameTimingMs": 25,
+          "durationSec": 4.25,
+          "fps": 40,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 463,
+          "originalHeight": 463,
+          "convertedWidth": 462,
+          "convertedHeight": 462,
+          "originalFileSizeBytes": 780349,
+          "fileSizeBytes": 170605,
+          "sourceChecksumSha256": "f235255c291d456e6cf0a5721e683031a305cc506cc4479492820bd5fc90b525",
+          "checksumSha256": "9f24f27f92aea0f9ccde6695485637e0b2e49d685a59fb65c3851fd98975a563",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        },
+        {
+          "assetId": "cmr_asset_006b",
+          "opaqueFilename": "cmr_asset_006b.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition B — Follow-Up Recovery Cine (Same Patient)",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Long-axis follow-up plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 170,
+          "frameTimingMs": 25.6,
+          "durationSec": 4.36,
+          "fps": 39,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 463,
+          "originalHeight": 463,
+          "convertedWidth": 462,
+          "convertedHeight": 462,
+          "originalFileSizeBytes": 702920,
+          "fileSizeBytes": 139788,
+          "sourceChecksumSha256": "503e5d1a82084a7fe2cc5abe42d8d47986b6c0b90d13b3ff0f5e11895f285506",
+          "checksumSha256": "55711a9ca01868c01e8b22ab3fa30b6d5934a776a5cf9d50a6ab1a89a8236d2b",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Adrenergic-Myocarditis-in-Pheochromocytoma-1532-429X-13-4-S1.ogv | File:Adrenergic-Myocarditis-in-Pheochromocytoma-1532-429X-13-4-S2.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": true,
+      "sourceFindings": "Authentic JCMR case report (1532-429X-13-4) demonstrating acute severe systolic dysfunction at presentation (S1) and marked functional recovery after treatment of phaeochromocytoma-induced adrenergic myocarditis (S2).",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Adrenergic / catecholamine myocarditis",
+        "Takotsubo stress cardiomyopathy",
+        "Acute viral myocarditis"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "lake-louise-2018-myocarditis-cmr",
+        "scmr-2020-standardized-protocols"
+      ],
+      "studyReferenceIds": [
+        "study-luetkens-2019-llc"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Adrenergic Myocarditis in Pheochromocytoma (JCMR 2011)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adrenergic-Myocarditis-in-Pheochromocytoma-1532-429X-13-4-S1.ogv",
+        "sourceTitle": "File:Adrenergic-Myocarditis-in-Pheochromocytoma-1532-429X-13-4-S1.ogv",
+        "doi": "10.1186/1532-429X-13-4",
+        "authorAttribution": "Roghi A, Pedrotti P, Milazzo A, Bonacina E, Bucciarelli-Ducci C",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Adrenergic Myocarditis in Pheochromocytoma (JCMR 2011) — Roghi A, Pedrotti P, Milazzo A, Bonacina E, Bucciarelli-Ducci C (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Adrenergic-Myocarditis-in-Pheochromocytoma-1532-429X-13-4-S1.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR case report (1532-429X-13-4) demonstrating acute severe systolic dysfunction at presentation (S1) and marked functional recovery after treatment of phaeochromocytoma-induced adrenergic myocarditis (S2).",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Confirmed single-patient longitudinal case report (JCMR 2011;13:4): S1 baseline acute presentation and S2 follow-up recovery.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_007",
+      "caseCode": "CMR-CASE-007",
+      "diagnosticTitle": "Hypertrophic Cardiomyopathy with Mid-Ventricular Obstruction and Apical Aneurysm",
+      "learnerSafeTitle": "CMR Case 007 — Long-Axis Ventricular Hypertrophy Cine",
+      "category": "Hypertrophic cardiomyopathy",
+      "difficulty": "Specialist / Board Examination",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "2CH_LAX"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 55-year-old patient with exertional dyspnoea and deep precordial T-wave inversions undergoes CMR. Evaluate myocardial hypertrophy distribution, mid-cavity obliteration, and apical morphology.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_007a",
+          "opaqueFilename": "cmr_asset_007a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Long-Axis bSSFP Cine",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "2CH_LAX",
+          "anatomicalSlicePosition": "Long-axis plane through mid-ventricle and apex",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 14,
+          "frameTimingMs": 200,
+          "durationSec": 2.8,
+          "fps": 5,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 256,
+          "originalHeight": 256,
+          "convertedWidth": 256,
+          "convertedHeight": 256,
+          "originalFileSizeBytes": 59124,
+          "fileSizeBytes": 44239,
+          "sourceChecksumSha256": "ae8d44e7dea1a39b802ef2c89322a763e324671adb8d09505ac3b37faf9d2a6b",
+          "checksumSha256": "a45bf841daaaaf53293d00eb612b58e853c02fb791c45ffc33a4a106f4fee96f",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Hypertrophic-cardiomyopathy-with-midventricular-obstruction-and-apical-aneurysm-formation-in-a-1476-7120-7-26-S2.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic Cardiovascular Ultrasound open-access CMR cine showing marked mid-ventricular hypertrophy with systolic mid-cavity obliteration and discrete dyskinetic LV apical aneurysm.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Mid-ventricular obstructive HCM with apical aneurysm",
+        "Apical HCM without aneurysm",
+        "Post-LAD myocardial infarction apical aneurysm"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "esc-2023-cardiomyopathies",
+        "scmr-2020-standardized-protocols"
+      ],
+      "studyReferenceIds": [
+        "study-chan-2014-hcm-lge"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Hypertrophic cardiomyopathy with midventricular obstruction and apical aneurysm formation in a young patient (Cardiovasc Ultrasound 2009)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hypertrophic-cardiomyopathy-with-midventricular-obstruction-and-apical-aneurysm-formation-in-a-1476-7120-7-26-S2.ogv",
+        "sourceTitle": "File:Hypertrophic-cardiomyopathy-with-midventricular-obstruction-and-apical-aneurysm-formation-in-a-1476-7120-7-26-S2.ogv",
+        "doi": "10.1186/1476-7120-7-26",
+        "authorAttribution": "Efthimiadis G, Pliakos C, Pagourelias E, Parcharidou D, Spanos G, Paraskevaidis S, Styliadis I, Parcharidis G",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Hypertrophic cardiomyopathy with midventricular obstruction and apical aneurysm formation in a young patient (Cardiovasc Ultrasound 2009) — Efthimiadis G, Pliakos C, Pagourelias E, Parcharidou D, Spanos G, Paraskevaidis S, Styliadis I, Parcharidis G (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Hypertrophic-cardiomyopathy-with-midventricular-obstruction-and-apical-aneurysm-formation-in-a-1476-7120-7-26-S2.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic Cardiovascular Ultrasound open-access CMR cine showing marked mid-ventricular hypertrophy with systolic mid-cavity obliteration and discrete dyskinetic LV apical aneurysm.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_008",
+      "caseCode": "CMR-CASE-008",
+      "diagnosticTitle": "Hypertrophic Phenocopy (Danon Disease) — Paired Same-Patient Cine & First-Pass Perfusion",
+      "learnerSafeTitle": "CMR Case 008 — Multi-Sequence Same-Patient Study (Cine & Perfusion)",
+      "category": "Hypertrophic cardiomyopathy",
+      "difficulty": "Specialist / Board Examination",
+      "sequencesIncluded": [
+        "bSSFP_CINE",
+        "FIRST_PASS_PERFUSION"
+      ],
+      "planesIncluded": [
+        "4CH_LAX",
+        "SAX_MID"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 22-year-old male with severe concentric LV hypertrophy, pre-excitation on ECG, and skeletal myopathy undergoes multi-sequence CMR. Compare ventricular cine mechanics with dynamic first-pass myocardial perfusion.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_008a",
+          "opaqueFilename": "cmr_asset_008a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — bSSFP Cine (Same Patient)",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Four-chamber long-axis cine",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 20,
+          "frameTimingMs": 40,
+          "durationSec": 0.8,
+          "fps": 25,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 614,
+          "originalHeight": 576,
+          "convertedWidth": 576,
+          "convertedHeight": 576,
+          "originalFileSizeBytes": 502231,
+          "fileSizeBytes": 147509,
+          "sourceChecksumSha256": "15cd3d3291e4ef801de270e16a170d701ca13192361d86334e8406fa5cda6b42",
+          "checksumSha256": "bdf362c97f69710737e6fddf33531e4186ac2fd9a82bb7f017801688821502fe",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        },
+        {
+          "assetId": "cmr_asset_008b",
+          "opaqueFilename": "cmr_asset_008b.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition B — First-Pass Perfusion (Same Patient)",
+          "sequenceCode": "FIRST_PASS_PERFUSION",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Mid-ventricular short-axis dynamic perfusion",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 35,
+          "frameTimingMs": 40,
+          "durationSec": 1.4,
+          "fps": 25,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 614,
+          "originalHeight": 576,
+          "convertedWidth": 576,
+          "convertedHeight": 576,
+          "originalFileSizeBytes": 588429,
+          "fileSizeBytes": 223380,
+          "sourceChecksumSha256": "f6b897ae2a2f1c7c92171f24458e18a31977185866ab1c88b7a39a92ebc7e3af",
+          "checksumSha256": "cd638c4dbf7fa7882a3f0a80eea92d53f8737ed282ca1da8da99e3652c3c28f4",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Cardiovascular-magnetic-resonance-findings-in-a-case-of-Danon-disease-1532-429X-11-12-S1.ogv | File:Cardiovascular-magnetic-resonance-findings-in-a-case-of-Danon-disease-1532-429X-11-12-S2.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": true,
+      "sourceFindings": "Authentic JCMR case report (1532-429X-11-12) providing paired same-patient bSSFP cine (S1) and first-pass myocardial perfusion (S2) in Danon disease (LAMP2 hypertrophic phenocopy).",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Danon disease (LAMP2 storage phenocopy)",
+        "Sarcomeric hypertrophic cardiomyopathy",
+        "Anderson–Fabry cardiomyopathy"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "esc-2023-cardiomyopathies",
+        "scmr-2020-standardized-protocols"
+      ],
+      "studyReferenceIds": [
+        "study-chan-2014-hcm-lge"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Cardiovascular magnetic resonance findings in a case of Danon disease (JCMR 2009)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiovascular-magnetic-resonance-findings-in-a-case-of-Danon-disease-1532-429X-11-12-S1.ogv",
+        "sourceTitle": "File:Cardiovascular-magnetic-resonance-findings-in-a-case-of-Danon-disease-1532-429X-11-12-S1.ogv",
+        "doi": "10.1186/1532-429X-11-12",
+        "authorAttribution": "Piotrowska-Kownacka D, Kownacki L, Kuch M, Walczak E, Kosieradzka A, Fidzianska A, Krolicki L",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Cardiovascular magnetic resonance findings in a case of Danon disease (JCMR 2009) — Piotrowska-Kownacka D, Kownacki L, Kuch M, Walczak E, Kosieradzka A, Fidzianska A, Krolicki L (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Cardiovascular-magnetic-resonance-findings-in-a-case-of-Danon-disease-1532-429X-11-12-S1.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR case report (1532-429X-11-12) providing paired same-patient bSSFP cine (S1) and first-pass myocardial perfusion (S2) in Danon disease (LAMP2 hypertrophic phenocopy).",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Confirmed single-patient multi-sequence case report (JCMR 2009;11:12): S1 cine and S2 first-pass perfusion.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_009",
+      "caseCode": "CMR-CASE-009",
+      "diagnosticTitle": "Dilated Cardiomyopathy with Mechanical Dyssynchrony — 4CH bSSFP Cine",
+      "learnerSafeTitle": "CMR Case 009 — Four-Chamber Ventricular Remodelling Cine",
+      "category": "Dilated cardiomyopathy",
+      "difficulty": "Advanced",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "4CH_LAX"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 64-year-old patient with symptomatic HFrEF and left bundle branch block (QRS 156 ms) undergoes pre-CRT cardiac MRI. Assess LV cavity dilation, global systolic performance, and septal motion.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_009a",
+          "opaqueFilename": "cmr_asset_009a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Four-Chamber bSSFP Cine",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Four-chamber long-axis plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 45,
+          "frameTimingMs": 33.3,
+          "durationSec": 1.5,
+          "fps": 30,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 352,
+          "originalHeight": 288,
+          "convertedWidth": 352,
+          "convertedHeight": 288,
+          "originalFileSizeBytes": 44837,
+          "fileSizeBytes": 38270,
+          "sourceChecksumSha256": "096e6bddc8409335af733981c7451143e13631819b0f02ba99bfb0411cd03465",
+          "checksumSha256": "b28652ad5ae0d3d2488c075d50fd36d12f33082eb4e2150dddcea982495d0ad8",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Cardiac-resynchronization-therapy-guided-by-cardiovascular-magnetic-resonance-1532-429X-12-64-S1.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic JCMR open-access 4CH cine loop demonstrating severely dilated, hypokinetic left ventricle with mechanical dyssynchrony in a patient evaluated for cardiac resynchronisation therapy.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Non-ischaemic dilated cardiomyopathy with LBBB dyssynchrony",
+        "Ischaemic cardiomyopathy",
+        "Tachycardia-induced cardiomyopathy"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "esc-2023-cardiomyopathies",
+        "esc-2021-hf",
+        "scmr-2020-standardized-postprocessing"
+      ],
+      "studyReferenceIds": [
+        "study-gulati-2013-dcm-lge"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Cardiac resynchronization therapy guided by cardiovascular magnetic resonance (JCMR 2010)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiac-resynchronization-therapy-guided-by-cardiovascular-magnetic-resonance-1532-429X-12-64-S1.ogv",
+        "sourceTitle": "File:Cardiac-resynchronization-therapy-guided-by-cardiovascular-magnetic-resonance-1532-429X-12-64-S1.ogv",
+        "doi": "10.1186/1532-429X-12-64",
+        "authorAttribution": "Leyva F",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Cardiac resynchronization therapy guided by cardiovascular magnetic resonance (JCMR 2010) — Leyva F (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Cardiac-resynchronization-therapy-guided-by-cardiovascular-magnetic-resonance-1532-429X-12-64-S1.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "examinationEligibility": "exam_eligible_after_specialist_approval",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR open-access 4CH cine loop demonstrating severely dilated, hypokinetic left ventricle with mechanical dyssynchrony in a patient evaluated for cardiac resynchronisation therapy.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_010",
+      "caseCode": "CMR-CASE-010",
+      "diagnosticTitle": "Dilated Cardiomyopathy — Static Four-Chamber Structural CMR",
+      "learnerSafeTitle": "CMR Case 010 — Static Four-Chamber Structural Image",
+      "category": "Dilated cardiomyopathy",
+      "difficulty": "Foundation",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "4CH_LAX"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 52-year-old patient with progressive exertional breathlessness undergoes CMR. Inspect this single-frame four-chamber view for chamber geometry and wall thickness (qualitative assessment only).",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_010a",
+          "opaqueFilename": "cmr_asset_010a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Static 4CH Frame",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Four-chamber long-axis static frame",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": false,
+          "frameCount": null,
+          "frameTimingMs": null,
+          "durationSec": null,
+          "fps": null,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": null,
+          "originalWidth": 866,
+          "originalHeight": 406,
+          "convertedWidth": 866,
+          "convertedHeight": 406,
+          "originalFileSizeBytes": 31028,
+          "fileSizeBytes": 31028,
+          "sourceChecksumSha256": "31a14420266984ccf44c0f5559b70383be13711802b2a8c76e88374af2c99a02",
+          "checksumSha256": "31a14420266984ccf44c0f5559b70383be13711802b2a8c76e88374af2c99a02",
+          "conversionNotes": "Preserved original open-access image/jpeg clinical CMR image byte-for-byte without modification.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Cardiomr dcm.jpg",
+      "fieldStrengthTesla": null,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic CC0 clinical cardiac MRI image showing marked spherical left ventricular cavity enlargement characteristic of dilated cardiomyopathy.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Dilated cardiomyopathy",
+        "Ischaemic cardiomyopathy",
+        "Chronic severe aortic/mitral regurgitation"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "esc-2023-cardiomyopathies",
+        "scmr-2020-cmr-reference-ranges"
+      ],
+      "studyReferenceIds": [
+        "study-gulati-2013-dcm-lge"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons Open-Licensed Clinical CMR",
+        "publicationTitle": "Wikimedia Commons Clinical Cardiac MRI Teaching Archive (CC0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiomr_dcm.jpg",
+        "sourceTitle": "File:Cardiomr dcm.jpg",
+        "doi": null,
+        "authorAttribution": "MBq",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "attributionText": "Wikimedia Commons Clinical Cardiac MRI Teaching Archive (CC0) — MBq (CC0; https://commons.wikimedia.org/wiki/File:Cardiomr_dcm.jpg)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic CC0 clinical cardiac MRI image showing marked spherical left ventricular cavity enlargement characteristic of dilated cardiomyopathy.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical static frame.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_011",
+      "caseCode": "CMR-CASE-011",
+      "diagnosticTitle": "Cardiac Amyloidosis — Late Gadolinium Enhancement Tissue Characterisation",
+      "learnerSafeTitle": "CMR Case 011 — Late Gadolinium Enhancement Static Study",
+      "category": "Cardiac amyloidosis",
+      "difficulty": "Specialist / Board Examination",
+      "sequencesIncluded": [
+        "LGE_PSIR"
+      ],
+      "planesIncluded": [
+        "4CH_LAX"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 72-year-old patient with HFpEF, carpal tunnel history, and concentric LV wall thickening undergoes LGE CMR. Assess myocardial enhancement pattern, blood-pool brightness, and nulling behaviour.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_011a",
+          "opaqueFilename": "cmr_asset_011a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Acquisition A — LGE Image",
+          "sequenceCode": "LGE_PSIR",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "LGE diagnostic plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": false,
+          "frameCount": null,
+          "frameTimingMs": null,
+          "durationSec": null,
+          "fps": null,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": null,
+          "originalWidth": 1200,
+          "originalHeight": 1077,
+          "convertedWidth": 1200,
+          "convertedHeight": 1077,
+          "originalFileSizeBytes": 1054082,
+          "fileSizeBytes": 1054082,
+          "sourceChecksumSha256": "c25cd4f67fbb1f215dfa59d92b507edf7f619cd709205938f06a78029b59a75e",
+          "checksumSha256": "c25cd4f67fbb1f215dfa59d92b507edf7f619cd709205938f06a78029b59a75e",
+          "conversionNotes": "Preserved original open-access image/png clinical CMR image byte-for-byte without modification.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Amyloid deposition diagnosis 01.png",
+      "fieldStrengthTesla": null,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic CC BY 4.0 open-access cardiac amyloidosis LGE figure demonstrating characteristic diffuse subendocardial/transmural enhancement with dark blood pool.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Cardiac amyloidosis (AL vs ATTR — requires haematologic & nuclear workup)",
+        "Diffuse subendocardial ischaemia",
+        "Endomyocardial fibrosis"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "asnc-scmr-2019-amyloidosis-imaging",
+        "scmr-eacvi-2017-mapping-consensus"
+      ],
+      "studyReferenceIds": [
+        "study-eurocmr-registry"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons Open-Licensed Clinical CMR",
+        "publicationTitle": "Open-Access Cardiac Amyloidosis LGE Diagnostic Image (Wikimedia Commons, CC BY 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amyloid_deposition_diagnosis_01.png",
+        "sourceTitle": "File:Amyloid deposition diagnosis 01.png",
+        "doi": null,
+        "authorAttribution": "Thomas A Treibel, Marianna Fontana, Janet A Gilbertson, Karen A Boniface, Steven K White, Amna Abdel-Gadir, Stefania Rosmini, David F Hutt, Carol J Whelan, Julian D Gillmore, Ashutosh Wechalekar, Martin P Hayward, Michael A Ashworth, Philip N Hawkins & James C Moon",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionText": "Open-Access Cardiac Amyloidosis LGE Diagnostic Image (Wikimedia Commons, CC BY 4.0) — Thomas A Treibel, Marianna Fontana, Janet A Gilbertson, Karen A Boniface, Steven K White, Amna Abdel-Gadir, Stefania Rosmini, David F Hutt, Carol J Whelan, Julian D Gillmore, Ashutosh Wechalekar, Martin P Hayward, Michael A Ashworth, Philip N Hawkins & James C Moon (CC BY 4.0; https://commons.wikimedia.org/wiki/File:Amyloid_deposition_diagnosis_01.png)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic CC BY 4.0 open-access cardiac amyloidosis LGE figure demonstrating characteristic diffuse subendocardial/transmural enhancement with dark blood pool.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical static LGE image.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_012",
+      "caseCode": "CMR-CASE-012",
+      "diagnosticTitle": "Cardiac Sarcoidosis with MR-Conditional Pacemaker — Device Artefact & Cine Imaging",
+      "learnerSafeTitle": "CMR Case 012 — CIED-In-Situ Cine Acquisition & Artefact Study",
+      "category": "Cardiac sarcoidosis and infiltrative disease",
+      "difficulty": "Specialist / Board Examination",
+      "sequencesIncluded": [
+        "SPOILED_GRE"
+      ],
+      "planesIncluded": [
+        "4CH_LAX"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 49-year-old patient with complete heart block and an MR-conditional dual-chamber pacemaker undergoes 1.5T CMR under supervised CIED safety protocol. Identify lead-related susceptibility artefact and ventricular function.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_012a",
+          "opaqueFilename": "cmr_asset_012a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — CIED-Protocol Cine",
+          "sequenceCode": "SPOILED_GRE",
+          "imagingPlane": "4CH_LAX",
+          "anatomicalSlicePosition": "Four-chamber long-axis plane (CIED protocol)",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 25,
+          "frameTimingMs": 100,
+          "durationSec": 2.5,
+          "fps": 10,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 476,
+          "originalHeight": 364,
+          "convertedWidth": 476,
+          "convertedHeight": 364,
+          "originalFileSizeBytes": 617105,
+          "fileSizeBytes": 302579,
+          "sourceChecksumSha256": "a0f43407789612dfdce2d643f02ba3cd91bc51562f8e3f79660e2e2dd75c702e",
+          "checksumSha256": "8e7e979096e88c0a6b597164c698075ae7b7da6ba474801bfbcb8fbc30f52ebf",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Cardiovascular-magnetic-resonance-in-cardiac-sarcoidosis-with-MR-conditional-pacemaker-in-situ-1532-429X-13-26-S1.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic JCMR case report (1532-429X-13-26) illustrating diagnostic CMR cine imaging in cardiac sarcoidosis with an MR-conditional pacemaker in situ.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Cardiac sarcoidosis with CIED",
+        "Giant-cell myocarditis",
+        "LMNA cardiomyopathy with conduction block"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "hrs-2017-cied-mri-consensus",
+        "esc-2023-cardiomyopathies"
+      ],
+      "studyReferenceIds": [
+        "study-eurocmr-registry"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Cardiovascular magnetic resonance in cardiac sarcoidosis with MR conditional pacemaker in situ (JCMR 2011)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiovascular-magnetic-resonance-in-cardiac-sarcoidosis-with-MR-conditional-pacemaker-in-situ-1532-429X-13-26-S1.ogv",
+        "sourceTitle": "File:Cardiovascular-magnetic-resonance-in-cardiac-sarcoidosis-with-MR-conditional-pacemaker-in-situ-1532-429X-13-26-S1.ogv",
+        "doi": "10.1186/1532-429X-13-26",
+        "authorAttribution": "Quarta G, Holdright D, Plant G, Harkness A, Hausenloy D, Hyare H, Moon J",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Cardiovascular magnetic resonance in cardiac sarcoidosis with MR conditional pacemaker in situ (JCMR 2011) — Quarta G, Holdright D, Plant G, Harkness A, Hausenloy D, Hyare H, Moon J (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Cardiovascular-magnetic-resonance-in-cardiac-sarcoidosis-with-MR-conditional-pacemaker-in-situ-1532-429X-13-26-S1.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR case report (1532-429X-13-26) illustrating diagnostic CMR cine imaging in cardiac sarcoidosis with an MR-conditional pacemaker in situ.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical acquisition.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_013",
+      "caseCode": "CMR-CASE-013",
+      "diagnosticTitle": "Arrhythmogenic Right Ventricular Cardiomyopathy (ARVC/ACM) — Static Structural CMR",
+      "learnerSafeTitle": "CMR Case 013 — Right Ventricular Structural Static Image",
+      "category": "Arrhythmogenic cardiomyopathy",
+      "difficulty": "Advanced",
+      "sequencesIncluded": [
+        "BLACK_BLOOD_T1"
+      ],
+      "planesIncluded": [
+        "RV_FOCUSED"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 36-year-old patient with LBBB-morphology ventricular tachycardia and V1–V3 T-wave inversion undergoes CMR. Inspect right ventricular cavity size, free wall contour, and wall thinning (cine required for full regional dyskinesia scoring).",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_013a",
+          "opaqueFilename": "cmr_asset_013a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Acquisition A — Static RV Structural Image",
+          "sequenceCode": "BLACK_BLOOD_T1",
+          "imagingPlane": "RV_FOCUSED",
+          "anatomicalSlicePosition": "Transaxial / RV structural plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": false,
+          "frameCount": null,
+          "frameTimingMs": null,
+          "durationSec": null,
+          "fps": null,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": null,
+          "originalWidth": 630,
+          "originalHeight": 438,
+          "convertedWidth": 630,
+          "convertedHeight": 438,
+          "originalFileSizeBytes": 38445,
+          "fileSizeBytes": 38445,
+          "sourceChecksumSha256": "c2d2a960dc587427270f3c8cd45af4eb3a61325355cbd124bb3e08d635f660e1",
+          "checksumSha256": "c2d2a960dc587427270f3c8cd45af4eb3a61325355cbd124bb3e08d635f660e1",
+          "conversionNotes": "Preserved original open-access image/jpeg clinical CMR image byte-for-byte without modification.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Arvd MRI.jpg",
+      "fieldStrengthTesla": null,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic CC BY 2.0 clinical cardiac MRI image illustrating marked right ventricular dilation and free-wall remodelling in arrhythmogenic right ventricular cardiomyopathy.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Arrhythmogenic right ventricular cardiomyopathy (ARVC/ACM)",
+        "Cardiac sarcoidosis with RV predominance",
+        "Congenital L-to-R shunt (ASD) with RV volume overload"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "esc-2023-cardiomyopathies",
+        "scmr-2020-cmr-reference-ranges"
+      ],
+      "studyReferenceIds": [
+        "study-eurocmr-registry"
+      ],
+      "provenance": {
+        "datasetName": "Wikimedia Commons Open-Licensed Clinical CMR",
+        "publicationTitle": "Open-Access Clinical ARVC Cardiac MRI Image (Wikimedia Commons, CC BY 2.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arvd_MRI.jpg",
+        "sourceTitle": "File:Arvd MRI.jpg",
+        "doi": null,
+        "authorAttribution": "Thiene et al",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Open-Access Clinical ARVC Cardiac MRI Image (Wikimedia Commons, CC BY 2.0) — Thiene et al (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Arvd_MRI.jpg)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic CC BY 2.0 clinical cardiac MRI image illustrating marked right ventricular dilation and free-wall remodelling in arrhythmogenic right ventricular cardiomyopathy.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical static image.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_014",
+      "caseCode": "CMR-CASE-014",
+      "diagnosticTitle": "Pericardial Disease — Ventricular Interdependence & Pericardial Cine",
+      "learnerSafeTitle": "CMR Case 014 — Pericardial & Septal Dynamics Cine Acquisition",
+      "category": "Pericardial, valvular, congenital and structural disease",
+      "difficulty": "Advanced",
+      "sequencesIncluded": [
+        "bSSFP_CINE"
+      ],
+      "planesIncluded": [
+        "SAX_MID"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 57-year-old patient with refractory peripheral oedema, elevated JVP with Kussmaul sign, and preserved LVEF undergoes CMR. Evaluate pericardial thickness, effusion, and early diastolic interventricular septal motion.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_014a",
+          "opaqueFilename": "cmr_asset_014a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Pericardial & Septal Motion Cine",
+          "sequenceCode": "bSSFP_CINE",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Mid-ventricular short-axis plane",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 191,
+          "frameTimingMs": 33.3,
+          "durationSec": 6.37,
+          "fps": 30,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 352,
+          "originalHeight": 240,
+          "convertedWidth": 352,
+          "convertedHeight": 240,
+          "originalFileSizeBytes": 867928,
+          "fileSizeBytes": 242149,
+          "sourceChecksumSha256": "5d2e1dd1d0d834ad48cfe849621201394ca8ae6c7f5c6e84f03f08c073d76221",
+          "checksumSha256": "66afad2fb53dd4a8d177ca46c68f69fbb1886edd2663007edfc518c79bbff30f",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Cardiovascular-magnetic-resonance-in-pericardial-diseases-1532-429X-11-14-S4.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": false,
+      "sourceFindings": "Authentic JCMR review article cine loop (1532-429X-11-14-S4) illustrating pericardial pathology and abnormal septal bounce / ventricular interdependence.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Constrictive pericarditis",
+        "Effusive-constrictive pericarditis",
+        "Restrictive cardiomyopathy"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scmr-2020-standardized-protocols"
+      ],
+      "studyReferenceIds": [
+        "study-eurocmr-registry"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Cardiovascular magnetic resonance in pericardial diseases (JCMR 2009)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiovascular-magnetic-resonance-in-pericardial-diseases-1532-429X-11-14-S4.ogv",
+        "sourceTitle": "File:Cardiovascular-magnetic-resonance-in-pericardial-diseases-1532-429X-11-14-S4.ogv",
+        "doi": "10.1186/1532-429X-11-14",
+        "authorAttribution": "Bogaert J, Francone M",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Cardiovascular magnetic resonance in pericardial diseases (JCMR 2009) — Bogaert J, Francone M (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Cardiovascular-magnetic-resonance-in-pericardial-diseases-1532-429X-11-14-S4.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "examinationEligibility": "teaching_only_attribution_reveals_diagnosis",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR review article cine loop (1532-429X-11-14-S4) illustrating pericardial pathology and abnormal septal bounce / ventricular interdependence.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Single clinical cine acquisition selected from JCMR pericardial disease review (not paired with separate review-article patients).",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    },
+    {
+      "id": "cardio_cmr_case_015",
+      "caseCode": "CMR-CASE-015",
+      "diagnosticTitle": "First-Pass Myocardial Perfusion CMR — Paired Same-Patient Dynamic Acquisition",
+      "learnerSafeTitle": "CMR Case 015 — Paired Dynamic First-Pass Myocardial Perfusion Study",
+      "category": "Ischaemic scar and myocardial infarction",
+      "difficulty": "Specialist / Board Examination",
+      "sequencesIncluded": [
+        "FIRST_PASS_PERFUSION"
+      ],
+      "planesIncluded": [
+        "SAX_MID"
+      ],
+      "clinicalContext": "Constructed teaching vignette: A 63-year-old patient with exertional angina undergoes dynamic first-pass myocardial perfusion CMR. Trace contrast transit from RV to LV cavity and myocardium across paired acquisitions, distinguishing true subendocardial hypoperfusion from dark-rim artefact.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE CMR IMAGING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "cmr_asset_015a",
+          "opaqueFilename": "cmr_asset_015a.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition A — Dynamic Perfusion Series 1 (Same Patient)",
+          "sequenceCode": "FIRST_PASS_PERFUSION",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Short-axis multi-slice first-pass perfusion",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 23,
+          "frameTimingMs": 100,
+          "durationSec": 2.3,
+          "fps": 10,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 312,
+          "originalHeight": 346,
+          "convertedWidth": 312,
+          "convertedHeight": 346,
+          "originalFileSizeBytes": 164929,
+          "fileSizeBytes": 100601,
+          "sourceChecksumSha256": "6b360e9747706b885d48aaed4effe895271a51b479903c36e78cbe12a8a050d5",
+          "checksumSha256": "d39ffb421399c65faab126a12ddad304233c16ddc2a0d0c8d5d74afb326fba7e",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        },
+        {
+          "assetId": "cmr_asset_015b",
+          "opaqueFilename": "cmr_asset_015b.mp4",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "video",
+          "mimeType": "video/mp4",
+          "viewLabel": "Acquisition B — Dynamic Perfusion Series 2 (Same Patient)",
+          "sequenceCode": "FIRST_PASS_PERFUSION",
+          "imagingPlane": "SAX_MID",
+          "anatomicalSlicePosition": "Short-axis comparative first-pass perfusion",
+          "sliceIndex": null,
+          "sliceThicknessMm": null,
+          "interSliceSpacingMm": null,
+          "isCardiacCycleCine": true,
+          "frameCount": 27,
+          "frameTimingMs": 100,
+          "durationSec": 2.7,
+          "fps": 10,
+          "timingSyncVerified": false,
+          "fieldStrengthTesla": 1.5,
+          "originalWidth": 452,
+          "originalHeight": 462,
+          "convertedWidth": 452,
+          "convertedHeight": 462,
+          "originalFileSizeBytes": 328387,
+          "fileSizeBytes": 208198,
+          "sourceChecksumSha256": "d82bfb91c5618315d0c9f98e049e9a9121b0f8db5a372ae5020dd23d380870b6",
+          "checksumSha256": "063f9987cd9dd948de12894cbb508b5c49791c61bdcec497e0b14534ebfc6b30",
+          "conversionNotes": "Transcoded from open-access .OGV to browser-compatible H.264/yuv420p MP4 (+faststart, audio stripped). Source aspect ratio preserved without cropping.",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "spatialCalibrationVerified": false,
+          "temporalCalibrationVerified": false,
+          "mmPerPixelX": null,
+          "mmPerPixelY": null,
+          "vencCmPerSec": null,
+          "numericalMappingVerified": false,
+          "calibrationNotes": "Source open-access video/image publication does not provide DICOM pixel spacing, slice spacing, VENC, or raw quantitative T1/T2/T2* map matrices. Qualitative visual interpretation only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "originalRecordId": "File:Perfusion-cardiovascular-magnetic-resonance-Comparison-of-an-advanced-high-resolution-and-a-1532-429X-14-34-S1.ogv | File:Perfusion-cardiovascular-magnetic-resonance-Comparison-of-an-advanced-high-resolution-and-a-1532-429X-14-34-S2.ogv",
+      "fieldStrengthTesla": 1.5,
+      "volumetryReady": false,
+      "mappingReady": false,
+      "flowMeasurementReady": false,
+      "samePatientMultiSequenceConfirmed": true,
+      "sourceFindings": "Authentic JCMR open-access paired first-pass myocardial perfusion acquisitions (1532-429X-14-34-S1 & S2) comparing dynamic myocardial contrast arrival in the same patient.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imageQuality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "imagingPlanes": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "availableSequences": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvWallThickness": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "regionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lvMass": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSize": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvSystolicFunction": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rvRegionalWallMotion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "leftAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "rightAtrialAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "nativeT1": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2Assessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "t2StarAssessment": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "ecv": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgePresence": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeDistribution": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "lgeTransmurality": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "scarBurden": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "myocardialOedema": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "perfusion": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "valvularFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "pericardialFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "greatVessels": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "otherStructuralFindings": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "overallClinicalInterpretation": {
+          "status": "Not assessed",
+          "notes": ""
+        },
+        "differentialDiagnosesAndFurtherInvestigations": {
+          "status": "Not assessed",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Inducible subendocardial myocardial ischaemia",
+        "Subendocardial dark-rim artefact (Gibbs ringing)",
+        "Microvascular dysfunction"
+      ],
+      "referenceMeasurements": [],
+      "referenceContours": [],
+      "annotations": [],
+      "linkedQuestionIds": [],
+      "guidelineReferenceIds": [
+        "scmr-2020-standardized-protocols",
+        "esc-2024-ccs"
+      ],
+      "studyReferenceIds": [
+        "study-ce-marc",
+        "study-ce-marc-2",
+        "study-mr-inform"
+      ],
+      "provenance": {
+        "datasetName": "BioMed Central / JCMR Open-Access Clinical CMR",
+        "publicationTitle": "Perfusion cardiovascular magnetic resonance: Comparison of an advanced, high-resolution and a standard sequence (JCMR 2012)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perfusion-cardiovascular-magnetic-resonance-Comparison-of-an-advanced-high-resolution-and-a-1532-429X-14-34-S1.ogv",
+        "sourceTitle": "File:Perfusion-cardiovascular-magnetic-resonance-Comparison-of-an-advanced-high-resolution-and-a-1532-429X-14-34-S1.ogv",
+        "doi": "10.1186/1532-429X-14-34",
+        "authorAttribution": "Morton G, Ishida M, Schuster A, Hussain S, Schaeffter T, Chiribiri A, Nagel E",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionText": "Perfusion cardiovascular magnetic resonance: Comparison of an advanced, high-resolution and a standard sequence (JCMR 2012) — Morton G, Ishida M, Schuster A, Hussain S, Schaeffter T, Chiribiri A, Nagel E (CC BY 2.0; https://commons.wikimedia.org/wiki/File:Perfusion-cardiovascular-magnetic-resonance-Comparison-of-an-advanced-high-resolution-and-a-1532-429X-14-34-S1.ogv)",
+        "educationalUsePermitted": true,
+        "redistributionPermitted": true,
+        "modificationPermitted": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "examinationEligibility": "exam_eligible_after_specialist_approval",
+        "deIdentificationVerified": true,
+        "deIdentificationNotes": "Published de-identified open-access peer-reviewed/Wikimedia clinical CMR media; no patient names, MRNs, or DOB headers retained. Requires consultant CMR specialist visual sign-off prior to publication.",
+        "sourceConfirmedFindings": "Authentic JCMR open-access paired first-pass myocardial perfusion acquisitions (1532-429X-14-34-S1 & S2) comparing dynamic myocardial contrast arrival in the same patient.",
+        "samePatientConfirmed": true,
+        "samePatientNotes": "Confirmed same-patient comparison (JCMR 2012;14:34): S1 and S2 compare high-resolution vs standard first-pass myocardial perfusion in the same patient.",
+        "spatialRegistrationVerified": false,
+        "importedAtIso": "2026-12-01T14:17:48.234Z"
+      },
+      "technicalValidationPassed": true,
+      "specialistChecklist": {
+        "deIdentificationConfirmed": false,
+        "licenceAndAttributionConfirmed": false,
+        "samePatientAndSequenceVerified": false,
+        "planeAndSliceOrderVerified": false,
+        "calibrationStatusConfirmed": false,
+        "specialistInterpretationVerified": false
+      },
+      "suitableForExamination": false,
+      "workflowStatus": "Draft",
+      "published": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-01T14:17:48.234Z",
+          "actor": "system-cmr-pilot-ingest",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Phase 5B open-licensed clinical CMR pilot ingested and technically validated. Held strictly unpublished pending consultant CMR specialist review."
+        }
+      ],
+      "createdBy": "system-cmr-pilot-ingest",
+      "createdAtIso": "2026-12-01T14:17:48.234Z",
+      "updatedAtIso": "2026-12-01T14:17:48.234Z"
+    }
+  ]
+}

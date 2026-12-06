@@ -1,0 +1,1833 @@
+{
+  "schemaVersion": "1.0.0-phase5d",
+  "generatedAtIso": "2026-12-02T10:59:19.550Z",
+  "totalCases": 7,
+  "totalAssets": 9,
+  "numericalRecordingsCount": 0,
+  "staticImagesCount": 9,
+  "videosCount": 0,
+  "totalStorageBytes": 2433409,
+  "pressureCalibratedCasesCount": 0,
+  "timeCalibratedCasesCount": 0,
+  "simultaneousMultichannelCasesCount": 6,
+  "ecgLinkedCasesCount": 5,
+  "respiratoryLinkedCasesCount": 0,
+  "quantitativeMeasurementReadyCasesCount": 0,
+  "cases": [
+    {
+      "id": "cardio_haemo_case_001",
+      "caseCode": "HAEMO-CASE-001",
+      "diagnosticTitle": "Severe Valvular Aortic Stenosis Pre-TAVR and Dynamic Brockenbrough–Braunwald–Morrow Sign Post-TAVR",
+      "learnerSafeTitle": "Left Heart Catheterisation Case 001 — Simultaneous LV and Aortic Tracings",
+      "category": "Valvular or dynamic outflow obstruction",
+      "difficulty": "Specialist / Board Examination",
+      "clinicalContext": "An older adult undergoing transcatheter aortic valve replacement (TAVR) for symptomatic aortic outflow obstruction undergoes simultaneous invasive left ventricular and aortic pressure recording before and immediately after valve deployment.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE HAEMODYNAMIC RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "haemo_asset_001a",
+          "opaqueFilename": "haemo_asset_001a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Recording A — Simultaneous LV and Aortic Tracing (Pre-Intervention)",
+          "pressureChannels": [
+            "LV",
+            "AO"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": true,
+          "simultaneousAcquisition": true,
+          "originalWidth": 1770,
+          "originalHeight": 1182,
+          "fileSizeBytes": 284343,
+          "originalFileSizeBytes": 284343,
+          "sourceChecksumSha256": "1b510e40372a225f3246ab840d6ed7a6c91f153ce57096998862117ef7fc4e14",
+          "checksumSha256": "1b510e40372a225f3246ab840d6ed7a6c91f153ce57096998862117ef7fc4e14",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published catheterisation monitor image; pixel-to-mmHg and pixel-to-ms axes are not programmatically calibrated. Qualitative waveform morphology inspection only."
+        },
+        {
+          "assetId": "haemo_asset_001b",
+          "opaqueFilename": "haemo_asset_001b.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Recording B — Simultaneous LV and Aortic Tracing (Post-Intervention)",
+          "pressureChannels": [
+            "LV",
+            "AO"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": true,
+          "simultaneousAcquisition": true,
+          "originalWidth": 1770,
+          "originalHeight": 1174,
+          "fileSizeBytes": 187935,
+          "originalFileSizeBytes": 187935,
+          "sourceChecksumSha256": "041568da0812048262c9ba876fad0f3fd569c0e059a2c1e1c324788017acc4a7",
+          "checksumSha256": "041568da0812048262c9ba876fad0f3fd569c0e059a2c1e1c324788017acc4a7",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published catheterisation monitor image from the same patient; uncalibrated for direct digital mmHg/ms cursor readout."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "quantitativeMeasurementReady": false,
+      "pressureCalibrated": false,
+      "timeCalibrated": false,
+      "simultaneousMultichannel": true,
+      "ecgLinked": true,
+      "respiratoryLinked": false,
+      "sourceFindings": "Pre-TAVR simultaneous LV–Ao tracing demonstrates severe fixed transvalvular systolic pressure gradient; post-TAVR tracing demonstrates dynamic LVOT obstruction with a post-extrasystolic Brockenbrough–Braunwald–Morrow sign (~25 mmHg peak-to-peak gradient).",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "patientPosition": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratorySupport": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "heartRateAndRhythm": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "systemicArterialPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "transducerZeroing": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "measurementQuality": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanRap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "raWaveformMorphology": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvEndDiastolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pasp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "padp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mpap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanPawp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "wedgeWaveformValidity": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvedp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "aorticPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutputMethod": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutput": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacIndex": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "strokeVolume": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mixedVenousO2Sat": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pvr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "svr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "tpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "dpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "qpQs": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "valvularGradients": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratoryVentricularInteraction": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pulmonaryHaemodynamicClassification": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "congestionAndPerfusionProfile": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "overallHaemodynamicInterpretation": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "clinicalImplicationsAndAdditionalAssessment": {
+          "status": "Not measured",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Fixed severe valvular aortic stenosis",
+        "Dynamic left ventricular outflow tract obstruction (suicide left ventricle post-TAVR)",
+        "Subvalvular discrete aortic membrane"
+      ],
+      "guidelineReferenceIds": [
+        "esc-eacts-2021-vhd",
+        "acc-aha-2020-vhd"
+      ],
+      "studyReferenceIds": [],
+      "annotations": [],
+      "provenance": {
+        "originalSource": "The Egyptian Heart Journal (PMC12127254)",
+        "sourceUrl": "https://doi.org/10.1186/s43044-025-00650-2",
+        "authorAttribution": "Vashistha et al., The Egyptian Heart Journal (2025)",
+        "publicationTitle": "Dynamic left ventricular outflow tract obstruction unmasked after transcatheter aortic valve replacement (PMC12127254)",
+        "doi": "10.1186/s43044-025-00650-2",
+        "exactLicence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributionPermission": true,
+        "modificationPermission": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "deIdentificationStatus": "Verified De-Identified",
+        "samePatientLinkage": true,
+        "simultaneousAcquisitionStatus": "confirmed_simultaneous",
+        "technicalValidationStatus": "Passed",
+        "specialistValidationStatus": "Pending Specialist Validation",
+        "storagePersistence": "bundled_pilot_private_disk",
+        "ingestedAtIso": "2026-12-02T10:59:19.550Z"
+      },
+      "workflowStatus": "Draft",
+      "published": false,
+      "examinationSuitability": "teaching_only",
+      "reviewChecklist": {
+        "waveformInterpretationVerified": false,
+        "measurementCalibrationVerified": false,
+        "measurementMethodologyVerified": false,
+        "clinicalDiagnosisVerified": false,
+        "numericalCalculationsVerified": false,
+        "guidelineFrameworkVerified": false,
+        "clinicalReasoningVerified": false,
+        "oneBestAnswerVerified": false,
+        "mediaAttributionVerified": false,
+        "educationalDisclosureVerified": false,
+        "noPrematureAnswerLeakageVerified": false
+      },
+      "specialistReviewed": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T10:59:19.550Z",
+          "actor": "system:phase5d-ingestion",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Ingested from verified open-licensed peer-reviewed/Wikimedia source; held unpublished pending specialist clinical review."
+        }
+      ],
+      "createdBy": "system:phase5d-ingestion",
+      "createdAtIso": "2026-12-02T10:59:19.550Z",
+      "updatedAtIso": "2026-12-02T10:59:19.550Z"
+    },
+    {
+      "id": "cardio_haemo_case_002",
+      "caseCode": "HAEMO-CASE-002",
+      "diagnosticTitle": "Differential LV–Aortic Pressure Tracings: Discrete Valvular Aortic Stenosis versus Hypertrophic Subaortic Obstruction",
+      "learnerSafeTitle": "Left Heart Catheterisation Case 002 — Comparative LV and Aortic Waveforms",
+      "category": "Valvular or dynamic outflow obstruction",
+      "difficulty": "Advanced",
+      "clinicalContext": "A patient referred for invasive haemodynamic clarification of systolic ejection murmur and elevated Doppler outflow gradient undergoes simultaneous left ventricular and aortic pressure recording across premature ventricular beats.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE HAEMODYNAMIC RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "haemo_asset_002a",
+          "opaqueFilename": "haemo_asset_002a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Recording A — Simultaneous LV and Aortic Comparative Tracing",
+          "pressureChannels": [
+            "LV",
+            "AO"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": true,
+          "simultaneousAcquisition": true,
+          "originalWidth": 1944,
+          "originalHeight": 764,
+          "fileSizeBytes": 426872,
+          "originalFileSizeBytes": 426872,
+          "sourceChecksumSha256": "6e139c827224dcde87bac191f0fa1d7ef1e5a0e1d4b274cbbb6ac91cbe870c61",
+          "checksumSha256": "6e139c827224dcde87bac191f0fa1d7ef1e5a0e1d4b274cbbb6ac91cbe870c61",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published figure; qualitative morphology comparison only (no programmatically verified mmHg/ms pixel calibration)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "quantitativeMeasurementReady": false,
+      "pressureCalibrated": false,
+      "timeCalibrated": false,
+      "simultaneousMultichannel": true,
+      "ecgLinked": true,
+      "respiratoryLinked": false,
+      "sourceFindings": "Comparative simultaneous LV and aortic pressure tracings contrasting fixed valvular/discrete subvalvular aortic stenosis (widening aortic pulse pressure post-PVC) against dynamic hypertrophic subaortic obstruction (spike-and-dome contour and narrowing aortic pulse pressure post-PVC).",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "patientPosition": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratorySupport": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "heartRateAndRhythm": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "systemicArterialPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "transducerZeroing": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "measurementQuality": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanRap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "raWaveformMorphology": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvEndDiastolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pasp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "padp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mpap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanPawp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "wedgeWaveformValidity": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvedp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "aorticPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutputMethod": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutput": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacIndex": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "strokeVolume": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mixedVenousO2Sat": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pvr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "svr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "tpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "dpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "qpQs": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "valvularGradients": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratoryVentricularInteraction": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pulmonaryHaemodynamicClassification": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "congestionAndPerfusionProfile": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "overallHaemodynamicInterpretation": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "clinicalImplicationsAndAdditionalAssessment": {
+          "status": "Not measured",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Dynamic hypertrophic obstructive cardiomyopathy (HOCM)",
+        "Fixed valvular aortic stenosis",
+        "Fixed discrete subaortic membrane"
+      ],
+      "guidelineReferenceIds": [
+        "esc-eacts-2021-vhd",
+        "acc-aha-2020-vhd"
+      ],
+      "studyReferenceIds": [],
+      "annotations": [],
+      "provenance": {
+        "originalSource": "Journal of Cardiovascular Imaging (PMC12210590)",
+        "sourceUrl": "https://doi.org/10.1186/s44348-025-00049-2",
+        "authorAttribution": "Song et al., Journal of Cardiovascular Imaging (2025)",
+        "publicationTitle": "Differential haemodynamic assessment of fixed valvular stenosis versus dynamic hypertrophic subaortic obstruction (PMC12210590)",
+        "doi": "10.1186/s44348-025-00049-2",
+        "exactLicence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributionPermission": true,
+        "modificationPermission": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "deIdentificationStatus": "Verified De-Identified",
+        "samePatientLinkage": false,
+        "simultaneousAcquisitionStatus": "confirmed_simultaneous",
+        "technicalValidationStatus": "Passed",
+        "specialistValidationStatus": "Pending Specialist Validation",
+        "storagePersistence": "bundled_pilot_private_disk",
+        "ingestedAtIso": "2026-12-02T10:59:19.550Z"
+      },
+      "workflowStatus": "Draft",
+      "published": false,
+      "examinationSuitability": "teaching_only",
+      "reviewChecklist": {
+        "waveformInterpretationVerified": false,
+        "measurementCalibrationVerified": false,
+        "measurementMethodologyVerified": false,
+        "clinicalDiagnosisVerified": false,
+        "numericalCalculationsVerified": false,
+        "guidelineFrameworkVerified": false,
+        "clinicalReasoningVerified": false,
+        "oneBestAnswerVerified": false,
+        "mediaAttributionVerified": false,
+        "educationalDisclosureVerified": false,
+        "noPrematureAnswerLeakageVerified": false
+      },
+      "specialistReviewed": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T10:59:19.550Z",
+          "actor": "system:phase5d-ingestion",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Ingested from verified open-licensed peer-reviewed/Wikimedia source; held unpublished pending specialist clinical review."
+        }
+      ],
+      "createdBy": "system:phase5d-ingestion",
+      "createdAtIso": "2026-12-02T10:59:19.550Z",
+      "updatedAtIso": "2026-12-02T10:59:19.550Z"
+    },
+    {
+      "id": "cardio_haemo_case_003",
+      "caseCode": "HAEMO-CASE-003",
+      "diagnosticTitle": "Severe Valvular Aortic Stenosis — Simultaneous LV and Aortic Pressure Tracing",
+      "learnerSafeTitle": "Left Heart Catheterisation Case 003 — Dual-Transducer LV and Aortic Tracing",
+      "category": "Valvular or dynamic outflow obstruction",
+      "difficulty": "Foundation",
+      "clinicalContext": "An adult presenting with exertional dyspnoea and presyncope undergoes dual-catheter left heart catheterisation to reconcile discordant echocardiographic aortic valve area and mean gradient measurements.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE HAEMODYNAMIC RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "haemo_asset_003a",
+          "opaqueFilename": "haemo_asset_003a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Recording A — Simultaneous LV and Aortic Pressure Tracing",
+          "pressureChannels": [
+            "LV",
+            "AO"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": true,
+          "simultaneousAcquisition": true,
+          "originalWidth": 848,
+          "originalHeight": 988,
+          "fileSizeBytes": 341785,
+          "originalFileSizeBytes": 341785,
+          "sourceChecksumSha256": "8dc38efd19a4e6719d619287a08ead35da550abe6d571e4fe2f8e6202db54bcb",
+          "checksumSha256": "8dc38efd19a4e6719d619287a08ead35da550abe6d571e4fe2f8e6202db54bcb",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static PNG tracing from Wikimedia Commons; qualitative inspection only because image axes are not digitally calibrated."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "quantitativeMeasurementReady": false,
+      "pressureCalibrated": false,
+      "timeCalibrated": false,
+      "simultaneousMultichannel": true,
+      "ecgLinked": true,
+      "respiratoryLinked": false,
+      "sourceFindings": "Simultaneous LV and ascending aortic pressure recording demonstrating a large sustained systolic pressure gradient throughout ejection, delayed aortic upstroke (pulsus parvus et tardus), and elevated LV end-diastolic pressure.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "patientPosition": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratorySupport": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "heartRateAndRhythm": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "systemicArterialPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "transducerZeroing": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "measurementQuality": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanRap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "raWaveformMorphology": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvEndDiastolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pasp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "padp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mpap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanPawp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "wedgeWaveformValidity": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvedp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "aorticPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutputMethod": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutput": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacIndex": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "strokeVolume": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mixedVenousO2Sat": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pvr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "svr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "tpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "dpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "qpQs": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "valvularGradients": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratoryVentricularInteraction": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pulmonaryHaemodynamicClassification": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "congestionAndPerfusionProfile": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "overallHaemodynamicInterpretation": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "clinicalImplicationsAndAdditionalAssessment": {
+          "status": "Not measured",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Severe valvular aortic stenosis",
+        "Subvalvular aortic stenosis",
+        "Supravalvular aortic stenosis"
+      ],
+      "guidelineReferenceIds": [
+        "esc-eacts-2021-vhd",
+        "acc-aha-2020-vhd"
+      ],
+      "studyReferenceIds": [],
+      "annotations": [],
+      "provenance": {
+        "originalSource": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aortic_Stenosis_-_Hemodynamic_Pressure_Tracing.png",
+        "authorAttribution": "Ksheka, Wikimedia Commons",
+        "publicationTitle": "Aortic Stenosis - Hemodynamic Pressure Tracing",
+        "doi": null,
+        "exactLicence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "redistributionPermission": true,
+        "modificationPermission": true,
+        "shareAlikeRequired": true,
+        "attributionRevealsDiagnosis": true,
+        "deIdentificationStatus": "Verified De-Identified",
+        "samePatientLinkage": true,
+        "simultaneousAcquisitionStatus": "confirmed_simultaneous",
+        "technicalValidationStatus": "Passed",
+        "specialistValidationStatus": "Pending Specialist Validation",
+        "storagePersistence": "bundled_pilot_private_disk",
+        "ingestedAtIso": "2026-12-02T10:59:19.550Z"
+      },
+      "workflowStatus": "Draft",
+      "published": false,
+      "examinationSuitability": "teaching_only",
+      "reviewChecklist": {
+        "waveformInterpretationVerified": false,
+        "measurementCalibrationVerified": false,
+        "measurementMethodologyVerified": false,
+        "clinicalDiagnosisVerified": false,
+        "numericalCalculationsVerified": false,
+        "guidelineFrameworkVerified": false,
+        "clinicalReasoningVerified": false,
+        "oneBestAnswerVerified": false,
+        "mediaAttributionVerified": false,
+        "educationalDisclosureVerified": false,
+        "noPrematureAnswerLeakageVerified": false
+      },
+      "specialistReviewed": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T10:59:19.550Z",
+          "actor": "system:phase5d-ingestion",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Ingested from verified open-licensed peer-reviewed/Wikimedia source; held unpublished pending specialist clinical review."
+        }
+      ],
+      "createdBy": "system:phase5d-ingestion",
+      "createdAtIso": "2026-12-02T10:59:19.550Z",
+      "updatedAtIso": "2026-12-02T10:59:19.550Z"
+    },
+    {
+      "id": "cardio_haemo_case_004",
+      "caseCode": "HAEMO-CASE-004",
+      "diagnosticTitle": "Pulmonary Hypertension — Pulmonary Artery Reflection Wave and Synchronised PAWP–PAP Recording",
+      "learnerSafeTitle": "Right Heart Catheterisation Case 004 — PA and Wedge Pressure Tracings",
+      "category": "Pulmonary hypertension",
+      "difficulty": "Advanced",
+      "clinicalContext": "A patient evaluated for progressive dyspnoea and elevated echocardiographic tricuspid regurgitant velocity undergoes diagnostic right heart catheterisation with fluid-filled pulmonary artery and wedged recordings.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE HAEMODYNAMIC RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "haemo_asset_004a",
+          "opaqueFilename": "haemo_asset_004a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Recording A — Pulmonary Artery Pressure Waveform & Reflection Analysis",
+          "pressureChannels": [
+            "PA"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": true,
+          "simultaneousAcquisition": false,
+          "originalWidth": 1416,
+          "originalHeight": 872,
+          "fileSizeBytes": 170651,
+          "originalFileSizeBytes": 170651,
+          "sourceChecksumSha256": "978bfc1e4cc6c1e50cd7a0266e4e64ea71e02c6d79d404b44b232c9ebae83d29",
+          "checksumSha256": "978bfc1e4cc6c1e50cd7a0266e4e64ea71e02c6d79d404b44b232c9ebae83d29",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published catheterisation recording image; uncalibrated for programmatic pixel-to-mmHg readout."
+        },
+        {
+          "assetId": "haemo_asset_004b",
+          "opaqueFilename": "haemo_asset_004b.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Recording B — Synchronised PAWP and PA Pressure Waveforms",
+          "pressureChannels": [
+            "PA",
+            "PAWP"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": true,
+          "simultaneousAcquisition": true,
+          "originalWidth": 1944,
+          "originalHeight": 1125,
+          "fileSizeBytes": 115557,
+          "originalFileSizeBytes": 115557,
+          "sourceChecksumSha256": "522022e12dfe3e36670f7c107d7393ce5c4d1a8c121d3676c0a18f502e15cf33",
+          "checksumSha256": "522022e12dfe3e36670f7c107d7393ce5c4d1a8c121d3676c0a18f502e15cf33",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published synchronised PAWP and PAP recording from the same study; qualitative inspection only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "quantitativeMeasurementReady": false,
+      "pressureCalibrated": false,
+      "timeCalibrated": false,
+      "simultaneousMultichannel": true,
+      "ecgLinked": true,
+      "respiratoryLinked": false,
+      "sourceFindings": "Pulmonary artery pressure recording demonstrates elevated systolic/mean PA pressure with prominent mid-systolic reflection wave; synchronised PAWP and PA pressure recording delineates atrial A and V waves relative to PA diastole.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "patientPosition": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratorySupport": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "heartRateAndRhythm": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "systemicArterialPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "transducerZeroing": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "measurementQuality": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanRap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "raWaveformMorphology": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvEndDiastolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pasp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "padp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mpap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanPawp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "wedgeWaveformValidity": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvedp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "aorticPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutputMethod": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutput": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacIndex": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "strokeVolume": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mixedVenousO2Sat": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pvr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "svr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "tpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "dpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "qpQs": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "valvularGradients": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratoryVentricularInteraction": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pulmonaryHaemodynamicClassification": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "congestionAndPerfusionProfile": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "overallHaemodynamicInterpretation": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "clinicalImplicationsAndAdditionalAssessment": {
+          "status": "Not measured",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Pre-capillary pulmonary hypertension (Group 1 / Group 4)",
+        "Combined post- and pre-capillary pulmonary hypertension",
+        "Isolated post-capillary pulmonary hypertension"
+      ],
+      "guidelineReferenceIds": [
+        "esc-ers-2022-ph",
+        "wsph-2024-ph-definition-classification"
+      ],
+      "studyReferenceIds": [],
+      "annotations": [],
+      "provenance": {
+        "originalSource": "BMC Pulmonary Medicine (PMC11197313)",
+        "sourceUrl": "https://doi.org/10.1186/s12890-024-03107-5",
+        "authorAttribution": "Manouras et al., BMC Pulmonary Medicine (2024)",
+        "publicationTitle": "Pulmonary artery pressure waveform reflection analysis and synchronised PAWP–PAP recording (PMC11197313)",
+        "doi": "10.1186/s12890-024-03107-5",
+        "exactLicence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributionPermission": true,
+        "modificationPermission": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "deIdentificationStatus": "Verified De-Identified",
+        "samePatientLinkage": true,
+        "simultaneousAcquisitionStatus": "confirmed_simultaneous",
+        "technicalValidationStatus": "Passed",
+        "specialistValidationStatus": "Pending Specialist Validation",
+        "storagePersistence": "bundled_pilot_private_disk",
+        "ingestedAtIso": "2026-12-02T10:59:19.550Z"
+      },
+      "workflowStatus": "Draft",
+      "published": false,
+      "examinationSuitability": "exam_eligible_after_specialist_approval",
+      "reviewChecklist": {
+        "waveformInterpretationVerified": false,
+        "measurementCalibrationVerified": false,
+        "measurementMethodologyVerified": false,
+        "clinicalDiagnosisVerified": false,
+        "numericalCalculationsVerified": false,
+        "guidelineFrameworkVerified": false,
+        "clinicalReasoningVerified": false,
+        "oneBestAnswerVerified": false,
+        "mediaAttributionVerified": false,
+        "educationalDisclosureVerified": false,
+        "noPrematureAnswerLeakageVerified": false
+      },
+      "specialistReviewed": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T10:59:19.550Z",
+          "actor": "system:phase5d-ingestion",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Ingested from verified open-licensed peer-reviewed/Wikimedia source; held unpublished pending specialist clinical review."
+        }
+      ],
+      "createdBy": "system:phase5d-ingestion",
+      "createdAtIso": "2026-12-02T10:59:19.550Z",
+      "updatedAtIso": "2026-12-02T10:59:19.550Z"
+    },
+    {
+      "id": "cardio_haemo_case_005",
+      "caseCode": "HAEMO-CASE-005",
+      "diagnosticTitle": "Severe Pulmonary Hypertension — Simultaneous Aortic and Pulmonary Artery Vasoreactivity Testing",
+      "learnerSafeTitle": "Right Heart Catheterisation Case 005 — Baseline and Vasodilator Challenge",
+      "category": "Pulmonary hypertension",
+      "difficulty": "Specialist / Board Examination",
+      "clinicalContext": "A patient with suspected severe pulmonary hypertension and congenital/cardiopulmonary shunting undergoes simultaneous pulmonary arterial and systemic aortic pressure recording at baseline and during 100% oxygen vasodilator challenge.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE HAEMODYNAMIC RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "haemo_asset_005a",
+          "opaqueFilename": "haemo_asset_005a.jpg",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/jpeg",
+          "viewLabel": "Recording A — Simultaneous Ao & PA Baseline, Post-O2 Challenge, and Ventricular Tracing",
+          "pressureChannels": [
+            "PA",
+            "AO",
+            "RV"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": true,
+          "simultaneousAcquisition": true,
+          "originalWidth": 1959,
+          "originalHeight": 1069,
+          "fileSizeBytes": 524057,
+          "originalFileSizeBytes": 524057,
+          "sourceChecksumSha256": "e63d4d9c348f40c423a50ac922cce1e0053be9c1f2817e5be7b882c9eab48665",
+          "checksumSha256": "e63d4d9c348f40c423a50ac922cce1e0053be9c1f2817e5be7b882c9eab48665",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published catheterisation panel image; uncalibrated for programmatic digital mmHg/ms cursor readout."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "quantitativeMeasurementReady": false,
+      "pressureCalibrated": false,
+      "timeCalibrated": false,
+      "simultaneousMultichannel": true,
+      "ecgLinked": true,
+      "respiratoryLinked": false,
+      "sourceFindings": "Simultaneous aortic and pulmonary artery pressure tracings at baseline and after 100% oxygen administration demonstrating systemic-level pulmonary arterial pressures and rapid ventricular diastolic filling morphology.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "patientPosition": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratorySupport": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "heartRateAndRhythm": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "systemicArterialPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "transducerZeroing": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "measurementQuality": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanRap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "raWaveformMorphology": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvEndDiastolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pasp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "padp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mpap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanPawp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "wedgeWaveformValidity": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvedp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "aorticPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutputMethod": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutput": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacIndex": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "strokeVolume": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mixedVenousO2Sat": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pvr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "svr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "tpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "dpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "qpQs": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "valvularGradients": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratoryVentricularInteraction": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pulmonaryHaemodynamicClassification": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "congestionAndPerfusionProfile": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "overallHaemodynamicInterpretation": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "clinicalImplicationsAndAdditionalAssessment": {
+          "status": "Not measured",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Systemic-level pulmonary arterial hypertension / Eisenmenger physiology",
+        "Vasoreactive idiopathic pulmonary arterial hypertension",
+        "Combined post- and pre-capillary pulmonary hypertension"
+      ],
+      "guidelineReferenceIds": [
+        "esc-ers-2022-ph",
+        "wsph-2024-ph-definition-classification",
+        "esc-2020-achd"
+      ],
+      "studyReferenceIds": [
+        "study-sitbon-2005-vasoreactivity"
+      ],
+      "annotations": [],
+      "provenance": {
+        "originalSource": "The Egyptian Heart Journal (PMC9356119)",
+        "sourceUrl": "https://doi.org/10.1186/s43044-022-00294-6",
+        "authorAttribution": "Ahmed et al., The Egyptian Heart Journal (2022)",
+        "publicationTitle": "Simultaneous aortic and pulmonary artery pressure tracing during vasoreactivity testing (PMC9356119)",
+        "doi": "10.1186/s43044-022-00294-6",
+        "exactLicence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributionPermission": true,
+        "modificationPermission": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "deIdentificationStatus": "Verified De-Identified",
+        "samePatientLinkage": true,
+        "simultaneousAcquisitionStatus": "confirmed_simultaneous",
+        "technicalValidationStatus": "Passed",
+        "specialistValidationStatus": "Pending Specialist Validation",
+        "storagePersistence": "bundled_pilot_private_disk",
+        "ingestedAtIso": "2026-12-02T10:59:19.550Z"
+      },
+      "workflowStatus": "Draft",
+      "published": false,
+      "examinationSuitability": "exam_eligible_after_specialist_approval",
+      "reviewChecklist": {
+        "waveformInterpretationVerified": false,
+        "measurementCalibrationVerified": false,
+        "measurementMethodologyVerified": false,
+        "clinicalDiagnosisVerified": false,
+        "numericalCalculationsVerified": false,
+        "guidelineFrameworkVerified": false,
+        "clinicalReasoningVerified": false,
+        "oneBestAnswerVerified": false,
+        "mediaAttributionVerified": false,
+        "educationalDisclosureVerified": false,
+        "noPrematureAnswerLeakageVerified": false
+      },
+      "specialistReviewed": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T10:59:19.550Z",
+          "actor": "system:phase5d-ingestion",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Ingested from verified open-licensed peer-reviewed/Wikimedia source; held unpublished pending specialist clinical review."
+        }
+      ],
+      "createdBy": "system:phase5d-ingestion",
+      "createdAtIso": "2026-12-02T10:59:19.550Z",
+      "updatedAtIso": "2026-12-02T10:59:19.550Z"
+    },
+    {
+      "id": "cardio_haemo_case_007",
+      "caseCode": "HAEMO-CASE-007",
+      "diagnosticTitle": "Simultaneous Left Ventricular and Aortic Pressure Recording — Reference Systolic and Diastolic Relationships",
+      "learnerSafeTitle": "Left Heart Catheterisation Case 007 — Reference LV and Aortic Recording",
+      "category": "Normal or reference catheterisation",
+      "difficulty": "Foundation",
+      "clinicalContext": "A reference simultaneous invasive left ventricular and ascending aortic pressure recording used to teach normal isovolumic contraction, systolic ejection without transvalvular gradient, dicrotic notch closure, and diastolic filling.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE HAEMODYNAMIC RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "haemo_asset_007a",
+          "opaqueFilename": "haemo_asset_007a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Recording A — Simultaneous LV and Aortic Reference Tracing",
+          "pressureChannels": [
+            "LV",
+            "AO",
+            "LA"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": false,
+          "simultaneousAcquisition": true,
+          "originalWidth": 1592,
+          "originalHeight": 462,
+          "fileSizeBytes": 188555,
+          "originalFileSizeBytes": 188555,
+          "sourceChecksumSha256": "55ee128e94dd610cd28587dba00145794b38b67fd85eaa4c2bce7315bb8d40c3",
+          "checksumSha256": "55ee128e94dd610cd28587dba00145794b38b67fd85eaa4c2bce7315bb8d40c3",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published catheterisation figure; qualitative waveform phase interpretation only (uncalibrated pixel axes)."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "quantitativeMeasurementReady": false,
+      "pressureCalibrated": false,
+      "timeCalibrated": false,
+      "simultaneousMultichannel": true,
+      "ecgLinked": false,
+      "respiratoryLinked": false,
+      "sourceFindings": "Simultaneous LV and aortic pressure recording demonstrating absence of systolic transvalvular gradient, normal aortic dicrotic notch, and physiological LV diastolic filling trajectory.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "patientPosition": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratorySupport": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "heartRateAndRhythm": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "systemicArterialPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "transducerZeroing": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "measurementQuality": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanRap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "raWaveformMorphology": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvEndDiastolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pasp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "padp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mpap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanPawp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "wedgeWaveformValidity": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvedp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "aorticPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutputMethod": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutput": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacIndex": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "strokeVolume": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mixedVenousO2Sat": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pvr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "svr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "tpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "dpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "qpQs": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "valvularGradients": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratoryVentricularInteraction": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pulmonaryHaemodynamicClassification": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "congestionAndPerfusionProfile": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "overallHaemodynamicInterpretation": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "clinicalImplicationsAndAdditionalAssessment": {
+          "status": "Not measured",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Normal reference LV–Ao pressure relationship",
+        "Mild aortic sclerosis without significant gradient",
+        "Early LV diastolic relaxation abnormality"
+      ],
+      "guidelineReferenceIds": [
+        "esc-eacts-2021-vhd",
+        "hfa-esc-2019-hfpef-consensus"
+      ],
+      "studyReferenceIds": [],
+      "annotations": [],
+      "provenance": {
+        "originalSource": "Echo Research and Practice (PMC11145885)",
+        "sourceUrl": "https://doi.org/10.1186/s44156-024-00051-2",
+        "authorAttribution": "Robinson et al. / O. Smiseth, Echo Research and Practice (2024)",
+        "publicationTitle": "Recording of simultaneous left ventricular and aortic pressures (PMC11145885)",
+        "doi": "10.1186/s44156-024-00051-2",
+        "exactLicence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributionPermission": true,
+        "modificationPermission": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": false,
+        "deIdentificationStatus": "Verified De-Identified",
+        "samePatientLinkage": true,
+        "simultaneousAcquisitionStatus": "confirmed_simultaneous",
+        "technicalValidationStatus": "Passed",
+        "specialistValidationStatus": "Pending Specialist Validation",
+        "storagePersistence": "bundled_pilot_private_disk",
+        "ingestedAtIso": "2026-12-02T10:59:19.550Z"
+      },
+      "workflowStatus": "Draft",
+      "published": false,
+      "examinationSuitability": "exam_eligible_after_specialist_approval",
+      "reviewChecklist": {
+        "waveformInterpretationVerified": false,
+        "measurementCalibrationVerified": false,
+        "measurementMethodologyVerified": false,
+        "clinicalDiagnosisVerified": false,
+        "numericalCalculationsVerified": false,
+        "guidelineFrameworkVerified": false,
+        "clinicalReasoningVerified": false,
+        "oneBestAnswerVerified": false,
+        "mediaAttributionVerified": false,
+        "educationalDisclosureVerified": false,
+        "noPrematureAnswerLeakageVerified": false
+      },
+      "specialistReviewed": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T10:59:19.550Z",
+          "actor": "system:phase5d-ingestion",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Ingested from verified open-licensed peer-reviewed/Wikimedia source; held unpublished pending specialist clinical review."
+        }
+      ],
+      "createdBy": "system:phase5d-ingestion",
+      "createdAtIso": "2026-12-02T10:59:19.550Z",
+      "updatedAtIso": "2026-12-02T10:59:19.550Z"
+    },
+    {
+      "id": "cardio_haemo_case_008",
+      "caseCode": "HAEMO-CASE-008",
+      "diagnosticTitle": "Arterial Pressure Transducer Fast-Flush Square-Wave Test for Dynamic Response and Damping Verification",
+      "learnerSafeTitle": "Catheterisation Quality Case 008 — Arterial Square-Wave Fast-Flush Recording",
+      "category": "Normal or reference catheterisation",
+      "difficulty": "Foundation",
+      "clinicalContext": "In a critical care / cardiac catheterisation laboratory setting, a rapid 300 mmHg fast-flush test is applied to an invasive fluid-filled arterial pressure transducer line to verify dynamic response before relying on systolic and diastolic pressure measurements.",
+      "scenarioDisclosure": "SIMULATED EDUCATIONAL CLINICAL SCENARIO — THE HAEMODYNAMIC RECORDING IS AUTHENTIC, BUT ADDITIONAL CLINICAL HISTORY IS CONSTRUCTED FOR TEACHING.",
+      "mediaAssets": [
+        {
+          "assetId": "haemo_asset_008a",
+          "opaqueFilename": "haemo_asset_008a.png",
+          "storageOrigin": "bundled_pilot",
+          "mediaKind": "image",
+          "mimeType": "image/png",
+          "viewLabel": "Recording A — Arterial Line Fast-Flush Square-Wave Test",
+          "pressureChannels": [
+            "PERIPHERAL_ART"
+          ],
+          "pressureUnits": "uncalibrated_image_pixels",
+          "timeCalibration": null,
+          "samplingFrequencyHz": null,
+          "respiratoryReferenceAvailable": false,
+          "ecgReferenceAvailable": false,
+          "simultaneousAcquisition": false,
+          "originalWidth": 1946,
+          "originalHeight": 942,
+          "fileSizeBytes": 193654,
+          "originalFileSizeBytes": 193654,
+          "sourceChecksumSha256": "5b55209bb4eeb2fe275c8de2f553c2766792f68a64c14cb3ea6b96eee5632c44",
+          "checksumSha256": "5b55209bb4eeb2fe275c8de2f553c2766792f68a64c14cb3ea6b96eee5632c44",
+          "calibrationStatus": "uncalibrated_qualitative_only",
+          "pressureCalibrationVerified": false,
+          "timeCalibrationVerified": false,
+          "calibrationNotes": "Static published clinical waveform figure; uncalibrated pixel axes — qualitative fast-flush damping recognition only."
+        }
+      ],
+      "storagePersistence": "bundled_pilot_private_disk",
+      "quantitativeMeasurementReady": false,
+      "pressureCalibrated": false,
+      "timeCalibrated": false,
+      "simultaneousMultichannel": false,
+      "ecgLinked": false,
+      "respiratoryLinked": false,
+      "sourceFindings": "Fast-flush square-wave test demonstrating abrupt 300 mmHg plateau followed by free-oscillation ring-down used to assess natural frequency (fn) and damping coefficient (zeta) and detect underdamping or overdamping.",
+      "specialistInterpretation": {
+        "clinicalIndication": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "patientPosition": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratorySupport": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "heartRateAndRhythm": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "systemicArterialPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "transducerZeroing": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "measurementQuality": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanRap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "raWaveformMorphology": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "rvEndDiastolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pasp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "padp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mpap": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "meanPawp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "wedgeWaveformValidity": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvSystolicPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "lvedp": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "aorticPressure": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutputMethod": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacOutput": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "cardiacIndex": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "strokeVolume": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "mixedVenousO2Sat": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pvr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "svr": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "tpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "dpg": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "qpQs": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "valvularGradients": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "respiratoryVentricularInteraction": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "pulmonaryHaemodynamicClassification": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "congestionAndPerfusionProfile": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "overallHaemodynamicInterpretation": {
+          "status": "Not measured",
+          "notes": ""
+        },
+        "clinicalImplicationsAndAdditionalAssessment": {
+          "status": "Not measured",
+          "notes": ""
+        }
+      },
+      "differentialDiagnoses": [
+        "Optimal fluid-filled transducer damping",
+        "Underdamped arterial catheter system (systolic overshoot / whip artefact)",
+        "Overdamped arterial catheter system (air bubbles, clot, kinking)"
+      ],
+      "guidelineReferenceIds": [
+        "aha-2017-cardiogenic-shock-statement"
+      ],
+      "studyReferenceIds": [],
+      "annotations": [],
+      "provenance": {
+        "originalSource": "Annals of Intensive Care (PMC12696276)",
+        "sourceUrl": "https://doi.org/10.1186/s13613-025-01608-y",
+        "authorAttribution": "Bertrand et al., Annals of Intensive Care (2025)",
+        "publicationTitle": "Fast-flush square-wave dynamic response assessment of invasive arterial pressure monitoring (PMC12696276)",
+        "doi": "10.1186/s13613-025-01608-y",
+        "exactLicence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributionPermission": true,
+        "modificationPermission": true,
+        "shareAlikeRequired": false,
+        "attributionRevealsDiagnosis": true,
+        "deIdentificationStatus": "Verified De-Identified",
+        "samePatientLinkage": true,
+        "simultaneousAcquisitionStatus": "sequential_single_channel",
+        "technicalValidationStatus": "Passed",
+        "specialistValidationStatus": "Pending Specialist Validation",
+        "storagePersistence": "bundled_pilot_private_disk",
+        "ingestedAtIso": "2026-12-02T10:59:19.550Z"
+      },
+      "workflowStatus": "Draft",
+      "published": false,
+      "examinationSuitability": "teaching_only",
+      "reviewChecklist": {
+        "waveformInterpretationVerified": false,
+        "measurementCalibrationVerified": false,
+        "measurementMethodologyVerified": false,
+        "clinicalDiagnosisVerified": false,
+        "numericalCalculationsVerified": false,
+        "guidelineFrameworkVerified": false,
+        "clinicalReasoningVerified": false,
+        "oneBestAnswerVerified": false,
+        "mediaAttributionVerified": false,
+        "educationalDisclosureVerified": false,
+        "noPrematureAnswerLeakageVerified": false
+      },
+      "specialistReviewed": false,
+      "version": 1,
+      "approvalHistory": [
+        {
+          "timestampIso": "2026-12-02T10:59:19.550Z",
+          "actor": "system:phase5d-ingestion",
+          "fromStatus": "Imported",
+          "toStatus": "Draft",
+          "note": "Ingested from verified open-licensed peer-reviewed/Wikimedia source; held unpublished pending specialist clinical review."
+        }
+      ],
+      "createdBy": "system:phase5d-ingestion",
+      "createdAtIso": "2026-12-02T10:59:19.550Z",
+      "updatedAtIso": "2026-12-02T10:59:19.550Z"
+    }
+  ]
+}
