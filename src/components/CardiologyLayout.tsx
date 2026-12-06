@@ -7,6 +7,7 @@ import {
   Download,
   FileText,
   Home,
+  HelpCircle,
   LogIn,
   LogOut,
   Menu,
@@ -27,6 +28,7 @@ import { SHARED_APP_HOSTING_URL } from '../types/sharedBeta';
 import { CardiologyLogo } from './CardiologyLogo';
 import { OfflineIndicator, PWAInstallButton } from './PWAInstallControls';
 import { EducationalBetaBanner } from './BetaAccessGateScreen';
+import { CardiologyTutorial, TUTORIAL_STORAGE_KEY } from './CardiologyTutorial';
 
 export type PrimaryDestinationId = 'home' | 'practice' | 'visual-cases' | 'evidence' | 'progress' | 'admin';
 
@@ -109,6 +111,14 @@ export function CardiologyLayout({ children }: { children: React.ReactNode }) {
     null
   );
   const [confirmReset, setConfirmReset] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(() => {
+    if (activeModule === 'admin') return false;
+    try {
+      return window.localStorage.getItem(TUTORIAL_STORAGE_KEY) === null;
+    } catch {
+      return true;
+    }
+  });
 
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
   const accountButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -174,6 +184,15 @@ export function CardiologyLayout({ children }: { children: React.ReactNode }) {
     setActiveModule(moduleId);
     setMobileMenuOpen(false);
     setAccountMenuOpen(false);
+  };
+
+  const closeTutorial = () => {
+    try {
+      window.localStorage.setItem(TUTORIAL_STORAGE_KEY, 'seen');
+    } catch {
+      // The tour remains dismissible when browser storage is unavailable.
+    }
+    setTutorialOpen(false);
   };
 
   const handleCopyShareLink = async () => {
@@ -402,6 +421,18 @@ export function CardiologyLayout({ children }: { children: React.ReactNode }) {
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     Appearance &amp; sharing
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      accountButtonRef.current?.focus();
+                      setAccountMenuOpen(false);
+                      setTutorialOpen(true);
+                    }}
+                    className="w-full min-h-[38px] flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-rose-700 dark:hover:bg-slate-800"
+                  >
+                    <HelpCircle className="w-4 h-4" aria-hidden="true" />
+                    Quick tour
+                  </button>
                   <button
                     type="button"
                     onClick={toggleTheme}
@@ -713,6 +744,15 @@ export function CardiologyLayout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
       <OfflineIndicator />
+      {tutorialOpen && (
+        <CardiologyTutorial
+          onClose={closeTutorial}
+          onNavigate={(moduleId) => {
+            closeTutorial();
+            handleNav(moduleId);
+          }}
+        />
+      )}
     </div>
   );
 }
