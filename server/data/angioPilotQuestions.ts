@@ -690,7 +690,7 @@ export const ANGIO_PILOT_QUESTIONS: AngioPilotQuestionRecord[] = [
     ],
     correctIndex: 1,
     correctAnswerExplanation:
-      'FFR = Pd / Pa during maximal hyperaemia = 69 / 92 = 0.75. Because FFR <= 0.80 (and even below the stricter DEFER 0.75 cut-off), this lesion is haemodynamically significant and supports FFR-guided PCI alongside guideline-directed medical therapy.',
+      'FFR = Pd / Pa during maximal hyperaemia = 69 / 92 = 0.75. This meets the current ≤0.80 threshold for haemodynamic significance. Use it alongside symptoms, anatomy and response to guideline-directed medical therapy when deciding on revascularisation.',
     incorrectOptionExplanations: {
       '0': '69 / 92 equals 0.75, not 0.85.',
       '1': 'Correct — FFR = 69 / 92 = 0.75 (<=0.80 ischaemic threshold).',
@@ -857,20 +857,20 @@ export const ANGIO_PILOT_QUESTIONS: AngioPilotQuestionRecord[] = [
       'CFR = 2.60 — normal microvascular vasodilator reserve',
       'CFR = 1.60 — normal microvascular function (>1.5)',
       'CFR = 3.20 — hyperdynamic resting flow',
-      'CFR = 1.60 — impaired coronary flow reserve (<2.0), consistent with coronary microvascular dysfunction',
+      'CFR = 1.60 — impaired coronary flow reserve, consistent with coronary microvascular dysfunction',
     ],
     correctIndex: 4,
     correctAnswerExplanation:
-      'By bolus thermodilution, flow is inversely proportional to mean transit time, so CFR = Tmn_rest / Tmn_hyper = 0.88 / 0.55 = 1.60. In the absence of obstructive epicardial disease (FFR 0.94), CFR < 2.0 indicates impaired coronary microvascular vasodilator reserve (CMD / INOCA).',
+      'For bolus thermodilution, CFR = resting mean transit time / hyperaemic mean transit time = 0.88 / 0.55 = 1.60. This is below the 2024 ESC guideline’s thermodilution CFR threshold of 2.5 and supports coronary microvascular dysfunction in this non-obstructive setting. CFR alone does not determine the microvascular endotype.',
     incorrectOptionExplanations: {
       '0': '0.63 inverts the thermodilution formula (Tmn_hyper / Tmn_rest).',
       '1': '0.88 / 0.55 equals 1.60, not 2.60.',
-      '2': 'The EAPCI INOCA consensus abnormal CFR cut-off is <2.0 (some protocols use <2.0–2.5), so 1.60 is clearly impaired.',
+      '2': 'A cutoff of 1.5 would misclassify this result. The 2024 ESC guideline describes thermodilution CFR below 2.5 as abnormal in this setting.',
       '3': 'Arithmetic error; 0.88 / 0.55 = 1.60.',
-      '4': 'Correct — CFR = 0.88 / 0.55 = 1.60 (<2.0 abnormal), supporting CMD when epicardial FFR is normal.',
+      '4': 'Correct — CFR = 1.60, which supports impaired microvascular vasodilator reserve in this case.',
     },
     pathophysiology:
-      'Because transit time decreases as flow increases during hyperaemia, thermodilution CFR equals Tmn_rest divided by Tmn_hyper. Impaired CFR with normal FFR localises flow limitation to the coronary microcirculation.',
+      'Transit time decreases as flow increases during hyperaemia. Interpret a low CFR with epicardial anatomy, pressure measurements and measures such as IMR when distinguishing mechanisms.',
     clinicalManagementImplications:
       'EAPCI 2020 INOCA consensus recommends stratified medical therapy for microvascular angina (beta-blockers, ACEi/statin, calcium channel blockers/ranolazine) rather than empirical reassurance.',
     examinationPearl:
