@@ -16,7 +16,7 @@ const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }[] = [
       {
         title: 'Short-axis echo at rest',
         observation: 'Compare the ventricular size and septal contour here with the peak-exercise loop from the same patient.',
-        src: '/clinical-examples/echo-short-axis-rest.mp4',
+        src: '/clinical-examples/echo-01.mp4',
         source: ECHO_SOURCE,
         sourceLabel: 'Cotrim et al. · Additional file 1',
         kind: 'video',
@@ -24,7 +24,7 @@ const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }[] = [
       {
         title: 'Short-axis echo at peak exercise',
         observation: 'Look for right ventricular enlargement and a change in the left ventricular shape during exercise.',
-        src: '/clinical-examples/echo-short-axis-exercise.mp4',
+        src: '/clinical-examples/echo-17.mp4',
         source: ECHO_SOURCE,
         sourceLabel: 'Cotrim et al. · Additional file 2',
         kind: 'video',
@@ -37,7 +37,7 @@ const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }[] = [
       {
         title: 'Normal right coronary artery',
         observation: 'Follow the contrast through the right coronary artery and its distal branches.',
-        src: '/clinical-examples/angio-normal-rca.mp4',
+        src: '/clinical-examples/angio-01.mp4',
         source: ANGIO_SOURCE,
         sourceLabel: 'Rajab et al. · Additional file 2',
         kind: 'video',
@@ -45,7 +45,7 @@ const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }[] = [
       {
         title: 'Left anterior descending artery dissection',
         observation: 'Follow contrast filling in the left coronary system and compare the LAD with the case report findings.',
-        src: '/clinical-examples/angio-lad-dissection.mp4',
+        src: '/clinical-examples/angio-04.mp4',
         source: ANGIO_SOURCE,
         sourceLabel: 'Rajab et al. · Additional file 1',
         kind: 'video',

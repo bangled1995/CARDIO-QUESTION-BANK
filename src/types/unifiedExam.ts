@@ -90,6 +90,8 @@ export interface UnifiedSanitizedQuestion {
   published: boolean;
   isDraftPreview: boolean;
   hasLinkedMedia: boolean;
+  clinicalMedia?: { kind: 'video' | 'image'; src: string; label: string }[];
+  requiresUnavailableMedia?: boolean;
   scenarioDisclosure: string;
 }
 

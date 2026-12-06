@@ -1740,6 +1740,23 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
             {currentQuestion.stem}
           </p>
 
+          {currentQuestion.clinicalMedia?.map((media) => (
+            <figure key={media.src} className="space-y-2">
+              {media.kind === 'video' ? (
+                <video aria-label={media.label} className="max-h-96 w-full rounded-lg bg-black object-contain" src={media.src} controls playsInline loop muted preload="metadata" />
+              ) : (
+                <a href={media.src} target="_blank" rel="noopener noreferrer">
+                  <img src={media.src} alt={media.label} className="max-h-96 w-full object-contain" />
+                </a>
+              )}
+              <figcaption className="text-xs text-slate-600 dark:text-slate-300">{media.label}</figcaption>
+            </figure>
+          ))}
+          {currentQuestion.requiresUnavailableMedia && (
+            <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+              The recording or image referenced by this question is unavailable. You can skip this question.
+            </p>
+          )}
           <div className="space-y-2.5" role="group" aria-label="Answer choices">
             {currentQuestion.options.map((opt, idx) => {
               const isSelected = currentRecorded?.selectedIndex === idx;

@@ -2150,7 +2150,25 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
   return arr;
 }
 
+const QUESTION_CLINICAL_MEDIA: Record<string, NonNullable<UnifiedSanitizedQuestion['clinicalMedia']>> = {
+  cardio_echo_q_002: [{
+    kind: 'video', src: '/clinical-examples/echo-01.mp4', label: 'Resting short-axis view',
+  }],
+  cardio_echo_exp_003: [{
+    kind: 'video', src: '/clinical-examples/echo-01.mp4', label: 'Short-axis comparison loop',
+  }],
+  cardio_angio_q_006: [{
+    kind: 'video', src: '/clinical-examples/angio-01.mp4', label: 'Single-vessel diagnostic cine',
+  }],
+  cardio_angio_q_007: [{
+    kind: 'video', src: '/clinical-examples/angio-04.mp4', label: 'Left coronary diagnostic cine',
+  }],
+};
+
 function sanitizeBetaQuestion(q: BetaProtectedQuestionRecord): UnifiedSanitizedQuestion {
+  const clinicalMedia = QUESTION_CLINICAL_MEDIA[q.id];
+  const requiresUnavailableMedia = !clinicalMedia &&
+    /\b(?:review|inspect|view|examine|watch|refer to|look at)\b[^.!?]{0,100}\b(?:linked|attached|shown|provided|accompanying|loop|cine|image|clip|angiogram|recording|tracing|waveform)\b/i.test(q.stem);
   return {
     id: q.id,
     bankKey: q.bankKey,
@@ -2167,6 +2185,8 @@ function sanitizeBetaQuestion(q: BetaProtectedQuestionRecord): UnifiedSanitizedQ
     published: false,
     isDraftPreview: true,
     hasLinkedMedia: q.hasLinkedMedia,
+    ...(clinicalMedia ? { clinicalMedia } : {}),
+    ...(requiresUnavailableMedia ? { requiresUnavailableMedia: true } : {}),
     scenarioDisclosure: q.scenarioDisclosure,
   };
 }

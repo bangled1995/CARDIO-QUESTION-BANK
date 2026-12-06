@@ -563,6 +563,30 @@ try {
     `checked=${eligibleQuestions.length}, incomplete=${incompleteFeedback.length}`
   );
 
+  const visualTestIp = '192.0.2.41';
+  const { guestToken: visualTestToken } = issuePublicGuestToken(visualTestIp);
+  const matchedMediaIds = ['cardio_echo_q_002', 'cardio_echo_exp_003', 'cardio_angio_q_006', 'cardio_angio_q_007'];
+  const { questions: visualQuestions } = createPublicGuestSession(visualTestToken, visualTestIp, {
+    preset: 'custom',
+    mode: 'tutor',
+    banks: ['echo', 'angio'],
+    deckFilter: 'bookmarked',
+    bookmarkedIds: matchedMediaIds,
+    questionCount: matchedMediaIds.length,
+  });
+  record(
+    'PG-LINKED-MEDIA',
+    'Matched clinical clips are available before answering',
+    visualQuestions.length === matchedMediaIds.length &&
+      visualQuestions.every((question) =>
+        matchedMediaIds.includes(question.id) &&
+        question.clinicalMedia?.every(({ src }) => fs.existsSync(path.join('public', src))) &&
+        question.clinicalMedia.length > 0 &&
+        !('correctIndex' in question)
+      ),
+    `checked=${visualQuestions.length}`
+  );
+
   const failed = results.filter((r) => !r.passed);
   console.log(`\nSummary: ${results.length - failed.length}/${results.length} checks passed.`);
   if (failed.length > 0) {
