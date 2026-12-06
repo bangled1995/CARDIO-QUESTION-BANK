@@ -114,7 +114,7 @@ export const ECG_EXPANSION_BATCH_04: CardiologyEcgQuestionRecord[] = [
     ecgDomain: 'measurement',
     title: 'Differentiating Coarse Atrial Fibrillation from Atrial Flutter — Lead V1 vs Inferior Lead Pitfall',
     scenarioBody:
-      'A 68-year-old man has an irregularly irregular ECG (linked AF recording concept) where lead V1 shows prominent, somewhat regular-appearing atrial waves at ~400/min, leading a trainee to misclassify the rhythm as atrial flutter. However, across the simultaneous inferior leads (II, III, aVF) the atrial baseline is completely chaotic with varying amplitude, morphology, and cycle length (<200 ms) and no consistent sawtooth pattern. What distinguishes coarse AF ("fib-flutter") from true atrial flutter?',
+      "Compare the atrial activity in lead V1 and the inferior leads on ECG A and ECG B. Which feature distinguishes the rhythm in ECG A from the rhythm in ECG B?",
     patientDemographics: '68-year-old male with irregular atrial arrhythmia',
     medicalHistory: 'Hypertension, enlarged left atrium (LAVI 46 mL/m²).',
     clinicalExamination: 'HR 86 bpm irregularly irregular, BP 130/78 mmHg.',
@@ -165,7 +165,7 @@ export const ECG_EXPANSION_BATCH_04: CardiologyEcgQuestionRecord[] = [
     ecgDomain: 'diagnosis',
     title: 'Typical Counterclockwise vs Clockwise Cavotricuspid Isthmus Atrial Flutter — Polarity Signature',
     scenarioBody:
-      'A 64-year-old man presents with persistent palpitations and a 12-lead ECG demonstrating classic typical atrial flutter (linked recording) with an atrial rate of 290/min, continuous undulating sawtooth flutter waves WITHOUT an isoelectric baseline in leads II, III, and aVF (deeply negative downward deflections), and upright positive flutter deflections in lead V1 (negative in V6). Which macro-re-entrant circuit direction produces this exact ECG polarity?',
+      "Review the 12-lead ECG. Which atrial re-entry circuit best accounts for the pattern in the inferior leads and V1?",
     patientDemographics: '64-year-old male with typical atrial flutter',
     medicalHistory: 'Hypertension, mild COPD, recurrent palpitations for 4 months.',
     clinicalExamination: 'BP 130/78 mmHg, HR 145 bpm regular.',

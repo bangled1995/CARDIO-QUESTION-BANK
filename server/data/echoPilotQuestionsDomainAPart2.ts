@@ -698,7 +698,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Day 9 Blood Cultures', siValue: 'Persistently positive for MSSA despite appropriate IV antibiotics' },
     ],
     clinicalVignette:
-      'A 34-year-old man with native tricuspid valve MSSA infective endocarditis remains bacteraemic on day 10 of appropriate intravenous antibiotics, with recurrent septic pulmonary emboli and a 24 mm mobile tricuspid vegetation causing severe TR and right heart failure. Under the 2023 ESC Infective Endocarditis Guidelines, what is the most appropriate management decision?',
+      "A 34-year-old man with native tricuspid valve MSSA endocarditis remains bacteraemic after 10 days of appropriate intravenous antibiotics and has recurrent septic pulmonary emboli and right heart failure. Review the illustrative echo loop. The vegetation was measured separately at 24 mm, and formal Doppler confirmed severe regurgitation. What is the most appropriate management under the 2023 ESC endocarditis guideline?",
     options: [
       'Continue intravenous antibiotics alone for 6 weeks because right-sided IE never requires surgical intervention',
       'Start systemic anticoagulation with warfarin to dissolve the 24 mm vegetation',
@@ -819,7 +819,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'End-Diastolic LV Eccentricity Index (D2/D1)', siValue: '1.25 (>1.1 abnormal)' },
     ],
     clinicalVignette:
-      'On a calibrated parasternal short-axis papillary-muscle plane, the LV eccentricity index (ratio of diameter parallel to the septum [D2] divided by diameter perpendicular to the septum [D1]) is elevated (>1.1) prominently at **end-systole** (1.38) as well as end-diastole (1.25). What haemodynamic overload state does prominent end-systolic eccentricity index elevation signify?',
+      "Compare the resting and peak-exercise short-axis echo loops. What right ventricular loading pattern is suggested when the left ventricular contour becomes abnormal during systole?",
     options: [
       'Pure isolated RV volume overload with completely normal pulmonary arterial pressures',
       'Normal circular LV cross-section because normal eccentricity index is 1.50',

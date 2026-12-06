@@ -567,12 +567,13 @@ try {
   const { guestToken: visualTestToken } = issuePublicGuestToken(visualTestIp);
   const matchedMediaIds = [
     'cardio_echo_q_002', 'cardio_echo_exp_002', 'cardio_echo_exp_003', 'cardio_echo_exp_020',
-    'cardio_angio_q_006', 'cardio_angio_q_007',
+    'cardio_angio_q_006', 'cardio_angio_q_007', 'cardio_echo_q_010', 'cardio_echo_q_032',
+    'cardio_echo_q_034', 'ECG-EXP-048', 'ECG-EXP-049',
   ];
   const { questions: visualQuestions } = createPublicGuestSession(visualTestToken, visualTestIp, {
     preset: 'custom',
     mode: 'tutor',
-    banks: ['echo', 'angio'],
+    banks: ['echo', 'angio', 'ecg'],
     deckFilter: 'bookmarked',
     bookmarkedIds: matchedMediaIds,
     questionCount: matchedMediaIds.length,
@@ -583,8 +584,11 @@ try {
     visualQuestions.length === matchedMediaIds.length &&
       visualQuestions.every((question) =>
         matchedMediaIds.includes(question.id) &&
-        question.clinicalMedia?.every(({ src }) => fs.existsSync(path.join('public', src))) &&
+        question.clinicalMedia?.every(({ kind, src }) => kind === 'video'
+          ? fs.existsSync(path.join('public', src))
+          : src.startsWith('https://litfl.com/wp-content/uploads/')) &&
         question.clinicalMedia.length > 0 &&
+        !question.requiresUnavailableMedia &&
         !('correctIndex' in question)
       ),
     `checked=${visualQuestions.length}`

@@ -100,7 +100,7 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Resting BNP', siValue: 'Mildly elevated' },
     ],
     clinicalVignette:
-      'A 56-year-old woman with prior acute pulmonary embolism reports persistent exertional dyspnoea 6 months after anticoagulation despite an unremarkable resting PSAX mid-ventricular view. Alongside completing a full multiparametric resting right-heart TTE (TR velocity, RV-focused A4C, RVOT Doppler), which diagnostic investigation is the recommended first-line screening modality to exclude chronic thromboembolic pulmonary hypertension (CTEPH)?',
+      "A 56-year-old woman has persistent exertional dyspnoea six months after an acute pulmonary embolism. Review the resting echo loop. Alongside a complete right-heart echocardiographic assessment, what is the first-line screening investigation for chronic thromboembolic pulmonary hypertension?",
     options: [
       'Stop anticoagulation immediately because normal resting PSAX rules out chronic thromboembolic disease',
       'Ventilation–perfusion (V/Q) lung scintigraphy combined with complete resting/stress right-heart echocardiographic assessment and referral to a PH/CTEPH centre if mismatched defects are present',
@@ -585,7 +585,7 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Coronary Angiography', siValue: 'Unobstructed epicardial coronary arteries' },
     ],
     clinicalVignette:
-      'A 68-year-old man who presented with severe accidental hypothermia (29.8°C) and acute global LV systolic dysfunction (LVEF 28%, unobstructed coronaries) has been successfully rewarmed to 36.8°C without sustained ventricular arrhythmias. What is the most appropriate echocardiographic and clinical management strategy regarding primary-prevention ICD implantation?',
+      "A man presents with severe accidental hypothermia. Review the admission echo loop. His separately measured admission left ventricular ejection fraction was below 35%, with unobstructed coronaries. He has since been rewarmed and has had no sustained ventricular arrhythmia. What is the appropriate reassessment strategy before deciding on a primary-prevention ICD?",
     options: [
       'Implant a primary-prevention ICD immediately prior to hospital discharge because initial LVEF was ≤35%',
       'Permanently withhold repeat echocardiography because acute hypothermia always causes irreversible myocardial necrosis',

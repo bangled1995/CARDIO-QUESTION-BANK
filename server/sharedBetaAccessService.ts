@@ -2151,6 +2151,23 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
 }
 
 const QUESTION_CLINICAL_MEDIA: Record<string, NonNullable<UnifiedSanitizedQuestion['clinicalMedia']>> = {
+  'ECG-EXP-048': [
+    { kind: 'image', src: 'https://litfl.com/wp-content/uploads/2018/08/ECG-Atrial-Fibrillation-coarse-flutter-waves-1024x497.jpg', label: '12-lead ECG A · Life in the Fast Lane' },
+    { kind: 'image', src: 'https://litfl.com/wp-content/uploads/2018/08/ECG-Atrial-Flutter-with-2-1-Block-1--1024x522.jpg', label: '12-lead ECG B · Life in the Fast Lane' },
+  ],
+  'ECG-EXP-049': [{
+    kind: 'image', src: 'https://litfl.com/wp-content/uploads/2018/08/ECG-Atrial-Flutter-with-2-1-Block-1--1024x522.jpg', label: '12-lead ECG · Life in the Fast Lane',
+  }],
+  cardio_echo_q_010: [{
+    kind: 'video', src: '/clinical-examples/echo-05.mp4', label: 'Admission echocardiogram',
+  }],
+  cardio_echo_q_032: [{
+    kind: 'video', src: '/clinical-examples/echo-16.mp4', label: 'Illustrative apical four-chamber echocardiogram',
+  }],
+  cardio_echo_q_034: [
+    { kind: 'video', src: '/clinical-examples/echo-01.mp4', label: 'Resting short-axis view' },
+    { kind: 'video', src: '/clinical-examples/echo-17.mp4', label: 'Peak-exercise short-axis view' },
+  ],
   cardio_echo_exp_002: [{
     kind: 'video', src: '/clinical-examples/echo-02.mp4', label: 'Apical four-chamber comparison loop',
   }],
@@ -2190,7 +2207,7 @@ function sanitizeBetaQuestion(q: BetaProtectedQuestionRecord): UnifiedSanitizedQ
     workflowStatus: q.workflowStatus,
     published: false,
     isDraftPreview: true,
-    hasLinkedMedia: q.hasLinkedMedia,
+    hasLinkedMedia: Boolean(clinicalMedia?.length) || q.hasLinkedMedia,
     ...(clinicalMedia ? { clinicalMedia } : {}),
     ...(requiresUnavailableMedia ? { requiresUnavailableMedia: true } : {}),
     scenarioDisclosure: q.scenarioDisclosure,
