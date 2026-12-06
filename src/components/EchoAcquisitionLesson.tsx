@@ -70,8 +70,16 @@ export function EchoAcquisitionLesson() {
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li><a className={link} href="https://www.pocus101.com/cardiac-ultrasound-echocardiography-made-easy-step-by-step-guide/" target="_blank" rel="noreferrer">POCUS 101 bedside scanning guide and videos</a></li>
           <li><a className={link} href="https://www.pragueicu.com/education/echo-academy" target="_blank" rel="noreferrer">Prague ICU Echo Academy</a></li>
-          <li><a className={link} href="https://youtu.be/fsRrC53sWus" target="_blank" rel="noreferrer">Watch the first supplied video on YouTube</a></li>
-          <li><a className={link} href="https://youtu.be/qog_nZAKqYU" target="_blank" rel="noreferrer">Watch the second supplied video on YouTube</a></li>
+          <li>
+            <a className={link} href="https://youtu.be/fsRrC53sWus" target="_blank" rel="noreferrer">Stanford Medicine 25: bedside cardiac ultrasound</a>
+            <p>Start with patient positioning and the standard windows, then watch how the same views are used to assess ventricular function and the pericardium.</p>
+            <a className={link} href="https://youtu.be/fsRrC53sWus?t=622" target="_blank" rel="noreferrer">Jump to LV systolic dysfunction (10:22)</a>
+          </li>
+          <li>
+            <a className={link} href="https://youtu.be/qog_nZAKqYU" target="_blank" rel="noreferrer">Dr. Sam’s Imaging Library: probe positioning and scanning</a>
+            <p>Watch the probe movements for parasternal, apical, subcostal and suprasternal views.</p>
+            <a className={link} href="https://youtu.be/qog_nZAKqYU?t=313" target="_blank" rel="noreferrer">Jump to the short-axis sweep (5:13)</a>
+          </li>
           <li><a className={link} href="https://www.asecho.org/wp-content/uploads/2025/04/2019_Comprehensive-TTE.pdf" target="_blank" rel="noreferrer">ASE comprehensive adult transthoracic echo protocol</a></li>
         </ul>
       </details>
