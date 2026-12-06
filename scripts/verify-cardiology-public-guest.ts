@@ -547,6 +547,22 @@ try {
     'Two 40-question blocks; the answered question was excluded from the next block.'
   );
 
+  const eligibleQuestions = auditExport.questions.filter((question) => question.guestEligible);
+  const incompleteFeedback = eligibleQuestions.filter(({ options, correctIndex, rationales, references }) =>
+    !rationales.correctAnswerExplanation.trim() ||
+    options.some((_, index) =>
+      index !== correctIndex &&
+      !rationales.incorrectOptionExplanations[String(index) as '0' | '1' | '2' | '3' | '4']?.trim()
+    ) ||
+    (references.guidelines.length === 0 && references.trials.length === 0)
+  );
+  record(
+    'PG-FEEDBACK-COVERAGE',
+    'Guest items have keyed explanations, distractor explanations and reference metadata',
+    incompleteFeedback.length === 0,
+    `checked=${eligibleQuestions.length}, incomplete=${incompleteFeedback.length}`
+  );
+
   const failed = results.filter((r) => !r.passed);
   console.log(`\nSummary: ${results.length - failed.length}/${results.length} checks passed.`);
   if (failed.length > 0) {

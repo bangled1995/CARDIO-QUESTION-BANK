@@ -81,6 +81,24 @@ export const VISUAL_CASE_MODALITIES: ReadonlyArray<VisualCaseModalityCard> = [
   },
 ];
 
+const PUBLIC_CLINICAL_EXAMPLES: Partial<Record<CardiologyPracticeBankKey, { title: string; url: string }[]>> = {
+  ecg: [
+    { title: 'Wellens pattern ECG examples · LITFL', url: 'https://litfl.com/wellens-syndrome-ecg-library/' },
+    { title: 'ECG image library · LITFL', url: 'https://litfl.com/ecg-library/' },
+  ],
+  echo: [
+    { title: 'Basic echo views and video loops · LITFL', url: 'https://litfl.com/pocus-made-easy-basic-echo/' },
+    { title: 'Short-axis cine loops before and during exercise · Cotrim et al.', url: 'https://link.springer.com/article/10.1186/1476-7120-5-50' },
+  ],
+  angio: [
+    { title: 'Coronary dissection angiograms and cine supplements · Rajab et al.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2958892/' },
+    { title: 'Proximal LAD angiography before and after PCI · Figures 2–3', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6683594/' },
+  ],
+  cmr: [
+    { title: 'Asymmetric hypertrophic cardiomyopathy · Radiopaedia', url: 'https://radiopaedia.org/articles/asymmetric-hypertrophic-cardiomyopathy?lang=us' },
+  ],
+};
+
 export const CardiologyVisualCasesHub: React.FC = () => {
   const { setActiveModule, launchQBankWithFilter, publicGuestStatus, betaAccess } = useCardiology();
 
@@ -108,6 +126,7 @@ export const CardiologyVisualCasesHub: React.FC = () => {
         {VISUAL_CASE_MODALITIES.map((mod) => {
           const Icon = mod.icon;
           const bankCount = getBankCount(mod.bankKey);
+          const examples = PUBLIC_CLINICAL_EXAMPLES[mod.bankKey];
 
           return (
             <article
@@ -136,6 +155,22 @@ export const CardiologyVisualCasesHub: React.FC = () => {
                 </div>
 
                 <p className="text-xs text-slate-500 dark:text-slate-400">{mod.highlights}</p>
+                {examples && (
+                  <div className="space-y-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
+                    <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                      Published clinical examples · external sources
+                    </h3>
+                    <ul className="space-y-1 text-xs">
+                      {examples.map(({ title, url }) => (
+                        <li key={url}>
+                          <a href={url} target="_blank" rel="noopener noreferrer" className="text-sky-800 underline dark:text-sky-300">
+                            {title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">

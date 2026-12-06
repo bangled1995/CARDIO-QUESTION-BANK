@@ -233,11 +233,15 @@ const StructuredRationalePanel: React.FC<StructuredRationaleProps> = ({
         return {
           id,
           label: entry ? `${entry.name} (${entry.journal}, ${entry.publicationYear})` : id,
-          detail: entry?.mainResults,
+          url: entry?.doi ? `https://doi.org/${entry.doi}` : undefined,
         };
       }),
     [trialReferenceIds]
   );
+
+  const selectedDistractor = status === 'incorrect'
+    ? distractorEntries.find((entry) => entry.idx === selectedIndex)
+    : undefined;
 
   const handleCopyQuestionId = async () => {
     try {
@@ -286,6 +290,15 @@ const StructuredRationalePanel: React.FC<StructuredRationaleProps> = ({
         )}
       </div>
 
+      {selectedDistractor && (
+        <div className="rounded-lg border border-rose-200 bg-rose-50 p-3 dark:border-rose-900 dark:bg-rose-950/30">
+          <h4 className="text-xs font-semibold text-rose-900 dark:text-rose-200">
+            Why your answer ({selectedDistractor.letter}) was incorrect
+          </h4>
+          <p className="mt-1 text-slate-700 dark:text-slate-300">{selectedDistractor.rationale}</p>
+        </div>
+      )}
+
       {/* 2. Detailed Explanation */}
       <div className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2">
         <h4 className="text-xs font-semibold text-[#0B1F3A] dark:text-white">
@@ -317,7 +330,7 @@ const StructuredRationalePanel: React.FC<StructuredRationaleProps> = ({
             onClick={() => setShowDistractors((v) => !v)}
             className="w-full flex items-center justify-between text-left text-xs font-semibold text-[#0B1F3A] dark:text-white hover:text-[#9F1239] dark:hover:text-rose-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F1239] rounded"
           >
-            <span>Distractor rationales ({distractorEntries.length} options)</span>
+            <span>Why the other answers are incorrect ({distractorEntries.length} options)</span>
             {showDistractors ? (
               <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
             ) : (
@@ -375,7 +388,13 @@ const StructuredRationalePanel: React.FC<StructuredRationaleProps> = ({
                 <span className="text-slate-400" aria-hidden="true">
                   ·
                 </span>
-                <span>{t.label}</span>
+                {t.url ? (
+                  <a href={t.url} target="_blank" rel="noopener noreferrer" className="underline">
+                    {t.label}
+                  </a>
+                ) : (
+                  <span>{t.label}</span>
+                )}
               </li>
             ))}
           </ul>
