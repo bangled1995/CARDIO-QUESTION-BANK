@@ -2151,6 +2151,12 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
 }
 
 const QUESTION_CLINICAL_MEDIA: Record<string, NonNullable<UnifiedSanitizedQuestion['clinicalMedia']>> = {
+  cardio_echo_exp_002: [{
+    kind: 'video', src: '/clinical-examples/echo-02.mp4', label: 'Apical four-chamber comparison loop',
+  }],
+  cardio_echo_exp_020: [{
+    kind: 'video', src: '/clinical-examples/echo-11.mp4', label: 'Apical four-chamber comparison loop',
+  }],
   cardio_echo_q_002: [{
     kind: 'video', src: '/clinical-examples/echo-01.mp4', label: 'Resting short-axis view',
   }],

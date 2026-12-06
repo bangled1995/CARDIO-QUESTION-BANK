@@ -5,7 +5,23 @@ type ClinicalMedia = {
   source: string;
   sourceLabel: string;
   kind: 'video' | 'image';
+  licenseVersion?: '2.0' | '3.0';
 };
+
+function clinicalClip(
+  id: string,
+  title: string,
+  observation: string,
+  doi: string,
+  sourceLabel: string,
+  licenseVersion: '2.0' | '3.0' = '2.0'
+): ClinicalMedia {
+  return {
+    title, observation, sourceLabel, licenseVersion, kind: 'video',
+    src: `/clinical-examples/${id}.mp4`,
+    source: `https://doi.org/${doi}`,
+  };
+}
 
 const ECHO_SOURCE = 'https://link.springer.com/article/10.1186/1476-7120-5-50';
 const ANGIO_SOURCE = 'https://link.springer.com/article/10.1186/1749-8090-5-78';
@@ -45,6 +61,16 @@ export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }
         sourceLabel: 'Aggeli et al. · Additional file 4',
         kind: 'video',
       },
+      clinicalClip('echo-02', 'Apical four-chamber view in a stress echo study', 'Identify both ventricles, both atria and the atrioventricular valves.', '10.1186/1476-7120-8-10', 'Pratali et al. · Additional file 1'),
+      clinicalClip('echo-03', 'Apical view in a heart failure tissue Doppler study', 'Identify the mitral annulus and use the source study for tissue Doppler measurements.', '10.1186/1476-7120-6-45', 'Knebel et al. · Additional file 1'),
+      clinicalClip('echo-04', 'Right ventricle in systemic sclerosis · first view', 'Inspect right ventricular free-wall motion and compare with the companion clip.', '10.1186/1476-7120-8-3', 'Schattke et al. · Additional file 1'),
+      clinicalClip('echo-18', 'Right ventricle in systemic sclerosis · companion view', 'Use the two views to practise describing right ventricular motion.', '10.1186/1476-7120-8-3', 'Schattke et al. · Additional file 2'),
+      clinicalClip('echo-08', 'Hypertrophic cardiomyopathy with apical aneurysm', 'Inspect the mid-ventricular cavity and the apex throughout the cardiac cycle.', '10.1186/1476-7120-7-26', 'Efthimiadis et al. · Additional file 1'),
+      clinicalClip('echo-10', 'Apical five-chamber view in an exercise echo study', 'Follow the left ventricular outflow tract. Consult the article for the measured exercise gradients.', '10.1186/1476-7120-6-3', 'Cotrim et al. · Additional file 1'),
+      clinicalClip('echo-11', 'Regional wall motion in acute myocardial infarction', 'Compare systolic motion in the visible segments. The article relates wall motion to strain.', '10.1186/1476-7120-8-2', 'Rosendahl et al. · Additional file 1'),
+      clinicalClip('echo-14', 'An aortic bioprosthesis on parasternal long-axis echo', 'Locate the prosthesis and assess motion qualitatively. Consult the article for Doppler data.', '10.1186/1476-7120-9-37', 'Minardi et al. · Additional file 1'),
+      clinicalClip('echo-15', 'Accessory mitral valve tissue', 'Follow the mitral apparatus during the cardiac cycle and note where the accessory tissue moves.', '10.1186/1752-1947-6-292', 'Nikolic et al. · Additional file 1'),
+      clinicalClip('echo-16', 'Echocardiography in infective endocarditis', 'Review valve motion and use the published case to compare the reported findings.', '10.1186/2036-7902-5-1', 'Seif et al. · Additional file 7'),
     ],
   },
   {
@@ -82,6 +108,11 @@ export const CLINICAL_MEDIA_GROUPS: { title: string; examples: ClinicalMedia[] }
         sourceLabel: 'Gian et al. · Additional file 1',
         kind: 'video',
       },
+      clinicalClip('angio-02', 'Left coronary system in a Chagas cardiomyopathy case', 'Trace the branching of the left coronary artery and compare with the reported absence of significant coronary disease.', '10.1155/2013/213104', 'Grillo et al. · Movie 1', '3.0'),
+      clinicalClip('angio-05a', 'Anomalous left coronary origin · first projection', 'Follow the contrast through the left coronary system before comparing the second projection.', '10.1155/2016/2097174', 'Kuno et al. · Supplementary video 1', '3.0'),
+      clinicalClip('angio-05b', 'Anomalous left coronary origin · second projection', 'Compare the LAD with the first view and identify the reported mid-vessel narrowing.', '10.1155/2016/2097174', 'Kuno et al. · Supplementary video 2', '3.0'),
+      clinicalClip('angio-09', 'Left coronary artery arising from the pulmonary artery', 'Look for collateral filling of the left coronary system on the recorded injection.', '10.1186/1752-1947-6-12', 'Separham and Aliakbarzadeh · Additional file 1'),
+      clinicalClip('angio-10', 'Dominant right coronary artery in left main hypoplasia', 'Follow the right coronary branches. Use the source report to assess the left main finding.', '10.1155/2016/4156581', 'Kenar Tiryakioglu et al. · Movie 1', '3.0'),
     ],
   },
   {
@@ -134,7 +165,7 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
                     playsInline
                     loop
                     muted
-                    preload="metadata"
+                    preload="none"
                   />
                 ) : (
                   <a href={example.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ECG: ${example.title}`}>
@@ -147,7 +178,7 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
                   <p className="text-xs">
                     <a href={example.source} target="_blank" rel="noopener noreferrer" className="underline">{example.sourceLabel}</a>
                     {example.kind === 'video' && (
-                      <> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer" className="underline">CC BY 2.0</a> · converted to MP4</>
+                      <> · <a href={`https://creativecommons.org/licenses/by/${example.licenseVersion ?? '2.0'}/`} target="_blank" rel="noopener noreferrer" className="underline">CC BY {example.licenseVersion ?? '2.0'}</a> · converted to MP4</>
                     )}
                   </p>
                 </figcaption>

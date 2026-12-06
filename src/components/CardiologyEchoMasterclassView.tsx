@@ -802,8 +802,19 @@ export function CardiologyEchoMasterclassView() {
         </div>
       )}
 
-      {(activeSection === 'case-library' || activeSection === 'standard-views') && (
-        <ClinicalMediaGallery group="Echo loops" />
+      {activeSection === 'case-library' && <ClinicalMediaGallery group="Echo loops" />}
+      {activeSection === 'standard-views' && (
+        <ClinicalMediaGallery group="Echo loops" clips={[
+          '/clinical-examples/echo-01.mp4', '/clinical-examples/echo-02.mp4',
+          '/clinical-examples/echo-05.mp4', '/clinical-examples/echo-08.mp4',
+          '/clinical-examples/echo-10.mp4',
+        ]} />
+      )}
+      {activeSection === 'doppler-interpretation' && (
+        <ClinicalMediaGallery group="Echo loops" clips={[
+          '/clinical-examples/echo-03.mp4', '/clinical-examples/echo-10.mp4',
+          '/clinical-examples/echo-14.mp4',
+        ]} />
       )}
 
       {/* SECTION 3B: PHASE 4D ECHO QUESTION BANK */}

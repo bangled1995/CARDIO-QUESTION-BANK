@@ -565,7 +565,10 @@ try {
 
   const visualTestIp = '192.0.2.41';
   const { guestToken: visualTestToken } = issuePublicGuestToken(visualTestIp);
-  const matchedMediaIds = ['cardio_echo_q_002', 'cardio_echo_exp_003', 'cardio_angio_q_006', 'cardio_angio_q_007'];
+  const matchedMediaIds = [
+    'cardio_echo_q_002', 'cardio_echo_exp_002', 'cardio_echo_exp_003', 'cardio_echo_exp_020',
+    'cardio_angio_q_006', 'cardio_angio_q_007',
+  ];
   const { questions: visualQuestions } = createPublicGuestSession(visualTestToken, visualTestIp, {
     preset: 'custom',
     mode: 'tutor',
