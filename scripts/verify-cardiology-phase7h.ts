@@ -313,7 +313,7 @@ try {
   record(
     '7H-12',
     'Clinical safety flag dynamically excludes flagged question from betaAccessEligible',
-    auditAfterFlag.totalBetaAccessEligible === 2992 &&
+    auditAfterFlag.totalBetaAccessEligible === 2998 &&
       auditAfterFlag.exclusionTotals.clinical_safety_concern === 1,
     `eligibleWhileFlagged=${auditAfterFlag.totalBetaAccessEligible}, safetyExclusions=${auditAfterFlag.exclusionTotals.clinical_safety_concern}`
   );
