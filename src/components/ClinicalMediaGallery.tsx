@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { ClinicalLoopGif, clinicalLoopGifSource } from './ClinicalLoopGif';
 import echopediaLoops from './echopediaLoops.json';
 import echoSupplementLoops from './echoSupplementLoops.json';
 import echoPocusLoops from './echoPocusLoops.json';
@@ -227,7 +228,7 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
           Clinical recordings
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          Play the loops or open an ECG at full size. The clips are for visual interpretation.
+          Animations repeat automatically unless reduced motion is enabled. Open an ECG to see it at full size.
         </p>
       </header>
       {groups.map(({ title, examples }) => {
@@ -264,7 +265,9 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
                     </ul>
                   )}
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {section.examples.map((example) => (
+                  {section.examples.map((example) => {
+                    const gif = clinicalLoopGifSource(example.src);
+                    return (
                     <figure
                       key={example.src}
                       id={clips ? undefined : section.label === 'Normal loops' && example.src === '/clinical-examples/angio-nazir-4.mp4'
@@ -274,7 +277,9 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
                           : ECHO_CASE_LINKS[example.src]?.id}
                       className="scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1B30]"
                     >
-                      {example.kind === 'video' ? (
+                      {gif ? (
+                        <ClinicalLoopGif gif={gif} label={example.title} className="aspect-video w-full object-contain bg-black" />
+                      ) : example.kind === 'video' ? (
                         <video
                           aria-label={example.title}
                           className="aspect-video w-full bg-black object-contain"
@@ -296,12 +301,13 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
                         <p className="text-xs">
                           <a href={example.source} target="_blank" rel="noopener noreferrer" className="underline">{example.sourceLabel}</a>
                           {example.kind === 'video' && (
-                            <> · <ClinicalMediaLicense media={example} />{example.src.endsWith('.mp4') && ' · encoded for web playback'}</>
+                            <> · <ClinicalMediaLicense media={example} />{gif ? ' · converted to looping GIF' : example.src.endsWith('.mp4') && ' · encoded for web playback'}</>
                           )}
                         </p>
                       </figcaption>
                     </figure>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}

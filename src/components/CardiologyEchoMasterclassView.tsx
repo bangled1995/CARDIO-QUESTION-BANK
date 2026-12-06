@@ -49,6 +49,7 @@ import { EchoQuestionLibrary } from './echo/EchoQuestionLibrary';
 import { EchoStructuredInterpretationForm } from './echo/EchoStructuredInterpretationForm';
 import { InteractiveEchoViewer } from './echo/InteractiveEchoViewer';
 import { CLINICAL_MEDIA_GROUPS, ClinicalMediaGallery, ClinicalMediaLicense } from './ClinicalMediaGallery';
+import { EchoAcquisitionLesson } from './EchoAcquisitionLesson';
 
 const interpretationCases = CLINICAL_MEDIA_GROUPS.find(({ title }) => title === 'Echo loops')!.examples;
 
@@ -333,6 +334,7 @@ export function CardiologyEchoMasterclassView() {
       {/* SECTION 1: ECHO LEARNING CENTRE */}
       {activeSection === 'learning-centre' && (
         <div className="space-y-6">
+          <EchoAcquisitionLesson />
           <div className="bg-white dark:bg-[#0D1B30] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>

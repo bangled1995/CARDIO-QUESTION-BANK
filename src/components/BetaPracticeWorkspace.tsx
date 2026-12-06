@@ -1,3 +1,4 @@
+import { ClinicalLoopGif, clinicalLoopGifSource } from './ClinicalLoopGif';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -1740,9 +1741,13 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
             {currentQuestion.stem}
           </p>
 
-          {currentQuestion.clinicalMedia?.map((media) => (
+          {currentQuestion.clinicalMedia?.map((media) => {
+            const gif = clinicalLoopGifSource(media.src);
+            return (
             <figure key={media.src} className="space-y-2">
-              {media.kind === 'video' ? (
+              {gif ? (
+                <ClinicalLoopGif gif={gif} label={media.label} className="max-h-96 min-h-24 w-full rounded-lg bg-black object-contain" />
+              ) : media.kind === 'video' ? (
                 <video aria-label={media.label} className="max-h-96 w-full rounded-lg bg-black object-contain" src={media.src} controls playsInline loop muted preload="metadata" />
               ) : (
                 <a href={media.src} target="_blank" rel="noopener noreferrer">
@@ -1751,7 +1756,8 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
               )}
               <figcaption className="text-xs text-slate-600 dark:text-slate-300">{media.label}</figcaption>
             </figure>
-          ))}
+            );
+          })}
           {currentQuestion.requiresUnavailableMedia && (
             <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
               The recording or image referenced by this question is unavailable. You can skip this question.
