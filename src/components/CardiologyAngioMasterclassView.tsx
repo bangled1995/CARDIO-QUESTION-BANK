@@ -195,7 +195,7 @@ export const CardiologyAngioMasterclassView: React.FC = () => {
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {libraryMeta.publishedCount > 0
                 ? `${libraryMeta.publishedCount} clinical angiogram cases available alongside interactive schematic simulators.`
-                : 'Public clinical angiogram recordings are awaiting specialist validation. Interactive coronary anatomy schematics, projection simulators, physiology labs, and IVUS/OCT modules are ready below.'}
+                : 'Play clinical angiograms in the Case Library. Practise coronary anatomy, projections, physiology and IVUS/OCT in the sections below.'}
             </p>
           </div>
           {isAdmin && (

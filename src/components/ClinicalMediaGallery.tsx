@@ -18,6 +18,17 @@ type ClinicalMedia = {
   section?: 'normal' | 'pathological' | 'other';
 };
 
+export function ClinicalMediaLicense({ media }: { media: ClinicalMedia }) {
+  const family = media.shareAlike ? 'by-sa' : 'by';
+  const version = media.licenseVersion ?? '2.0';
+  const label = `CC BY${media.shareAlike ? '-SA' : ''}${media.licenseStatement ? '' : ` ${version}`}`;
+  return (
+    <a href={media.licenseStatement ?? `https://creativecommons.org/licenses/${family}/${version}/`} target="_blank" rel="noopener noreferrer" className="underline">
+      {label}
+    </a>
+  );
+}
+
 function clinicalClip(
   id: string,
   title: string,
@@ -285,7 +296,7 @@ export function ClinicalMediaGallery({ group, clips }: { group?: string; clips?:
                         <p className="text-xs">
                           <a href={example.source} target="_blank" rel="noopener noreferrer" className="underline">{example.sourceLabel}</a>
                           {example.kind === 'video' && (
-                            <> · <a href={example.licenseStatement ?? `https://creativecommons.org/licenses/${example.shareAlike ? 'by-sa' : 'by'}/${example.licenseVersion ?? '2.0'}/`} target="_blank" rel="noopener noreferrer" className="underline">CC BY{example.shareAlike ? '-SA' : ''}{!example.licenseStatement && ` ${example.licenseVersion ?? '2.0'}`}</a>{example.src.endsWith('.mp4') && ' · encoded for web playback'}</>
+                            <> · <ClinicalMediaLicense media={example} />{example.src.endsWith('.mp4') && ' · encoded for web playback'}</>
                           )}
                         </p>
                       </figcaption>

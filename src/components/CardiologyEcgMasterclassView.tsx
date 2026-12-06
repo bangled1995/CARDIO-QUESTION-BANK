@@ -416,7 +416,7 @@ export const CardiologyEcgMasterclassView: React.FC = () => {
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {publishedCases.length > 0
               ? `${publishedCases.length} clinical ECG recordings available alongside the interactive 12-lead simulator.`
-              : 'Public clinical ECG recordings are awaiting specialist validation. Interactive simulated 12-lead waveforms, calipers, calculators, and practice questions are ready below.'}
+              : 'Open clinical ECG examples in the case library. Use simulated 12-lead recordings and calipers for measurement practice.'}
           </p>
         </div>
 

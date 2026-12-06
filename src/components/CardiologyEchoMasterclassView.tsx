@@ -48,7 +48,7 @@ import { EchoPerformanceAnalyticsView } from './echo/EchoPerformanceAnalyticsVie
 import { EchoQuestionLibrary } from './echo/EchoQuestionLibrary';
 import { EchoStructuredInterpretationForm } from './echo/EchoStructuredInterpretationForm';
 import { InteractiveEchoViewer } from './echo/InteractiveEchoViewer';
-import { CLINICAL_MEDIA_GROUPS, ClinicalMediaGallery } from './ClinicalMediaGallery';
+import { CLINICAL_MEDIA_GROUPS, ClinicalMediaGallery, ClinicalMediaLicense } from './ClinicalMediaGallery';
 
 const interpretationCases = CLINICAL_MEDIA_GROUPS.find(({ title }) => title === 'Echo loops')!.examples;
 
@@ -287,7 +287,7 @@ export function CardiologyEchoMasterclassView() {
             <p className="text-xs text-slate-500 dark:text-slate-400 pt-0.5">
               {publishedCases.length > 0
                 ? `${publishedCases.length} clinical echo cases available alongside the interactive simulator and calculation lab.`
-                : 'Public clinical echo recordings are awaiting specialist review. Calibrated simulated fixtures, standard view guides, Doppler drills, and calculators are ready below.'}
+                : 'Play clinical recordings in the Case Library. Use the calibrated simulation exercises for measurements and calculator practice.'}
             </p>
           </div>
 
@@ -824,9 +824,21 @@ export function CardiologyEchoMasterclassView() {
               />
               <a href="https://www.youtube.com/watch?v=uHfSV49MmDw" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm underline">Open original recording · Ultrasound videos</a>
             </details>
+            <details>
+              <summary className="cursor-pointer font-medium">Compare normal pulmonary flow and regurgitation</summary>
+              <iframe
+                className="mt-3 aspect-video w-full max-w-2xl rounded-lg bg-black"
+                title="Normal pulmonary valve and pulmonary regurgitation comparison"
+                src="https://www.youtube-nocookie.com/embed/yeYSX0Ps9I8?start=1763"
+                loading="lazy"
+                allowFullScreen
+              />
+              <a href="https://www.youtube.com/watch?v=yeYSX0Ps9I8&t=1763s" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm underline">Open pulmonary valve chapter · Dr. Sam’s Imaging Library</a>
+            </details>
             <ul className="list-disc space-y-1 pl-5 text-sm text-slate-600 dark:text-slate-300">
               <li>Mitral and tricuspid valves. Follow forward flow from the atrium to the ventricle during diastole.</li>
               <li>Aortic valve. Follow flow from the left ventricular outflow tract into the aorta during systole. Check for reverse flow during diastole.</li>
+              <li>Pulmonary valve. Follow systolic flow from the right ventricular outflow tract into the pulmonary artery. Compare with diastolic reverse flow in pulmonary regurgitation.</li>
               <li>Use the colour map and the cardiac cycle to identify flow direction. Compare the example with the pathological recordings below.</li>
             </ul>
           </section>
@@ -908,9 +920,7 @@ export function CardiologyEchoMasterclassView() {
                 {interpretationCase.sourceLabel}
               </a>
               {' · '}
-              <a className="text-sm underline" href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">
-                CC BY 2.0
-              </a>
+              <span className="text-sm"><ClinicalMediaLicense media={interpretationCase} /></span>
             </section>
           )}
         </div>
