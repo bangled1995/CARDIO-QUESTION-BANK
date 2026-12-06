@@ -32,7 +32,6 @@ import type { CardiologyQuestionDifficulty } from '../types/cardiology';
 import {
   ECHO_MODALITY_LABELS,
   ECHO_STANDARD_VIEWS,
-  ECHO_TEST_FIXTURE_BANNER,
   type CardiologyEchoLearnerCaseDoc,
   type EchoImagingModality,
   type EchoStandardView,
@@ -49,6 +48,9 @@ import { EchoPerformanceAnalyticsView } from './echo/EchoPerformanceAnalyticsVie
 import { EchoQuestionLibrary } from './echo/EchoQuestionLibrary';
 import { EchoStructuredInterpretationForm } from './echo/EchoStructuredInterpretationForm';
 import { InteractiveEchoViewer } from './echo/InteractiveEchoViewer';
+import { CLINICAL_MEDIA_GROUPS, ClinicalMediaGallery } from './ClinicalMediaGallery';
+
+const interpretationCases = CLINICAL_MEDIA_GROUPS.find(({ title }) => title === 'Echo loops')!.examples;
 
 type EchoSectionId =
   | 'learning-centre'
@@ -117,6 +119,10 @@ export function CardiologyEchoMasterclassView() {
     ECHO_SOFTWARE_TEST_FIXTURES[0].id
   );
   const [fixtureAnswerRevealed, setFixtureAnswerRevealed] = useState(false);
+  const [interpretationCaseIndex, setInterpretationCaseIndex] = useState(0);
+  const [interpretationReviewed, setInterpretationReviewed] = useState(false);
+  const interpretationCase = interpretationCases[interpretationCaseIndex];
+  const interpretationStorageKey = `${CARDIOLOGY_STORAGE_KEYS.echoDraftInterpretation}:${interpretationCase.src}`;
   const [caliperHandoffs, setCaliperHandoffs] = useState<EchoCaliperHandoffPayload[]>([]);
 
   const handleReceiveCaliperHandoff = (handoff: EchoCaliperHandoffPayload) => {
@@ -127,7 +133,8 @@ export function CardiologyEchoMasterclassView() {
   // Structured 25-field draft persisted strictly in cm_* storage
   const [interpretationDraft, setInterpretationDraft] = useState<StructuredEchoInterpretation>(() => {
     try {
-      const raw = localStorage.getItem(CARDIOLOGY_STORAGE_KEYS.echoDraftInterpretation);
+      const raw = localStorage.getItem(interpretationStorageKey) ??
+        localStorage.getItem(CARDIOLOGY_STORAGE_KEYS.echoDraftInterpretation);
       if (raw) {
         return { ...createEmptyStructuredEchoInterpretation(), ...JSON.parse(raw) };
       }
@@ -140,13 +147,28 @@ export function CardiologyEchoMasterclassView() {
   useEffect(() => {
     try {
       localStorage.setItem(
-        CARDIOLOGY_STORAGE_KEYS.echoDraftInterpretation,
+        interpretationStorageKey,
         JSON.stringify(interpretationDraft)
       );
     } catch {
       // ignore storage quota failure
     }
-  }, [interpretationDraft]);
+  }, [interpretationDraft, interpretationStorageKey]);
+
+  const selectInterpretationCase = (index: number) => {
+    const empty = createEmptyStructuredEchoInterpretation();
+    let draft = empty;
+    try {
+      const key = `${CARDIOLOGY_STORAGE_KEYS.echoDraftInterpretation}:${interpretationCases[index].src}`;
+      const raw = localStorage.getItem(key);
+      if (raw) draft = { ...empty, ...JSON.parse(raw) };
+    } catch {
+      // The form remains usable if browser storage is unavailable.
+    }
+    setInterpretationDraft(draft);
+    setInterpretationReviewed(false);
+    setInterpretationCaseIndex(index);
+  };
 
   useEffect(() => {
     let active = true;
@@ -247,9 +269,6 @@ export function CardiologyEchoMasterclassView() {
     ECHO_SOFTWARE_TEST_FIXTURES.find((f) => f.id === 'fixture-calibrated-spectral-grid') ||
     ECHO_SOFTWARE_TEST_FIXTURES[0];
 
-  const sequenceFixture =
-    ECHO_SOFTWARE_TEST_FIXTURES.find((f) => f.id === 'fixture-indexed-cine-sequence') ||
-    ECHO_SOFTWARE_TEST_FIXTURES[0];
 
   return (
     <div className="space-y-6">
@@ -783,6 +802,10 @@ export function CardiologyEchoMasterclassView() {
         </div>
       )}
 
+      {(activeSection === 'case-library' || activeSection === 'standard-views') && (
+        <ClinicalMediaGallery group="Echo loops" />
+      )}
+
       {/* SECTION 3B: PHASE 4D ECHO QUESTION BANK */}
       {activeSection === 'question-bank' && <EchoQuestionLibrary />}
 
@@ -795,29 +818,62 @@ export function CardiologyEchoMasterclassView() {
                 Structured Echocardiography Interpretation Practice
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                0 published clinical cases are currently live. You can practice the 25-field
-                systematic reporting template below alongside the simulated multi-view
-                test fixture.
+                Review the clinical loop, record what you can assess in the structured report,
+                then compare your observations with the published case.
               </p>
             </div>
-            <span className="text-xs font-mono text-amber-800 dark:text-amber-300">
-              {ECHO_TEST_FIXTURE_BANNER}
-            </span>
+            <label className="text-sm">
+              Clinical case
+              <select
+                className="ml-2 rounded-md border border-slate-300 bg-white p-2 dark:border-slate-700 dark:bg-[#091426]"
+                value={interpretationCaseIndex}
+                onChange={(event) => selectInterpretationCase(Number(event.target.value))}
+              >
+                {interpretationCases.map((example, index) => (
+                  <option key={example.src} value={index}>Case {index + 1}</option>
+                ))}
+              </select>
+            </label>
           </div>
 
-          <InteractiveEchoViewer
-            assets={sequenceFixture.assets}
-            annotations={sequenceFixture.sampleAnnotations}
-            referenceCycleMarkers={sequenceFixture.referenceCycleMarkers}
-            learnerMode={true}
-            answerSubmitted={false}
-            caseIdForCacheScope={sequenceFixture.id}
+          <video
+            key={interpretationCase.src}
+            aria-label={`Clinical echo case ${interpretationCaseIndex + 1}`}
+            className="max-h-[32rem] w-full rounded-xl bg-black"
+            src={interpretationCase.src}
+            controls
+            playsInline
+            loop
+            muted
+            preload="metadata"
           />
 
           <EchoStructuredInterpretationForm
             value={interpretationDraft}
             onChange={setInterpretationDraft}
           />
+          <button
+            type="button"
+            aria-expanded={interpretationReviewed}
+            onClick={() => setInterpretationReviewed((visible) => !visible)}
+            className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white dark:bg-[#9F1239]"
+          >
+            {interpretationReviewed ? 'Hide reference findings' : 'Review reference findings'}
+          </button>
+          {interpretationReviewed && (
+            <section className="space-y-2 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <h3 className="font-semibold">{interpretationCase.title}</h3>
+              <p className="text-sm">{interpretationCase.observation}</p>
+              <p className="text-sm">Use “Not assessable” for fields the available view cannot support.</p>
+              <a className="text-sm underline" href={interpretationCase.source} target="_blank" rel="noopener noreferrer">
+                {interpretationCase.sourceLabel}
+              </a>
+              {' · '}
+              <a className="text-sm underline" href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">
+                CC BY 2.0
+              </a>
+            </section>
+          )}
         </div>
       )}
 
@@ -831,9 +887,8 @@ export function CardiologyEchoMasterclassView() {
                   Echo Measurement Laboratory &amp; Calibration Verification Bench
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Uses deterministic non-clinical geometric targets to verify zoom/pan-invariant
-                  coordinate math, calibrated distance/angle/area/cycle tools, and mandatory
-                  quantitative lockout on uncalibrated media.
+                  Select a calibrated exercise, make a measurement, then show the reference
+                  values to check your work. You can send calibrated measurements to the calculator.
                 </p>
               </div>
               <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
@@ -843,7 +898,7 @@ export function CardiologyEchoMasterclassView() {
                   onChange={(e) => setFixtureAnswerRevealed(e.target.checked)}
                   className="accent-[#9F1239]"
                 />
-                <span>Simulate Post-Submission Reference Reveal</span>
+                <span>Show reference measurements and frame markers</span>
               </label>
             </div>
 
@@ -862,7 +917,7 @@ export function CardiologyEchoMasterclassView() {
                       : 'bg-slate-50 dark:bg-[#091426] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                   }`}
                 >
-                  {fixture.name}
+                  {fixture.name.replace(/^Test Fixture \d+ · /, '')}
                 </button>
               ))}
             </div>

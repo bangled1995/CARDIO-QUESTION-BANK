@@ -23,7 +23,7 @@ export const EducationalBetaBanner: React.FC = () => {
   return (
     <div
       role="note"
-      aria-label="Educational Beta Notice"
+      aria-label="Educational use notice"
       className="bg-amber-50/90 dark:bg-amber-950/35 border-b border-amber-200/80 dark:border-amber-900/60 px-4 sm:px-6 lg:px-8 py-2"
     >
       <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950 dark:text-amber-200">
@@ -33,7 +33,7 @@ export const EducationalBetaBanner: React.FC = () => {
             aria-hidden="true"
           />
           <span className="leading-snug">
-            Educational Beta — postgraduate cardiology study material; beta items may not yet have independent specialist clinical validation and do not replace clinical judgement.
+            Postgraduate cardiology study material. Some questions are awaiting independent clinical validation. For clinical decisions, consult the current guideline.
           </span>
         </div>
         {isAdminPreview && (

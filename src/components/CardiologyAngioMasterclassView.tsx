@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useCardiology } from '../context/CardiologyContext';
+import { ClinicalMediaGallery } from './ClinicalMediaGallery';
 import {
   ANGIO_LESION_MORPHOLOGY_MODULES,
   createEmptyStructuredAngioInterpretation,
@@ -234,9 +235,12 @@ export const CardiologyAngioMasterclassView: React.FC = () => {
       </div>
 
       {/* Section Content */}
-      {activeSection === 'anatomy-explorer' && <CoronaryAnatomyExplorer />}
+      {activeSection === 'anatomy-explorer' && <><CoronaryAnatomyExplorer /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-01.mp4']} /></>}
 
-      {activeSection === 'standard-projections' && <AngioProjectionsGuide />}
+      {activeSection === 'standard-projections' && <><AngioProjectionsGuide /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-01.mp4', '/clinical-examples/angio-04.mp4']} /></>}
+
+      {activeSection === 'case-library' && <ClinicalMediaGallery group="Coronary angiograms" />}
+      {activeSection === 'lesion-interpretation' && <ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-04.mp4', '/clinical-examples/angio-06.mp4', '/clinical-examples/angio-08.mp4']} />}
 
       {activeSection === 'case-library' && (
         <div className="space-y-5">
@@ -462,7 +466,7 @@ export const CardiologyAngioMasterclassView: React.FC = () => {
 
       {activeSection === 'ivus-oct' && <IvusOctLearningCentre />}
 
-      {activeSection === 'pci-revasc' && <PciRevascularisationCentre />}
+      {activeSection === 'pci-revasc' && <><PciRevascularisationCentre /><ClinicalMediaGallery group="Coronary angiograms" clips={['/clinical-examples/angio-06.mp4']} /></>}
 
       {activeSection === 'question-bank' && <AngioQuestionBankView />}
 

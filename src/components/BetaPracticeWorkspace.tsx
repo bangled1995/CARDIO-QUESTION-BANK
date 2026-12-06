@@ -1433,7 +1433,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
             <div>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Practice summary · Elapsed {Math.floor(completionReport.elapsedSeconds / 60)}m{' '}
-                {completionReport.elapsedSeconds % 60}s · Educational Beta (unvalidated)
+                {completionReport.elapsedSeconds % 60}s · Educational practice
               </p>
               <h1 className="font-display text-xl font-bold text-[#0B1F3A] dark:text-white mt-0.5">
                 {fullBankPractice ? 'Full bank practice · Block review' : completionReport.title}
