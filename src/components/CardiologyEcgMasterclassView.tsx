@@ -53,6 +53,7 @@ import {
   loadExternalEcgWaveform,
 } from '../utils/ecgWaveformLoader';
 import { EcgCalculatorsPanel } from './ecg/EcgCalculatorsPanel';
+import { LitflEcgLibrary } from './LitflEcgLibrary';
 import { EcgExaminationCentre } from './ecg/EcgExaminationCentre';
 import { EcgMeasurementChallengeView } from './ecg/EcgMeasurementChallengeView';
 import { EcgQuestionWorkspace } from './ecg/EcgQuestionWorkspace';
@@ -769,6 +770,7 @@ export const CardiologyEcgMasterclassView: React.FC = () => {
       {/* =================================================================== */}
       {activeTab === 'library' && (
         <section className="space-y-4">
+          <LitflEcgLibrary />
           {casesError && (
             <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/70 dark:bg-rose-950/30 p-4 text-xs text-rose-900 dark:text-rose-200">
               {casesError}

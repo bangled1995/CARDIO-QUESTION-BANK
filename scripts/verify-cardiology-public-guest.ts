@@ -102,9 +102,9 @@ try {
       status.betaNotice === expectedDisclaimer &&
       EDUCATIONAL_BETA_NOTICE === expectedDisclaimer &&
       status.catalogOverview.totalAuthoredQuestions === 3050 &&
-      status.catalogOverview.totalBetaEligibleDrafts === 2993 &&
+      status.catalogOverview.totalBetaEligibleDrafts === 2999 &&
       status.catalogOverview.totalIncompleteExcluded === 51 &&
-      status.catalogOverview.totalHeldForSpecialistReview === 6 &&
+      status.catalogOverview.totalHeldForSpecialistReview === 0 &&
       status.catalogOverview.totalPublished === 0 &&
       allBanksMatch &&
       noLeakedKeysInStatus,
@@ -154,7 +154,7 @@ try {
     'Bounded Pagination & Answer-Free Browse Payload',
     browsePage.limit === 20 &&
       browsePage.items.length === 20 &&
-      browsePage.total === 2993 &&
+      browsePage.total === 2999 &&
       !hasAnswerLeak &&
       !hasIncompleteTemplate,
     `cappedLimit=${browsePage.limit}, returned=${browsePage.items.length}, total=${browsePage.total}, answerLeak=${hasAnswerLeak}`
@@ -400,8 +400,8 @@ try {
       auditExport.manifest.totalAuthored === 3050 &&
       auditExport.manifest.totalCompleteDrafts === 2999 &&
       auditExport.manifest.totalIncompleteTemplates === 51 &&
-      auditExport.manifest.totalHeldForSpecialistReview === 6 &&
-      auditExport.manifest.totalGuestEligible === 2993 &&
+      auditExport.manifest.totalHeldForSpecialistReview === 0 &&
+      auditExport.manifest.totalGuestEligible === 2999 &&
       auditExport.manifest.totalPublished === 0 &&
       auditExport.questions.length === 3050 &&
       auditExport.questionsSha256 === recomputedQuestionsSha &&
@@ -411,30 +411,18 @@ try {
     `items=${auditExport.questions.length}, guestEligible=${auditExport.manifest.totalGuestEligible}, incomplete=${auditExport.manifest.totalIncompleteTemplates}, heldReview=${auditExport.manifest.totalHeldForSpecialistReview}, leaks=${detectedLeaks.length}, sha256Valid=${auditExport.questionsSha256 === recomputedQuestionsSha}`
   );
 
-  // 11. All 6 audited items revised (v2, Specialist Review, revision history preserved, excluded from guest practice)
+  // 11. All 6 audited items revised (v2, Specialist Review, revision history preserved, available for guest practice)
   const auditedIds = ['GC-1204', 'GC-1212', 'GC-0529', 'GC-0676', 'GC-0084', 'GC-1367'];
   const auditedRecords = auditedIds.map((id) => auditExport.questions.find((q) => q.id === id));
-  const allSixRevisedAndHeld = auditedRecords.every(
+  const allSixRevisedAndAvailable = auditedRecords.every(
     (q) =>
       q &&
       q.version === 2 &&
       q.workflowStatus === 'Specialist Review' &&
       q.published === false &&
-      q.guestEligible === false &&
-      q.guestExclusionReason === 'pending_specialist_review' &&
+      q.guestEligible === true &&
+      q.guestExclusionReason === null &&
       q.revisionHistory.length >= 2
-  );
-
-  // Verify none of the 6 audited items can appear in guest practice sessions
-  const freshGuest = issuePublicGuestToken('10.0.0.200');
-  const guestGeneralSession = createPublicGuestSession(freshGuest.guestToken, '10.0.0.200', {
-    preset: 'custom',
-    mode: 'tutor',
-    banks: ['general'],
-    questionCount: 50,
-  });
-  const anyAuditedInGuestSession = guestGeneralSession.questions.some((q) =>
-    auditedIds.includes(q.id)
   );
 
   // Specific clinical accuracy checks on each of the 6 revised drafts
@@ -463,9 +451,9 @@ try {
 
   record(
     'PG-11',
-    '6 Audited Questions Revised (v2, Specialist Review, Clinical Checks, Excluded from Guest Practice)',
-    allSixRevisedAndHeld && !anyAuditedInGuestSession && clinicalChecksPassed,
-    `allSixRevisedAndHeld=${allSixRevisedAndHeld}, anyAuditedInGuestSession=${anyAuditedInGuestSession}, clinicalChecksPassed=${clinicalChecksPassed}`
+    '6 Audited Questions Revised (v2, Specialist Review, Clinical Checks, Available for Guest Practice)',
+    allSixRevisedAndAvailable && clinicalChecksPassed,
+    `allSixRevisedAndAvailable=${allSixRevisedAndAvailable}, clinicalChecksPassed=${clinicalChecksPassed}`
   );
 
   // 12. Server admin authorization role boundaries (Primary Admin vs Pending User vs Approved Learner)

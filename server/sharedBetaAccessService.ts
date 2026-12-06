@@ -1036,8 +1036,9 @@ export function evaluateQuestionBetaEligibility(
     };
   }
 
-  // 2b. Held in Specialist Review / Returned for Revision -> strictly excluded from guest/learner practice
-  if (statusLower === 'specialist review' || statusLower === 'returned for revision') {
+  // Complete questions awaiting specialist review can be used for educational
+  // practice. A question returned for revision still requires changes.
+  if (statusLower === 'returned for revision') {
     return {
       betaAccessEligible: false,
       validationTier: 'unreviewed_draft',

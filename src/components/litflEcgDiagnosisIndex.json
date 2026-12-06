@@ -1,0 +1,678 @@
+[
+  {
+    "title": "Accelerated idioventricular rhythm",
+    "url": "https://litfl.com/accelerated-idioventricular-rhythm-aivr/"
+  },
+  {
+    "title": "Accelerated junctional rhythm",
+    "url": "https://litfl.com/accelerated-junctional-rhythm-ajr/"
+  },
+  {
+    "title": "Anterior STEMI",
+    "url": "https://litfl.com/anterior-myocardial-infarction-ecg-library/"
+  },
+  {
+    "title": "Apical hypertrophic cardiomyopathy",
+    "url": "https://litfl.com/apical-hypertrophic-cardiomyopathy-ahc/"
+  },
+  {
+    "title": "Arrhythmogenic right ventricular dysplasia",
+    "url": "https://litfl.com/arrhythmogenic-right-ventricular-cardiomyopathy-arvc/"
+  },
+  {
+    "title": "Ashman Phenomenon",
+    "url": "https://litfl.com/ashman-phenomenon/"
+  },
+  {
+    "title": "Aslanger Pattern (OMI)",
+    "url": "https://litfl.com/aslanger-pattern/"
+  },
+  {
+    "title": "Atrial flutter",
+    "url": "https://litfl.com/atrial-flutter-ecg-library/"
+  },
+  {
+    "title": "Atrial fibrillation",
+    "url": "https://litfl.com/atrial-fibrillation-ecg-library/"
+  },
+  {
+    "title": "Atrial ectopic beat / atrial premature beat",
+    "url": "https://litfl.com/premature-atrial-complex-pac/"
+  },
+  {
+    "title": "Atrial tachycardia",
+    "url": "https://litfl.com/atrial-tachycardia-ecg-library/"
+  },
+  {
+    "title": "Automatic junctional tachycardia",
+    "url": "https://litfl.com/accelerated-junctional-rhythm-ajr/"
+  },
+  {
+    "title": "AV block: 1st degree",
+    "url": "https://litfl.com/first-degree-heart-block-ecg-library/"
+  },
+  {
+    "title": "AV block: 2nd degree, Mobitz I (Wenckebach)",
+    "url": "https://litfl.com/av-block-2nd-degree-mobitz-i-wenckebach-phenomenon/"
+  },
+  {
+    "title": "AV block: 2nd degree, Mobitz II (Hay)",
+    "url": "https://litfl.com/av-block-2nd-degree-mobitz-ii-hay-block/"
+  },
+  {
+    "title": "AV block: 2nd degree, “fixed ratio blocks” (2:1, 3:1)",
+    "url": "https://litfl.com/av-block-2nd-degree-fixed-ratio-blocks/"
+  },
+  {
+    "title": "AV block: 2nd degree, “high grade AV block”",
+    "url": "https://litfl.com/av-block-2nd-degree-high-grade-av-block/"
+  },
+  {
+    "title": "AV block: 3rd degree (complete heart block)",
+    "url": "https://litfl.com/av-block-3rd-degree-complete-heart-block/"
+  },
+  {
+    "title": "AVNRT (AV-nodal re-entry tachycardia)",
+    "url": "https://litfl.com/supraventricular-tachycardia-svt-ecg-library/"
+  },
+  {
+    "title": "AVRT (atrioventricular re-entry tachycardia)",
+    "url": "https://litfl.com/pre-excitation-syndromes-ecg-library/"
+  },
+  {
+    "title": "Axis Interpretation",
+    "url": "https://litfl.com/ecg-axis-interpretation/"
+  },
+  {
+    "title": "Belhassen type VT",
+    "url": "https://litfl.com/idiopathic-fascicular-left-ventricular-tachycardia/"
+  },
+  {
+    "title": "Benign early repolarisation",
+    "url": "https://litfl.com/benign-early-repolarisation-ecg-library/"
+  },
+  {
+    "title": "Beta-blocker toxicity",
+    "url": "https://litfl.com/beta-blocker-and-calcium-channel-blocker-toxicity/"
+  },
+  {
+    "title": "Bidirectional VT",
+    "url": "https://litfl.com/bidirectional-ventricular-tachycardia-bvt-ecg-library/"
+  },
+  {
+    "title": "Bifascicular block",
+    "url": "https://litfl.com/bifascicular-block-ecg-library/"
+  },
+  {
+    "title": "Biventricular enlargement",
+    "url": "https://litfl.com/biventricular-hypertrophy-ecg-library/"
+  },
+  {
+    "title": "Biatrial enlargement",
+    "url": "https://litfl.com/biatrial-enlargement-ecg-library/"
+  },
+  {
+    "title": "Brugada syndrome",
+    "url": "https://litfl.com/brugada-syndrome-ecg-library/"
+  },
+  {
+    "title": "Bundgaard syndrome",
+    "url": "https://litfl.com/bundgaard-syndrome/"
+  },
+  {
+    "title": "Calcium-channel blocker toxicity",
+    "url": "https://litfl.com/beta-blocker-and-calcium-channel-blocker-toxicity/"
+  },
+  {
+    "title": "Carbamazepine cardiotoxicity",
+    "url": "https://litfl.com/carbamazepine-cardiotoxicity-ecg-library/"
+  },
+  {
+    "title": "Cardiomyopathy, dilated",
+    "url": "https://litfl.com/dilated-cardiomyopathy-dcm-ecg-library/"
+  },
+  {
+    "title": "Cardiomyopathy, hypertrophic",
+    "url": "https://litfl.com/hypertrophic-cardiomyopathy-hcm-ecg-library/"
+  },
+  {
+    "title": "Cardiomyopathy, restrictive",
+    "url": "https://litfl.com/restrictive-cardiomyopathy-ecg-library/"
+  },
+  {
+    "title": "Chronic obstructive pulmonary disease (COPD)",
+    "url": "https://litfl.com/ecg-in-chronic-obstructive-pulmonary-disease/"
+  },
+  {
+    "title": "Crochetage sign",
+    "url": "https://litfl.com/crochetage-sign-ecg-library/"
+  },
+  {
+    "title": "Delta wave",
+    "url": "https://litfl.com/delta-wave-ecg-library/"
+  },
+  {
+    "title": "De Winter T waves and STEMI",
+    "url": "https://litfl.com/de-winter-t-wave-ecg-library/"
+  },
+  {
+    "title": "Dextrocardia",
+    "url": "https://litfl.com/dextrocardia-ecg-library/"
+  },
+  {
+    "title": "Digoxin effect",
+    "url": "https://litfl.com/digoxin-effect-ecg-library/"
+  },
+  {
+    "title": "Digoxin toxicity",
+    "url": "https://litfl.com/digoxin-toxicity-ecg-library/"
+  },
+  {
+    "title": "Dilated cardiomyopathy",
+    "url": "https://litfl.com/dilated-cardiomyopathy-dcm-ecg-library/"
+  },
+  {
+    "title": "ECG in Toxicology",
+    "url": "https://litfl.com/ecg-in-toxicology/"
+  },
+  {
+    "title": "Ectopic atrial tachycardia",
+    "url": "https://litfl.com/atrial-tachycardia-ecg-library/"
+  },
+  {
+    "title": "Electrical alternans",
+    "url": "https://litfl.com/ecg-findings-in-massive-pericardial-effusion/"
+  },
+  {
+    "title": "Emphysema",
+    "url": "https://litfl.com/ecg-in-chronic-obstructive-pulmonary-disease/"
+  },
+  {
+    "title": "Epsilon wave",
+    "url": "https://litfl.com/epsilon-wave-ecg-library/"
+  },
+  {
+    "title": "Escape rhythms, junctional",
+    "url": "https://litfl.com/junctional-escape-rhythm-ecg-library/"
+  },
+  {
+    "title": "Escape rhythms, ventricular",
+    "url": "https://litfl.com/ventricular-escape-rhythm-ecg-library/"
+  },
+  {
+    "title": "Fascicular VT",
+    "url": "https://litfl.com/idiopathic-fascicular-left-ventricular-tachycardia/"
+  },
+  {
+    "title": "Fusion beats",
+    "url": "https://litfl.com/fusion-beat-dressler-beat-ecg-library/"
+  },
+  {
+    "title": "High take-off",
+    "url": "https://litfl.com/benign-early-repolarisation-ecg-library/"
+  },
+  {
+    "title": "Hypercalcaemia",
+    "url": "https://litfl.com/hypercalcaemia-ecg-library/"
+  },
+  {
+    "title": "Hyperkalaemia",
+    "url": "https://litfl.com/hyperkalaemia-ecg-library/"
+  },
+  {
+    "title": "Hyperthyroidism",
+    "url": "https://litfl.com/hyperthyroidism-ecg-library/"
+  },
+  {
+    "title": "Hypertrophic cardiomyopathy (HCM)",
+    "url": "https://litfl.com/hypertrophic-cardiomyopathy-hcm-ecg-library/"
+  },
+  {
+    "title": "Hypocalcaemia",
+    "url": "https://litfl.com/hypocalcaemia-ecg-library/"
+  },
+  {
+    "title": "Hypokalaemia",
+    "url": "https://litfl.com/hypokalaemia-ecg-library/"
+  },
+  {
+    "title": "Hypomagnesaemia",
+    "url": "https://litfl.com/hypomagnesaemia-ecg-library/"
+  },
+  {
+    "title": "Hypothermia",
+    "url": "https://litfl.com/hypothermia-ecg-library/"
+  },
+  {
+    "title": "Hypothyroidism",
+    "url": "https://litfl.com/hypothyroidism-ecg-library/"
+  },
+  {
+    "title": "Interventricular Conduction Delay (QRS widening)",
+    "url": "https://litfl.com/interventricular-conduction-delay-qrs-widening/"
+  },
+  {
+    "title": "Intracranial haemorrhage",
+    "url": "https://litfl.com/raised-intracranial-pressure-ecg-library/"
+  },
+  {
+    "title": "Intrinsicoid deflection",
+    "url": "https://litfl.com/r-wave-peak-time-rwpt-ecg-library/"
+  },
+  {
+    "title": "J-point elevation",
+    "url": "https://litfl.com/benign-early-repolarisation-ecg-library/"
+  },
+  {
+    "title": "Jervell and Lange-Nielsen Syndrome (JLNS)",
+    "url": "https://litfl.com/jervell-and-lange-nielsen-syndrome/"
+  },
+  {
+    "title": "Junctional ectopic beat / junctional premature beat",
+    "url": "https://litfl.com/premature-junctional-complex-pjc/"
+  },
+  {
+    "title": "Junctional escape rhythm",
+    "url": "https://litfl.com/junctional-escape-rhythm-ecg-library/"
+  },
+  {
+    "title": "Junctional tachycardia",
+    "url": "https://litfl.com/accelerated-junctional-rhythm-ajr/"
+  },
+  {
+    "title": "Katz-Wachtel phenomenon",
+    "url": "https://litfl.com/katz-wachtel-phenomenon/"
+  },
+  {
+    "title": "Killer ECG Rhythms",
+    "url": "https://litfl.com/killer-ecg-patterns/"
+  },
+  {
+    "title": "Kounis Syndrome",
+    "url": "https://litfl.com/kounis-syndrome/"
+  },
+  {
+    "title": "Lateral STEMI",
+    "url": "https://litfl.com/lateral-stemi-ecg-library/"
+  },
+  {
+    "title": "Lead reversals: Limb Lead Reversals (overview)",
+    "url": "https://litfl.com/ecg-limb-lead-reversal-ecg-library/"
+  },
+  {
+    "title": "Lead reversal: Left arm/right arm",
+    "url": "https://litfl.com/lead-reversal-left-arm-right-arm-ecg-library/"
+  },
+  {
+    "title": "Left atrial enlargement",
+    "url": "https://litfl.com/left-atrial-enlargement-ecg-library/"
+  },
+  {
+    "title": "Left anterior fascicular block",
+    "url": "https://litfl.com/left-anterior-fascicular-block-lafb-ecg-library/"
+  },
+  {
+    "title": "Left axis deviation",
+    "url": "https://litfl.com/left-axis-deviation-lad-ecg-library/"
+  },
+  {
+    "title": "Left bundle branch block (LBBB)",
+    "url": "https://litfl.com/left-bundle-branch-block-lbbb-ecg-library/"
+  },
+  {
+    "title": "Left bundle branch block — diagnosing myocardial infarction (Sgarbossa criteria)",
+    "url": "https://litfl.com/sgarbossa-criteria-ecg-library/"
+  },
+  {
+    "title": "Left main coronary artery occlusion (ST elevation in aVR)",
+    "url": "https://litfl.com/lmca-occlusion-st-elevation-in-avr/"
+  },
+  {
+    "title": "Left posterior fascicular block",
+    "url": "https://litfl.com/left-posterior-fascicular-block-lpfb-ecg-library/"
+  },
+  {
+    "title": "Left ventricular aneurysm",
+    "url": "https://litfl.com/left-ventricular-aneursym-ecg-library/"
+  },
+  {
+    "title": "Left ventricular hypertrophy",
+    "url": "https://litfl.com/left-ventricular-hypertrophy-lvh-ecg-library/"
+  },
+  {
+    "title": "Lenègre-Lev disease",
+    "url": "https://litfl.com/lenegre-lev-disease/"
+  },
+  {
+    "title": "Lown-Ganong-Levine syndrome",
+    "url": "https://litfl.com/lown-ganong-levine-syndrome/"
+  },
+  {
+    "title": "Low QRS Voltage",
+    "url": "https://litfl.com/low-qrs-voltage-ecg-library/"
+  },
+  {
+    "title": "Masquerading Bundle Branch Block (MBBB)",
+    "url": "https://litfl.com/masquerading-bundle-branch-block-mbbb/"
+  },
+  {
+    "title": "Movement artefact",
+    "url": "https://litfl.com/ecg-motion-artefacts-ecg-library/"
+  },
+  {
+    "title": "Multifocal atrial tachycardia",
+    "url": "https://litfl.com/multifocal-atrial-tachycardia-mat-ecg-library/"
+  },
+  {
+    "title": "Myocardial ischemia",
+    "url": "https://litfl.com/myocardial-ischaemia-ecg-library/"
+  },
+  {
+    "title": "Myocarditis",
+    "url": "https://litfl.com/myocarditis-ecg-library/"
+  },
+  {
+    "title": "Non-paroxysmal junctional tachycardia",
+    "url": "https://litfl.com/accelerated-junctional-rhythm-ajr/"
+  },
+  {
+    "title": "Osborn wave",
+    "url": "https://litfl.com/osborn-wave-j-wave-ecg-library/"
+  },
+  {
+    "title": "Pacemaker rhythms: Normal pacemaker function",
+    "url": "https://litfl.com/pacemaker-rhythms-normal-patterns/"
+  },
+  {
+    "title": "Pacemaker malfunctions: Failure of capture, pacemaker-mediated tachycardia, etc.",
+    "url": "https://litfl.com/pacemaker-malfunction-ecg-library/"
+  },
+  {
+    "title": "Paroxysmal atrial tachycardia (PAT)",
+    "url": "https://litfl.com/atrial-tachycardia-ecg-library/"
+  },
+  {
+    "title": "Pediatric ECG",
+    "url": "https://litfl.com/paediatric-ecg-interpretation-ecg-library/"
+  },
+  {
+    "title": "Pericardial effusion / tamponade",
+    "url": "https://litfl.com/ecg-findings-in-massive-pericardial-effusion/"
+  },
+  {
+    "title": "Pericarditis",
+    "url": "https://litfl.com/pericarditis-ecg-library/"
+  },
+  {
+    "title": "Persistent ST elevation (LV aneurysm morphology)",
+    "url": "https://litfl.com/left-ventricular-aneursym-ecg-library/"
+  },
+  {
+    "title": "Polymorphic ventricular tachycardia",
+    "url": "https://litfl.com/polymorphic-vt-and-torsades-de-pointes-tdp/"
+  },
+  {
+    "title": "Poor R wave progression (PRWP)",
+    "url": "https://litfl.com/poor-r-wave-progression-prwp-ecg-library/"
+  },
+  {
+    "title": "Posterior STEMI",
+    "url": "https://litfl.com/posterior-myocardial-infarction-ecg-library/"
+  },
+  {
+    "title": "Preexcitation syndrome",
+    "url": "https://litfl.com/pre-excitation-syndromes-ecg-library/"
+  },
+  {
+    "title": "Premature complexes, atrial",
+    "url": "https://litfl.com/premature-atrial-complex-pac/"
+  },
+  {
+    "title": "Premature complexes, junctional",
+    "url": "https://litfl.com/premature-junctional-complex-pjc/"
+  },
+  {
+    "title": "Premature complexes, ventricular",
+    "url": "https://litfl.com/premature-ventricular-complex-pvc-ecg-library/"
+  },
+  {
+    "title": "Pulmonary disease, chronic",
+    "url": "https://litfl.com/ecg-in-chronic-obstructive-pulmonary-disease/"
+  },
+  {
+    "title": "Pulmonary embolism",
+    "url": "https://litfl.com/ecg-changes-in-pulmonary-embolism/"
+  },
+  {
+    "title": "QRS widening",
+    "url": "https://litfl.com/interventricular-conduction-delay-qrs-widening/"
+  },
+  {
+    "title": "QT syndrome – Long (LQTS)",
+    "url": "https://litfl.com/romano-ward-syndrome/"
+  },
+  {
+    "title": "QT syndrome – Short (SQTS)",
+    "url": "https://litfl.com/short-qt-syndrome-ecg-library/"
+  },
+  {
+    "title": "Quetiapine toxicity",
+    "url": "https://litfl.com/quetiapine-toxicity-ecg-library/"
+  },
+  {
+    "title": "Raised intracranial pressure",
+    "url": "https://litfl.com/raised-intracranial-pressure-ecg-library/"
+  },
+  {
+    "title": "Restrictive cardiomyopathy (myocardial infiltrative disease)",
+    "url": "https://litfl.com/restrictive-cardiomyopathy-ecg-library/"
+  },
+  {
+    "title": "Right atrial enlargement (RAE)",
+    "url": "https://litfl.com/right-atrial-enlargement-ecg-library/"
+  },
+  {
+    "title": "Right axis deviation (RAD)",
+    "url": "https://litfl.com/right-axis-deviation-rad-ecg-library/"
+  },
+  {
+    "title": "Right bundle branch block (RBBB)",
+    "url": "https://litfl.com/right-bundle-branch-block-rbbb-ecg-library/"
+  },
+  {
+    "title": "Right ventricular hypertrophy (RVH)",
+    "url": "https://litfl.com/right-ventricular-hypertrophy-rvh-ecg-library/"
+  },
+  {
+    "title": "Right ventricular Infarction",
+    "url": "https://litfl.com/right-ventricular-infarction-ecg-library/"
+  },
+  {
+    "title": "Right ventricular outflow tract (RVOT) tachycardia",
+    "url": "https://litfl.com/right-ventricular-outflow-tract-rvot-tachycardia/"
+  },
+  {
+    "title": "Right ventricular strain",
+    "url": "https://litfl.com/right-ventricular-strain-ecg-library/"
+  },
+  {
+    "title": "Romano-Ward syndrome (LQTS)",
+    "url": "https://litfl.com/romano-ward-syndrome/"
+  },
+  {
+    "title": "R-wave peak time",
+    "url": "https://litfl.com/r-wave-peak-time-rwpt-ecg-library/"
+  },
+  {
+    "title": "Sgarbossa criteria (diagnosing AMI in LBBB)",
+    "url": "https://litfl.com/sgarbossa-criteria-ecg-library/"
+  },
+  {
+    "title": "Shivering artefact",
+    "url": "https://litfl.com/ecg-motion-artefacts-ecg-library/"
+  },
+  {
+    "title": "Short QT syndrome",
+    "url": "https://litfl.com/short-qt-syndrome-ecg-library/"
+  },
+  {
+    "title": "Sinus rhythm",
+    "url": "https://litfl.com/normal-sinus-rhythm-ecg-library/"
+  },
+  {
+    "title": "Sinus arrhythmia",
+    "url": "https://litfl.com/sinus-arrhythmia-ecg-library/"
+  },
+  {
+    "title": "Sinus bradycardia",
+    "url": "https://litfl.com/sinus-bradycardia-ecg-library/"
+  },
+  {
+    "title": "Sinus node dysfunction (Sick sinus syndrome)",
+    "url": "https://litfl.com/sinus-node-dysfunction-sick-sinus-syndrome/"
+  },
+  {
+    "title": "Sinus node exit block",
+    "url": "https://litfl.com/sinoatrial-exit-block-ecg-library/"
+  },
+  {
+    "title": "Sinus node reentrant tachycardia",
+    "url": "https://litfl.com/supraventricular-tachycardia-svt-ecg-library/"
+  },
+  {
+    "title": "Sinus pause / arrest",
+    "url": "https://litfl.com/sinus-node-dysfunction-sick-sinus-syndrome/"
+  },
+  {
+    "title": "Sinus tachycardia",
+    "url": "https://litfl.com/sinus-tachycardia-ecg-library/"
+  },
+  {
+    "title": "Sodium channel blocker overdose",
+    "url": "https://litfl.com/tricyclic-overdose-sodium-channel-blocker-toxicity/"
+  },
+  {
+    "title": "South African Flag Sign",
+    "url": "https://litfl.com/high-lateral-stemi-ecg-library/"
+  },
+  {
+    "title": "ST elevation in aVR (LMCA/3VD)",
+    "url": "https://litfl.com/lmca-occlusion-st-elevation-in-avr/"
+  },
+  {
+    "title": "STEMI, anterior",
+    "url": "https://litfl.com/anterior-myocardial-infarction-ecg-library/"
+  },
+  {
+    "title": "STEMI, high lateral",
+    "url": "https://litfl.com/high-lateral-stemi-ecg-library/"
+  },
+  {
+    "title": "STEMI, inferior",
+    "url": "https://litfl.com/inferior-stemi-ecg-library/"
+  },
+  {
+    "title": "STEMI, lateral",
+    "url": "https://litfl.com/lateral-stemi-ecg-library/"
+  },
+  {
+    "title": "STEMI (old)",
+    "url": "https://litfl.com/left-ventricular-aneursym-ecg-library/"
+  },
+  {
+    "title": "STEMI, posterior",
+    "url": "https://litfl.com/posterior-myocardial-infarction-ecg-library/"
+  },
+  {
+    "title": "STEMI, right ventricular",
+    "url": "https://litfl.com/right-ventricular-infarction-ecg-library/"
+  },
+  {
+    "title": "Subarachnoid haemorrhage",
+    "url": "https://litfl.com/raised-intracranial-pressure-ecg-library/"
+  },
+  {
+    "title": "Supraventricular tachycardia (SVT)",
+    "url": "https://litfl.com/supraventricular-tachycardia-svt-ecg-library/"
+  },
+  {
+    "title": "Tako Tsubo Cardiomyopathy",
+    "url": "https://litfl.com/tako-tsubo-cardiomyopathy-ecg-library/"
+  },
+  {
+    "title": "Torsades de Pointes",
+    "url": "https://litfl.com/polymorphic-vt-and-torsades-de-pointes-tdp/"
+  },
+  {
+    "title": "Tremor artifact",
+    "url": "https://litfl.com/ecg-motion-artefacts-ecg-library/"
+  },
+  {
+    "title": "Tricyclic overdose (sodium-channel blocker toxicity)",
+    "url": "https://litfl.com/tricyclic-overdose-sodium-channel-blocker-toxicity/"
+  },
+  {
+    "title": "Triple vessel disease",
+    "url": "https://litfl.com/lmca-occlusion-st-elevation-in-avr/"
+  },
+  {
+    "title": "Trifascicular block",
+    "url": "https://litfl.com/trifascicular-block-ecg-library/"
+  },
+  {
+    "title": "V1 and V2 Misplacement",
+    "url": "https://litfl.com/misplacement-of-v1-and-v2/"
+  },
+  {
+    "title": "Ventricular aneurysm",
+    "url": "https://litfl.com/left-ventricular-aneursym-ecg-library/"
+  },
+  {
+    "title": "Ventricular escape rhythm",
+    "url": "https://litfl.com/ventricular-escape-rhythm-ecg-library/"
+  },
+  {
+    "title": "Ventricular fibrillation",
+    "url": "https://litfl.com/ventricular-fibrillation-vf-ecg-library/"
+  },
+  {
+    "title": "Ventricular flutter",
+    "url": "https://litfl.com/ventricular-flutter-ecg-library/"
+  },
+  {
+    "title": "Ventricular ectopics / ventricular premature beats",
+    "url": "https://litfl.com/premature-ventricular-complex-pvc-ecg-library/"
+  },
+  {
+    "title": "Ventricular tachycardia: Fascicular VT",
+    "url": "https://litfl.com/idiopathic-fascicular-left-ventricular-tachycardia/"
+  },
+  {
+    "title": "Ventricular tachycardia: Monomorphic VT",
+    "url": "https://litfl.com/ventricular-tachycardia-monomorphic-ecg-library/"
+  },
+  {
+    "title": "Ventricular tachycardia: Overview of VT",
+    "url": "https://litfl.com/ventricular-tachycardia-monomorphic-ecg-library/"
+  },
+  {
+    "title": "Ventricular tachycardia: Right Ventricular Outflow Tract (RVOT) tachcyardia",
+    "url": "https://litfl.com/right-ventricular-outflow-tract-rvot-tachycardia/"
+  },
+  {
+    "title": "VT versus SVT with aberrancy",
+    "url": "https://litfl.com/vt-versus-svt-ecg-library/"
+  },
+  {
+    "title": "Wellens Syndrome",
+    "url": "https://litfl.com/wellens-syndrome-ecg-library/"
+  },
+  {
+    "title": "Wolff-Parkinson White Syndrome",
+    "url": "https://litfl.com/pre-excitation-syndromes-ecg-library/"
+  },
+  {
+    "title": "Yamaguchi Syndrome",
+    "url": "https://litfl.com/apical-hypertrophic-cardiomyopathy-ahc/"
+  }
+]

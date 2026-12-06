@@ -96,7 +96,7 @@ try {
     `collections=${collectionCount}, storageKeys=${storageKeyCount}`
   );
 
-  // 2. 3,050-question Beta Content Eligibility Audit (2,999 complete / 51 incomplete / 6 held in Specialist Review / 2,993 eligible / 0 published)
+  // 2. 3,050-question Beta Content Eligibility Audit (2,999 complete / 51 incomplete / 0 held in Specialist Review / 2,999 eligible / 0 published)
   const audit = getBetaInventoryEligibilityAudit();
   record(
     '7H-02',
@@ -104,8 +104,8 @@ try {
     audit.totalAuthored === 3050 &&
       audit.totalCompleteDrafts === 2999 &&
       audit.totalIncompleteTemplates === 51 &&
-      audit.totalHeldForSpecialistReview === 6 &&
-      audit.totalBetaAccessEligible === 2993 &&
+      audit.totalHeldForSpecialistReview === 0 &&
+      audit.totalBetaAccessEligible === 2999 &&
       audit.totalPublished === 0 &&
       audit.totalExaminationEligible === 0 &&
       audit.scoredLearnerExamsEnabled === false &&
@@ -452,7 +452,7 @@ try {
       questionsPerDay: 25,
     },
     attempts: {},
-    totalEligibleQuestions: 2993,
+    totalEligibleQuestions: 2999,
     weakestTopics: [],
     dueRevisionCount: 8,
   });

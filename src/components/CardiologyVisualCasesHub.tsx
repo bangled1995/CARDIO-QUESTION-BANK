@@ -118,12 +118,9 @@ export const CardiologyVisualCasesHub: React.FC = () => {
           Visual Cases
         </h1>
         <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-          View clinical recordings below or jump to the{' '}
-          <a href="#visual-case-modules" className="underline">viewers and practice banks</a>.
+          Open a viewer or start a practice bank. <a href="#visual-case-recordings" className="underline">Browse clinical recordings</a>.
         </p>
       </header>
-
-      <ClinicalMediaGallery />
 
       <div id="visual-case-modules" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {VISUAL_CASE_MODALITIES.map((mod) => {
@@ -203,6 +200,9 @@ export const CardiologyVisualCasesHub: React.FC = () => {
             </article>
           );
         })}
+      </div>
+      <div id="visual-case-recordings" className="scroll-mt-20">
+        <ClinicalMediaGallery />
       </div>
     </div>
   );
