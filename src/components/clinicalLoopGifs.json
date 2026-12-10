@@ -56,5 +56,7 @@
   "/clinical-examples/echopedia-01.webm": "/clinical-loops/echopedia-01.gif",
   "/clinical-examples/echopedia-02.webm": "/clinical-loops/echopedia-02.gif",
   "/clinical-examples/echopedia-03.webm": "/clinical-loops/echopedia-03.gif",
-  "/clinical-examples/echopedia-04.webm": "/clinical-loops/echopedia-04.gif"
+  "/clinical-examples/echopedia-04.webm": "/clinical-loops/echopedia-04.gif",
+  "/clinical-examples/echo-kim-mr.mp4": "/clinical-loops/echo-kim-mr.gif",
+  "/clinical-examples/echo-jaarsma-cmr.mp4": "/clinical-loops/echo-jaarsma-cmr.gif"
 }

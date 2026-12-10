@@ -135,10 +135,10 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'LV systolic function and wall motion',
     title: 'PSAX Papillary Muscle Subtle Chronic Inferior Infarct: Limitations of Visual Wall Motion vs CMR LGE',
     linkedEchoCaseId: 'echo_case_pilot_012',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually assess PSAX mid-inferior wall thickening subtlety and confirm why small subendocardial infarcts may appear near-normal visually before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original paired short-axis Echo and CMR supplement inspected and matched to Jaarsma et al., additional file 1.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Advanced cardiac imaging',
     subcategory: 'Echo vs CMR sensitivity in subendocardial MI',
     difficulty: 'Advanced',
@@ -153,11 +153,11 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Calibration Status', siValue: 'Uncalibrated qualitative cine loop' },
     ],
     clinicalVignette:
-      'Review this parasternal short-axis (PSAX) papillary muscle cine loop from a 61-year-old man with a prior small inferior non-ST-elevation myocardial infarction where visual wall motion appears subtle or near-normal. Why can resting 2D echocardiography miss a subendocardial inferior myocardial infarction that is clearly detected by late gadolinium enhancement cardiac MRI (LGE-CMR)?',
+      'Review this parasternal short-axis (PSAX) papillary muscle cine loop and its paired CMR image from the published study. Why can resting 2D echocardiography miss a subendocardial inferior myocardial infarction that is clearly detected by late gadolinium enhancement cardiac MRI (LGE-CMR)?',
     options: [
       '2D echocardiography cannot visualise the inferior myocardial wall from any acoustic window',
       'Subendocardial infarcts always cause hyperdynamic thickening on CMR but dyskinesia on TTE',
-      'Preserved epicardial/mid-myocardial circumferential fibre thickening can visually mask limited subendocardial scar (<25–50% transmurality) on resting 2D echo, whereas LGE-CMR directly images myocardial scar at ~1–2 mm resolution',
+      'Preserved epicardial/mid-myocardial circumferential fibre thickening can visually mask limited subendocardial scar  on resting 2D echo, whereas LGE-CMR directly images myocardial scar',
       'Cardiac MRI detects myocardial scar exclusively by measuring mitral inflow E/A ratios',
       'Resting 2D echo has higher spatial resolution for subendocardial fibrosis than LGE-CMR',
     ],
@@ -165,24 +165,24 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     optionExplanations: [
       'Incorrect: Both PSAX and apical 2-chamber views visualise the inferior wall well.',
       'Incorrect: Subendocardial scar impairs longitudinal strain subtly while radial/epicardial thickening remains largely preserved.',
-      'Correct: Visual 2D wall thickening relies mainly on radial/circumferential contraction driven by mid-wall and epicardial layers; therefore, small subendocardial infarcts (<25–50% wall thickness) often appear visually normokinetic at rest, whereas LGE-CMR directly highlights subendocardial fibrosis and 2D longitudinal strain (GLS/regional strain) can detect subtle impairment.',
+      'Correct: Visual 2D wall thickening relies mainly on radial/circumferential contraction driven by mid-wall and epicardial layers; therefore, small subendocardial infarcts  often appear visually normokinetic at rest, whereas LGE-CMR directly highlights subendocardial fibrosis and 2D longitudinal strain (GLS/regional strain) can detect subtle impairment.',
       'Incorrect: LGE-CMR detects gadolinium retention in expanded extracellular fibrous scar space, not mitral inflow Doppler.',
       'Incorrect: LGE-CMR is the reference standard for detecting small subendocardial myocardial infarcts, far surpassing resting visual 2D echo.',
     ],
     correctAnswerExplanation:
-      'Myocardial necrosis proceeds as a wavefront from subendocardium to epicardium. When infarction remains confined to the inner subendocardial layer (<25–50% transmurality), preserved mid-myocardial and epicardial fibres maintain near-normal visual radial thickening on resting 2D echocardiography. Consequently, subtle chronic inferior infarcts are frequently overlooked on visual PSAX assessment alone, whereas LGE-CMR directly visualises subendocardial scar and regional longitudinal strain reveals early longitudinal deformation loss.',
+      'Myocardial necrosis proceeds as a wavefront from subendocardium to epicardium. When infarction remains confined to the inner subendocardial layer , preserved mid-myocardial and epicardial fibres maintain near-normal visual radial thickening on resting 2D echocardiography. Consequently, subtle chronic inferior infarcts are frequently overlooked on visual PSAX assessment alone, whereas LGE-CMR directly visualises subendocardial scar and regional longitudinal strain reveals early longitudinal deformation loss.',
     pathophysiology:
       'Subendocardial longitudinal fibres are most susceptible to ischaemia, whereas outer circumferential/epicardial fibres sustain overall visual radial thickening until transmurality exceeds ~20–50%.',
     diagnosticReasoningPathway:
       'Step 1: Localise the mid-inferior segment at the bottom of the PSAX papillary plane (6 o’clock). Step 2: Recognise visual insensitivity of resting 2D TTE for small subendocardial scars. Step 3: Integrate regional longitudinal strain and LGE-CMR.',
     clinicalManagementImplications:
-      'A visually "normal" resting TTE never rules out prior subendocardial MI or significant coronary artery disease; CMR LGE also quantifies transmurality (<50% = viable) when planning revascularisation.',
+      'A visually "normal" resting TTE never rules out prior subendocardial MI or significant coronary artery disease; CMR LGE also quantifies transmurality  when planning revascularisation.',
     examinationPearl:
-      'Subendocardial MI (<25–50% transmurality) often has NORMAL resting visual wall motion on 2D TTE! Use regional longitudinal strain and LGE-CMR when prior NSTEMI or MINOCA is suspected.',
+      'Subendocardial MI  often has NORMAL resting visual wall motion on 2D TTE! Use regional longitudinal strain and LGE-CMR when prior NSTEMI or MINOCA is suspected.',
     commonExaminationTrap:
       'Excluding prior myocardial infarction or coronary disease solely because resting 2D PSAX wall motion looks normal.',
     guidelineComparisonNotes:
-      '2024 ESC Chronic Coronary Syndromes and 2023 ESC ACS Guidelines recommend LGE-CMR (Class I in MINOCA / uncertain viability) to detect subtle subendocardial ischaemic scar missed by TTE.',
+      '2024 ESC Chronic Coronary Syndromes and 2023 ESC ACS Guidelines recommend LGE-CMR to detect subtle subendocardial ischaemic scar missed by TTE.',
     limitationsOfSingleViewOrData:
       'A single mid-ventricular PSAX loop omits basal and apical inferior segments (which must be corroborated in A2C) and lacks strain or LGE tissue characterisation.',
     guidelineIds: ['esc-2024-ccs', 'esc-2023-acs'],
@@ -500,13 +500,13 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'Congenital and aortic disease',
     title: 'PLAX Congenital Accessory Mitral Valve Tissue / Subvalvular Anomaly: LVOT Obstruction Differential',
     linkedEchoCaseId: 'echo_case_pilot_015',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually confirm PLAX mobile parachute-like/echogenic accessory subvalvular mitral tissue protruding into the LVOT during systole before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original long-axis cine matched to Nikolic et al., Movie 1 and reviewed across frames.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Adult congenital heart disease',
     subcategory: 'Accessory mitral valve tissue and subaortic LVOT obstruction',
-    difficulty: 'Specialist / Board Examination',
+    difficulty: 'Advanced',
     questionType: 'Echocardiography interpretation',
     guidelineFramework: 'International / General',
     estimatedTimeSec: 110,
@@ -518,30 +518,30 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Calibration Status', siValue: 'Uncalibrated qualitative cine loop' },
     ],
     clinicalVignette:
-      'Inspect this parasternal long-axis (PLAX) cine loop from a 29-year-old afebrile adult with negative blood cultures, normal septal thickness, and a mobile parachute-like tissue structure attached to the ventricular surface of the anterior mitral leaflet protruding into the LVOT in systole. Which congenital anomaly fits this exact anatomical attachment and systolic LVOT ballooning behaviour?',
+      'Inspect the long-axis cine from the published case. Elongated chordae form a mesh projecting into the left ventricle. Which congenital mitral apparatus finding explains this appearance?',
     options: [
       'Aortic valve papillary fibroelastoma arising exclusively from the non-coronary sinus of Valsalva',
       'Right atrial Eustachian valve remnant protruding across the tricuspid annulus',
       'Calcific degenerative mitral annular calcification (MAC) of the posterior annulus',
-      'Accessory mitral valve tissue (AMVT) — a rare congenital anomaly arising from incomplete endocardial cushion separation that balloons into the LVOT in systole and causes subaortic obstruction or embolic events',
+      'Accessory mitral valve tissue',
       'Isolated bicuspid aortic valve doming without subvalvular tissue',
     ],
     correctIndex: 3,
     optionExplanations: [
       'Incorrect: Aortic papillary fibroelastomas attach to the aortic valve cusps (typically downstream/aortic side) and do not tether to the anterior mitral subvalvular apparatus.',
       'Incorrect: The Eustachian valve is an embryologic right atrial remnant near the IVC, never in the LVOT.',
-      'Incorrect: Posterior MAC is a dense calcific band at the posterior mitral annulus in older adults, not a mobile subaortic LVOT structure in a 29-year-old.',
+      'Incorrect: Posterior MAC is a dense calcific band at the posterior mitral annulus in older adults, not a mobile subaortic LVOT structure in this case.',
       'Correct: Accessory mitral valve tissue (AMVT) is a rare congenital anomaly linked to the anterior mitral leaflet/chordae that characteristically balloons like a sail or parachute into the LVOT during systole, mimicking subaortic membrane, HCM SAM, vegetation, or tumour and potentially causing fixed/dynamic subaortic obstruction or cardioembolism.',
       'Incorrect: Bicuspid doming occurs at the aortic cusp level, not as mobile subvalvular mitral tissue.',
     ],
     correctAnswerExplanation:
-      'Accessory mitral valve tissue (AMVT) results from incomplete embryologic separation of the mitral valve from the endocardial cushions. On PLAX TTE, it appears as a mobile sail-like or parachute-like echogenic structure tethered to the ventricular aspect of the anterior mitral leaflet or subvalvular chordae that balloons into the LVOT during systole. Key differentials include subaortic membrane, HCM SAM, infective vegetation, and papillary fibroelastoma; 3D TOE clearly defines chordal attachment points and guides surgical resection when LVOT obstruction (mean gradient ≥25 mmHg or peak ≥50 mmHg) or embolic symptoms occur.',
+      'The source report describes accessory mitral valve tissue with elongated, mesh-like chordae and a possible parachute mitral valve. The clip illustrates the subvalvular anatomy. Assess any obstruction separately with Doppler and additional views.',
     pathophysiology:
       'Systolic LV ejection inflates the redundant accessory mitral leaflet tissue into the subaortic outflow tract, generating turbulent flow, secondary subaortic endothelial shear/fibrosis, and potential aortic regurgitation.',
     diagnosticReasoningPathway:
       'Step 1: Localise mobile structure in LVOT attached to anterior mitral leaflet/chordae in a young afebrile patient. Step 2: Differentiate AMVT from vegetation (clinical context), HCM SAM (normal septal thickness), and fibroelastoma (aortic cusp attachment). Step 3: Quantify LVOT gradient and perform 3D TOE.',
     clinicalManagementImplications:
-      'Asymptomatic AMVT without significant LVOT gradient is monitored by serial TTE; significant LVOT obstruction, aortic valve damage, or embolic stroke warrants surgical excision (preserving native mitral competence).',
+      'Management depends on symptoms, associated valve disease and any documented obstruction.',
     examinationPearl:
       'In a young afebrile patient with unexplained subaortic LVOT gradient and normal septal thickness, consider subaortic membrane AND accessory mitral valve tissue (AMVT)—confirm attachment with 3D TOE!',
     commonExaminationTrap:

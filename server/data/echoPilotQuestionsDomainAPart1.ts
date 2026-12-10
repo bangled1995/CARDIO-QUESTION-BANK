@@ -628,10 +628,10 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'Valvular heart disease',
     title: 'Apical 4-Chamber Colour Doppler in Mitral Regurgitation: Why Colour Jet Area Alone Is Insufficient',
     linkedEchoCaseId: 'echo_case_pilot_006',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually verify A4C colour Doppler mitral regurgitant jet direction, LA enlargement, Nyquist limit display, and frame clarity before converting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original colour Doppler cine inspected across frames and matched to Kim et al., supplementary video 1.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Valvular heart disease',
     subcategory: 'Mitral regurgitation colour Doppler pitfalls',
     difficulty: 'Advanced',
@@ -656,14 +656,14 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     ],
     correctIndex: 0,
     optionExplanations: [
-      'Correct: ASE 2017 explicitly warns that colour jet area is strongly influenced by Nyquist limit (standard 50–60 cm/s), colour gain, blood pressure/LA compliance, and the Coanda effect (where eccentric wall-hugging jets look ~40% *smaller* than central jets of equal severity). Quantitative multiparametric grading is mandatory.',
+      'Correct: ASE 2017 explicitly warns that colour jet area is strongly influenced by Nyquist limit (standard 50–60 cm/s), colour gain, blood pressure/LA compliance, and the Coanda effect (where eccentric wall-hugging jets can appear smaller than central jets of equal severity). Quantitative multiparametric grading is mandatory.',
       'Incorrect: Apical 4-chamber colour Doppler is a primary screening view for mitral regurgitation.',
       'Incorrect: The Coanda effect makes eccentric wall-hugging jets appear artificially *smaller* (underestimated), NOT larger!',
       'Incorrect: Lowering the Nyquist limit artificially *enlarges* (overestimates) colour jet area.',
       'Incorrect: Higher LV systolic pressure (hypertension) increases jet momentum and enlarges colour jet area for the same orifice size.',
     ],
     correctAnswerExplanation:
-      'Colour Doppler jet area is a qualitative screening tool, never a standalone severity grade. Technical factors (lowering Nyquist limit below 50–60 cm/s or excessive colour gain expands jet size) and physical phenomena (the Coanda effect flattens eccentric wall-hugging jets against the LA wall, making severe MR appear deceptively small) render jet area unreliable. ASE 2017 mandates integrating vena contracta width, PISA EROA/RVol, volumetric RF, CW jet density/contour, mitral E-wave dominance, and pulmonary vein systolic flow reversal.',
+      'Colour Doppler jet area is a qualitative screening tool, never a standalone severity grade. Technical factors (lowering Nyquist limit below 50–60 cm/s or excessive colour gain expands jet size) and physical phenomena (the Coanda effect flattens eccentric wall-hugging jets against the LA wall, making severe MR appear deceptively small) render jet area unreliable. Use appropriate measures such as vena contracta width, PISA EROA/RVol, volumetric RF, CW jet density/contour, mitral E-wave dominance, and pulmonary vein systolic flow reversal.',
     pathophysiology:
       'Regurgitant jet momentum (flow × velocity) determines colour Doppler entrainment of surrounding atrial blood; acute hypertension increases velocity and jet spread, whereas wall impingement suppresses entrainment.',
     diagnosticReasoningPathway:

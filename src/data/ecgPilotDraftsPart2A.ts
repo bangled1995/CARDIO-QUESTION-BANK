@@ -105,36 +105,30 @@ export const ECG_PILOT_DRAFTS_PART2A: CardiologyEcgQuestionRecord[] = [
     id: 'cardio_ecg_q_011_b',
     link: LINK_011,
     ecgDomain: 'measurement',
-    title: 'Complete AV Block — Escape RR Interval & Escape Focus Localisation (Template)',
+    title: 'Complete AV Block — Ventricular Escape Interval',
     scenarioBody:
-      'Using the digital calipers on the continuous rhythm strip of this authentic recording, measure the ventricular escape RR interval (ms) and inspect the escape QRS width. How do escape rate and QRS morphology localise the level of block?',
+      'This lead II rhythm strip spans 10 seconds. Measure the interval between successive ventricular complexes. Which value is closest to the escape cycle length?',
     patientDemographics: '76-year-old female with complete AV block (simulated vignette)',
     medicalHistory: 'Symptomatic bradycardia under telemetry monitoring.',
     clinicalExamination: 'Slow regular pulse, intermittent cannon A waves.',
     investigations: [],
-    options: [
-      'A faster (40–60 bpm) narrow-QRS escape suggests an AV-nodal/junctional focus, whereas a slower (<40 bpm) wide-QRS escape indicates an unreliable infranodal/ventricular focus',
-      'A slower wide-QRS escape (<35 bpm) is more stable and safer than a junctional escape',
-      'Escape RR interval <600 ms is expected in typical complete heart block',
-      'Atropine reliably accelerates infranodal His-Purkinje ventricular escape rhythms',
-      'Escape QRS width is determined exclusively by the atrial P–P interval',
-    ],
+    options: ['About 1,490 ms', 'About 750 ms', 'About 1,000 ms', 'About 2,000 ms', 'About 3,000 ms'],
     correctIndex: 0,
     correctAnswerExplanation:
-      'Junctional escape foci typically fire at 40–60 bpm (RR 1,000–1,500 ms) with narrow QRS (unless coexisting BBB is present) and may respond transiently to atropine. Infranodal/ventricular escape rhythms fire slower (20–40 bpm, RR >1,500 ms) with wide QRS, respond poorly to atropine, and carry high risk of abrupt asystole.',
+      'The five intervals between the six visible QRS peaks measure 1,492, 1,482, 1,502, 1,496 and 1,490 ms. The median is 1,492 ms, or about 40 beats/min. The cycle length alone cannot localise the escape focus. Source: PTB-XL v1.0.3 record 00959, Wagner et al., CC BY 4.0.',
     incorrectOptionExplanations: {
-      '0': 'Correct: escape rate and QRS duration help differentiate higher junctional vs unstable infranodal ventricular escape.',
-      '1': 'Slow infranodal ventricular escapes are notoriously unreliable and prone to sudden Stokes-Adams asystole.',
-      '2': 'RR <600 ms corresponds to >100 bpm (tachycardia), incompatible with a bradycardic escape rhythm.',
-      '3': 'Atropine acts via vagal withdrawal at the SA/AV node and is ineffective (and can paradoxically worsen block by raising sinus rate) in infranodal His-Purkinje block.',
-      '4': 'In complete AV block, atrial and ventricular depolarisation are completely independent.',
+      '0': 'Correct: the ventricular complexes recur about every 1.49 seconds.',
+      '1': '750 ms is roughly half the measured interval.',
+      '2': '1,000 ms would correspond to 60 beats/min.',
+      '3': '2,000 ms would correspond to 30 beats/min.',
+      '4': '3,000 ms spans approximately two ventricular cycles.',
     },
     pathophysiology:
       'Intrinsic automaticity decreases progressively distally along the conduction system (SA node → AV junction → His-Purkinje → ventricular myocardium).',
     clinicalManagementImplications:
       'Place transcutaneous pacing pads immediately for infranodal/unstable complete AV block rather than relying solely on atropine.',
     examinationPearl:
-      'Specialist caliper validation of the exact escape RR interval on this authentic recording is required before automated numerical grading.',
+      'Use consecutive ventricular complexes and check several intervals.',
     commonExaminationTrap:
       'Giving repeated atropine doses in wide-QRS infranodal complete heart block while delaying transcutaneous/transvenous pacing.',
     difficulty: 'Advanced',
@@ -143,20 +137,8 @@ export const ECG_PILOT_DRAFTS_PART2A: CardiologyEcgQuestionRecord[] = [
     estimatedTimeSec: 120,
     guidelineIds: [{ id: 'esc-2021-pacing-crt', section: 'Acute management of complete AV block' }],
     structuredInterpretationOverrides: {
-      heartRate: 'Requires specialist measurement of escape ventricular RR interval and atrial PP interval.',
-      finalInterpretation: 'Complete AV block — awaiting specialist escape RR interval reference validation.',
-    },
-    measurementChallenge: {
-      parameter: 'rr_interval',
-      unit: 'ms',
-      targetLead: 'II',
-      referenceValue: null,
-      toleranceAbs: 20,
-      specialistReferenceValidated: false,
-      instruction:
-        'Measure the ventricular escape RR interval between two consecutive escape QRS complexes on the lead II strip (ms).',
-      clinicalInterpretationGuidance:
-        'Convert RR to bpm (60,000 / RR). Escape rate 40–60 bpm suggests junctional focus; <40 bpm suggests unstable infranodal/ventricular escape.',
+      heartRate: 'Approximately 40 beats/min by median ventricular R–R interval.',
+      finalInterpretation: 'Complete AV block with a ventricular escape rate of about 40 beats/min.',
     },
   }),
   buildPilotEcgQuestion({

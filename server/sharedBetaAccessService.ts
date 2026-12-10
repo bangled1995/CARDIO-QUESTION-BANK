@@ -2152,6 +2152,18 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
 }
 
 const QUESTION_CLINICAL_MEDIA: Record<string, NonNullable<UnifiedSanitizedQuestion['clinicalMedia']>> = {
+  cardio_echo_q_029: [
+    { kind: 'video', src: '/clinical-examples/echo-15.mp4', label: 'Parasternal long-axis cine · Nikolic et al.' },
+  ],
+  cardio_ecg_q_011_b: [
+    { kind: 'image', src: '/clinical-examples/ptbxl-00959-lead-ii.png', label: 'Lead II, 10 seconds · PTB-XL 00959, Wagner et al. · CC BY 4.0' },
+  ],
+  cardio_echo_q_011: [
+    { kind: 'video', src: '/clinical-examples/echo-kim-mr.mp4', label: 'Apical colour Doppler · Kim, Lee and Seo · Supplementary video 1 · CC BY 3.0' },
+  ],
+  cardio_echo_q_023: [
+    { kind: 'video', src: '/clinical-examples/echo-jaarsma-cmr.mp4', label: 'Short-axis echo and CMR · Jaarsma et al. · Additional file 1 · CC BY 2.0' },
+  ],
   cardio_ecg_q_006_b: [
     { kind: 'image', src: '/clinical-examples/ptbxl-01033-lead-ii.png', label: 'Lead II, 10 seconds · PTB-XL 01033, Wagner et al. · CC BY 4.0' },
   ],
