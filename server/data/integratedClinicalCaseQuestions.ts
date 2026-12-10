@@ -4,7 +4,7 @@
  * - Pilot authored: 60 questions (4 linked per case across 15 cases)
  * - Deferred: 40 questions (NOT generated in Phase 5E)
  * - Difficulty distribution: 9 Foundation, 30 Advanced, 21 Specialist / Board Examination
- * - Draft completeness: 58 complete_draft, 2 incomplete_template (ic_pilot_q_059, ic_pilot_q_060)
+ * - Draft completeness: 60 complete_draft
  * - Published: 0 (all held unpublished pending specialist validation)
  */
 

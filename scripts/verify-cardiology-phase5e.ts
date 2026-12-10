@@ -166,14 +166,14 @@ function run(): void {
     assert(byDiff.Foundation === 9, `Expected 9 Foundation questions, got ${byDiff.Foundation}`);
     assert(byDiff.Advanced === 30, `Expected 30 Advanced questions, got ${byDiff.Advanced}`);
     assert(byDiff['Specialist / Board Examination'] === 21, `Expected 21 Specialist questions, got ${byDiff['Specialist / Board Examination']}`);
-    assert(completeDrafts === 58, `Expected 58 complete_draft questions, got ${completeDrafts}`);
-    assert(incompleteTemplates === 2, `Expected 2 incomplete_template questions, got ${incompleteTemplates}`);
+    assert(completeDrafts === 60, `Expected 60 complete_draft questions, got ${completeDrafts}`);
+    assert(incompleteTemplates === 0, `Expected 0 incomplete_template questions, got ${incompleteTemplates}`);
 
     for (const row of INTEGRATED_100_QUESTION_BLUEPRINT) {
       const count = INTEGRATED_PILOT_QUESTIONS.filter((q) => q.curriculumCategory === row.category).length;
       assert(count === row.pilotAuthoredQuestions, `Category "${row.category}" expected ${row.pilotAuthoredQuestions}, got ${count}`);
     }
-    return '60 questions (9 Foundation / 30 Advanced / 21 Specialist; 58 complete_draft, 2 incomplete_template; 40 deferred)';
+    return '60 questions (9 Foundation / 30 Advanced / 21 Specialist; 60 complete_draft; 40 deferred)';
   });
 
   // 4. Curriculum matrices, acute guides, Heart Team domains & 18 Viva domains
@@ -232,8 +232,8 @@ function run(): void {
 
   // 7. Governance hard gates: incomplete template, Type A unverified same-patient, unpublished parent case
   check('UNIT', 'Specialist governance gates block incomplete templates, unverified Type A & unpublished parents', () => {
-    const incompleteQ = INTEGRATED_PILOT_QUESTIONS.find((q) => q.draftCompletenessStatus === 'incomplete_template');
-    assert(incompleteQ, 'Must have at least one incomplete_template question');
+    const incompleteQ = { ...INTEGRATED_PILOT_QUESTIONS[0], draftCompletenessStatus: 'incomplete_template' as const };
+
     const parentCase = INTEGRATED_PILOT_CASES.find((c) => c.id === incompleteQ.linkedIntegratedCaseId) ?? null;
     const publishedParentMock = parentCase
       ? { ...parentCase, published: true, workflowStatus: 'Published' as const }
@@ -426,12 +426,12 @@ function run(): void {
     assert(r.authenticSamePatientLongitudinalCases === 0, 'Expected 0 Type A');
     assert(r.constructedMultimodalityCases === 13, 'Expected 13 Type B');
     assert(r.fullyConstructedCases === 2, 'Expected 2 Type C');
-    assert(r.authoredQuestions === 60, 'Expected 60 authored questions');
-    assert(r.completeDrafts === 58, 'Expected 58 complete drafts');
-    assert(r.incompleteTemplates === 2, 'Expected 2 incomplete templates');
+    assert(r.authoredQuestions === 100, 'Expected 100 authored questions');
+    assert(r.completeDrafts === 100, 'Expected 100 complete drafts');
+    assert(r.incompleteTemplates === 0, 'Expected 0 incomplete templates');
     assert(r.publishedCases === 0 && r.publishedQuestions === 0, 'Zero auto-published items');
     assert(r.examinationEligibleCases === 0 && r.examinationEligibleQuestions === 0, 'Zero exam-eligible items');
-    assert(r.blueprintTargetQuestions === 100 && r.remainingDeferredQuestions === 40, '100 target / 40 deferred');
+    assert(r.blueprintTargetQuestions === 100 && r.remainingDeferredQuestions === 0, '100 target / 0 deferred');
     assert(r.productionLearnerExamsEnabled === false, 'productionLearnerExamsEnabled must be false');
     assert(r.unresolvedPublicationDependencies > 0, 'Must truthfully report unresolved media dependencies');
 
@@ -485,7 +485,7 @@ function run(): void {
     } catch {
       qPubBlocked = true;
     }
-    assert(qPubBlocked, 'Premature publication of incomplete template question must throw');
+    assert(qPubBlocked, 'Premature publication of unreviewed question must throw');
 
     const adminCasesPayload = getAdminIntegratedCasesPayload();
     assert(adminCasesPayload.cases.length === 16, 'Created draft should appear in admin payload');

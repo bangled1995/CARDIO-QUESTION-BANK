@@ -554,7 +554,7 @@ export const BetaPracticeWorkspace: React.FC<BetaPracticeWorkspaceProps> = ({
 
   const totalBetaEligible = useAuthenticatedBeta
     ? betaAccess?.accessibleCounts.totalBetaEligible || 0
-    : publicGuestStatus?.catalogOverview.totalBetaEligibleDrafts ?? 3024;
+    : publicGuestStatus?.catalogOverview.totalBetaEligibleDrafts ?? 3026;
 
   // Strictly only answered-incorrect items belong to the previously incorrect deck
   const priorIncorrectIds = useMemo(
