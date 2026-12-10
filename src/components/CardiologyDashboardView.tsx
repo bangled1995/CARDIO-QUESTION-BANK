@@ -29,7 +29,7 @@ export const CardiologyDashboardView: React.FC = () => {
   const totalEligible =
     betaAccess?.accessibleCounts.totalBetaEligible ??
     publicGuestStatus?.catalogOverview.totalBetaEligibleDrafts ??
-    3036;
+    3037;
 
   const hasUnfinishedBeta = Boolean(
     activeBetaSession && activeBetaSession.totalQuestions > 0

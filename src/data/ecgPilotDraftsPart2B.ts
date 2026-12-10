@@ -588,36 +588,21 @@ export const ECG_PILOT_DRAFTS_PART2B: CardiologyEcgQuestionRecord[] = [
     id: 'cardio_ecg_q_019_b',
     link: LINK_019,
     ecgDomain: 'measurement',
-    title: 'LVH Voltage Measurement — Sokolow-Lyon & Cornell Caliper Quantification (Template)',
-    scenarioBody:
-      'Use the digital voltage calipers on this authentic LVH recording to measure peak R-wave amplitude in V5/V6 (and S-wave depth in V1, or R in aVL + S in V3) at standard 10 mm/mV gain. Which exact Sokolow-Lyon and Cornell voltage thresholds define adult ECG LVH?',
+    title: "Measure R-wave amplitude in lead V5",
+    scenarioBody: "On the calibrated lead V5 tracing, use the PR segment at 0.670 s as the baseline and the R-wave peak at approximately 0.738 s. What is the baseline-to-peak amplitude?",
     patientDemographics: '59-year-old male with hypertension (simulated vignette)',
     medicalHistory: 'Hypertension workup for target organ damage.',
     clinicalExamination: 'BP 158/94 mmHg, heaving apex.',
     investigations: [],
-    options: [
-      'Sokolow-Lyon: S(V1) + max[R(V5), R(V6)] ≥3.5 mV (35 mm); Cornell voltage: R(aVL) + S(V3) >2.8 mV (28 mm) in men or >2.0 mV (20 mm) in women',
-      'Sokolow-Lyon: R(V1) + S(V6) ≥1.0 mV (10 mm)',
-      'Cornell voltage: R(II) + R(III) ≥5.0 mV (50 mm)',
-      'At standard 10 mm/mV calibration, 3.5 mV corresponds to 3.5 small squares',
-      'Sokolow-Lyon criteria require half-standard 5 mm/mV gain to be valid without scaling',
-    ],
+    options: ["About 3.21 mV","About 3.12 mV","About 0.085 mV","About 0.32 mV","About 32 mV"],
     correctIndex: 0,
-    correctAnswerExplanation:
-      'At standard 10 mm/mV gain (1.0 mV = 10 mm = 2 large squares), Sokolow-Lyon criteria are met when S(V1) + R(V5 or V6) ≥35 mm (3.5 mV), and Cornell sex-specific voltage criteria are met when R(aVL) + S(V3) >28 mm (2.8 mV) in men or >20 mm (2.0 mV) in women.',
-    incorrectOptionExplanations: {
-      '0': 'Correct: exact Sokolow-Lyon (≥3.5 mV) and sex-specific Cornell (>2.8 mV men / >2.0 mV women) criteria.',
-      '1': 'Tall R(V1) + deep S(V6) is a RIGHT ventricular hypertrophy index (not LVH).',
-      '2': 'Cornell uses R(aVL) + S(V3), not inferior limb leads.',
-      '3': 'At 10 mm/mV, 3.5 mV equals 35 mm = 35 small squares (7 large squares).',
-      '4': 'If half-standard 5 mm/mV gain is used, measured mm must be DOUBLED (or evaluated directly in calibrated mV).',
-    },
+    correctAnswerExplanation: "In the original PTB-XL record 00138, the PR sample at 0.670 s measures −0.085 mV and the R peak at 0.738 s measures +3.121 mV. Their difference is 3.206 mV, equivalent to 32.06 mm at 10 mm/mV.",
+    incorrectOptionExplanations: {"0":"Correct. The peak is 3.206 mV above the PR baseline.","1":"This is the peak relative to the digital zero. Subtract the local PR baseline.","2":"This is the magnitude of the baseline alone.","3":"This divides the measured voltage by ten without a gain change.","4":"32 is the approximate height in millimetres at standard gain. Convert it back to mV."},
     pathophysiology:
       'Increased left ventricular myocardial mass enlarges the leftward/posterior QRS dipole, magnifying R-wave voltage in V5–V6/aVL and S-wave depth in V1–V3.',
     clinicalManagementImplications:
       'Always verify gain calibration (10 mm/mV vs 5 mm/mV) before applying millimetre voltage cutoffs—calibrated mV calipers avoid gain errors automatically.',
-    examinationPearl:
-      'Specialist caliper validation of exact precordial R-wave voltage on this authentic recording is required before automated numerical grading.',
+    examinationPearl: "Measure the R wave from the local isoelectric baseline. A single V5 measurement alone does not establish the Sokolow–Lyon voltage sum.",
     commonExaminationTrap:
       'Forgetting to check for 5 mm/mV half-gain calibration on precordial leads when high LVH voltages overlap adjacent strips.',
     difficulty: 'Advanced',
@@ -625,22 +610,6 @@ export const ECG_PILOT_DRAFTS_PART2B: CardiologyEcgQuestionRecord[] = [
     guidelineFramework: 'Comparative (ESC vs ACC/AHA)',
     estimatedTimeSec: 120,
     guidelineIds: [{ id: 'esc-2024-htn', section: 'ECG LVH voltage thresholds' }],
-    structuredInterpretationOverrides: {
-      qrsMorphology: 'Requires specialist voltage caliper measurement (S in V1, R in V5/V6, R in aVL, S in V3 in mV).',
-      finalInterpretation: 'LVH pattern — awaiting specialist wave amplitude reference validation.',
-    },
-    measurementChallenge: {
-      parameter: 'wave_amplitude',
-      unit: 'mV',
-      targetLead: 'V5',
-      referenceValue: null,
-      toleranceAbs: 0.1,
-      specialistReferenceValidated: false,
-      instruction:
-        'Measure the peak R-wave amplitude in lead V5 from the TP/PR isoelectric baseline using the vertical voltage calipers (mV).',
-      clinicalInterpretationGuidance:
-        '1.0 mV = 10 mm at standard 10 mm/mV gain. Combine with S(V1) for Sokolow-Lyon (≥3.5 mV) or check Cornell voltage R(aVL) + S(V3).',
-    },
   }),
   buildPilotEcgQuestion({
     id: 'cardio_ecg_q_019_c',
