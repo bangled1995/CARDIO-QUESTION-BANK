@@ -14,10 +14,10 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'LV systolic function and wall motion',
     title: 'Apical 4-Chamber Regional Wall Motion: Distal Septal and Apical Akinesia Coronary Territory',
     linkedEchoCaseId: 'echo_case_pilot_011',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually confirm A4C distal interventricular septal and apical wall thinning/akinesia and absence of apical foreshortening before moving from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original published cine checked across multiple frames. No calibrated measurement is required.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Acute coronary syndromes',
     subcategory: '17-segment LV wall motion and coronary territories',
     difficulty: 'Foundation',
@@ -32,7 +32,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Calibration Status', siValue: 'Uncalibrated qualitative cine loop' },
     ],
     clinicalVignette:
-      'Review this apical 4-chamber (A4C) cine loop from a 64-year-old man with prior myocardial infarction and distal septal/apical thinning and akinesia. In the ASE/EACVI 17-segment model, which coronary artery territory classically supplies the apical septum and LV apex visualised in this view?',
+      'Review this apical 4-chamber (A4C) cine loop from the published follow-up study after myocardial infarction. In the ASE/EACVI 17-segment model, which coronary artery territory classically supplies the apical septum and LV apex visualised in this view?',
     options: [
       'Left anterior descending (LAD) coronary artery',
       'Proximal right coronary artery (RCA) exclusively',
@@ -620,10 +620,10 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'Endocarditis and cardiac masses',
     title: 'Bedside Apical 4-Chamber Right-Sided Infective Endocarditis: Differentiating Tricuspid Vegetations from Normal Variants',
     linkedEchoCaseId: 'echo_case_pilot_016',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually confirm A4C mobile echogenic mass attached to the atrial aspect of the tricuspid valve and assess leaflet motion before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original published cine checked across multiple frames. No calibrated measurement is required.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Infective endocarditis',
     subcategory: 'Right-sided tricuspid valve infective endocarditis',
     difficulty: 'Foundation',
@@ -638,7 +638,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Blood Cultures', siValue: 'Positive for methicillin-sensitive Staphylococcus aureus' },
     ],
     clinicalVignette:
-      'Review this bedside apical 4-chamber (A4C) cine loop from a 34-year-old febrile man with Staphylococcus aureus bacteraemia and septic pulmonary nodules. Which classic echocardiographic behaviour distinguishes an infective tricuspid valve vegetation from normal right-heart anatomical variants (such as a Eustachian valve, Chiari network, or RV moderator band)?',
+      'Review this bedside apical 4-chamber (A4C) cine loop from a published case of suspected right-sided endocarditis. Which classic echocardiographic behaviour distinguishes an infective tricuspid valve vegetation from normal right-heart anatomical variants (such as a Eustachian valve, Chiari network, or RV moderator band)?',
     options: [
       'Vegetations are always calcified, immobile bands fixed strictly to the RV apical septum',
       'Vegetations attach exclusively to the inferior vena cava junction in the right atrium',

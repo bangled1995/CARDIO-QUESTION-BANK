@@ -32,7 +32,7 @@ export const BetaStudyPlannerPanel: React.FC<BetaStudyPlannerPanelProps> = ({
 
   const [editing, setEditing] = useState(false);
 
-  const totalEligible = betaAccess?.accessibleCounts.totalBetaEligible || 3008;
+  const totalEligible = betaAccess?.accessibleCounts.totalBetaEligible || 3010;
   const dueRevisions = Object.values(attempts).filter((a) => a.attemptCount > 0 && !a.isCorrect).length;
 
   const plan = useMemo(
