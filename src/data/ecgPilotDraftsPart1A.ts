@@ -745,36 +745,30 @@ export const ECG_PILOT_DRAFTS_PART1A: CardiologyEcgQuestionRecord[] = [
     id: 'cardio_ecg_q_005_b',
     link: LINK_005,
     ecgDomain: 'measurement',
-    title: 'Atrial Flutter — RR Interval & Conduction Ratio Caliper Assessment (Template)',
+    title: 'Atrial Flutter — Ventricular Cycle Length',
     scenarioBody:
-      'Use the digital calipers on the rhythm strip to measure consecutive RR intervals and inspect the flutter-to-QRS relationship on this authentic recording. Why is assessing both atrial cycle length (F–F) and ventricular RR interval clinically critical in atrial flutter?',
+      'This lead II strip spans 10 seconds. Which value is closest to the typical interval between consecutive QRS peaks?',
     patientDemographics: '66-year-old male with atrial flutter (simulated vignette)',
     medicalHistory: 'Recurrent symptomatic atrial flutter; considering Class IC vs ablation.',
     clinicalExamination: 'BP 128/78 mmHg, stable.',
     investigations: [],
-    options: [
-      'Slowing the atrial flutter rate (prolonging F–F) with a Class IC drug without AV nodal blockade can precipitate dangerous 1:1 AV conduction (~200–240 bpm)',
-      'Measuring RR interval alone guarantees exclusion of 1:1 flutter risk during flecainide monotherapy',
-      'Atrial flutter always conducts strictly 4:1 regardless of sympathetic tone',
-      'RR interval in atrial flutter is unrelated to AV nodal refractoriness',
-      'A flutter cycle length of 200 ms corresponds to an atrial rate of 150 bpm',
-    ],
+    options: ['430 ms', '215 ms', '300 ms', '600 ms', '860 ms'],
     correctIndex: 0,
     correctAnswerExplanation:
-      'Typical atrial flutter has an atrial cycle length near 200 ms (~300 bpm), normally filtered 2:1 or 3:1 by the AV node. Administering a Class IC agent without concurrent AV nodal blockade slows the atrial rate to ~200–220 bpm (F–F ~270–300 ms), permitting rapid 1:1 AV conduction with haemodynamic collapse.',
+      'Lead II contains 23 QRS peaks. The median of the 22 intervals is 215 samples at 500 Hz, or 430 ms. That corresponds to about 140 beats/min. Assess atrial activity separately to establish the conduction ratio. Source: PTB-XL v1.0.3 record 00020, Wagner et al., CC BY 4.0.',
     incorrectOptionExplanations: {
-      '0': 'Correct: Class IC monotherapy can paradoxically accelerate ventricular rate via 1:1 flutter conduction.',
-      '1': 'Baseline RR interval does not protect against drug-induced 1:1 flutter conduction.',
-      '2': 'Conduction ratio varies dynamically with autonomic tone (2:1, 3:1, 4:1, or variable).',
-      '3': 'AV nodal refractory period directly governs the ventricular RR interval in atrial flutter.',
-      '4': 'Cycle length 200 ms equals 60,000 / 200 = 300 bpm (not 150 bpm).',
+      '0': 'Correct: 215 samples at 2 ms per sample give 430 ms.',
+      '1': '215 ms is half the measured ventricular interval.',
+      '2': '300 ms corresponds to 200 beats/min, faster than this trace.',
+      '3': '600 ms corresponds to 100 beats/min, slower than this trace.',
+      '4': '860 ms spans approximately two ventricular cycles.',
     },
     pathophysiology:
-      'AV nodal Wenckebach cycle length is typically ~300 ms; slowing atrial flutter into that conduction window unlocks 1:1 ventricular capture.',
+      'The ventricular cycle length reflects the timing of impulses conducted through the AV node.',
     clinicalManagementImplications:
       'Always co-prescribe an AV nodal blocker if Class IC therapy is used in structurally normal AF, and prefer CTI ablation for typical flutter.',
     examinationPearl:
-      'Atrial cycle length 200 ms = 300 bpm; specialist reference RR measurement is required before numerical grading is enabled.',
+      'Time the QRS peaks separately from the atrial flutter waves.',
     commonExaminationTrap:
       'Prescribing flecainide alone for atrial flutter and provoking wide-complex 1:1 flutter mimicking VT.',
     difficulty: 'Advanced',
@@ -783,20 +777,8 @@ export const ECG_PILOT_DRAFTS_PART1A: CardiologyEcgQuestionRecord[] = [
     estimatedTimeSec: 120,
     guidelineIds: [{ id: 'esc-2019-svt', section: 'Pharmacological pitfalls in atrial flutter' }],
     structuredInterpretationOverrides: {
-      heartRate: 'Requires specialist RR interval and conduction ratio measurement on calibrated trace.',
-      finalInterpretation: 'Atrial flutter — awaiting specialist reference RR measurement.',
-    },
-    measurementChallenge: {
-      parameter: 'rr_interval',
-      unit: 'ms',
-      targetLead: 'II',
-      referenceValue: null,
-      toleranceAbs: 20,
-      specialistReferenceValidated: false,
-      instruction:
-        'Measure a dominant conducted RR interval on the lead II rhythm strip using the digital calipers (ms).',
-      clinicalInterpretationGuidance:
-        'Compare ventricular RR interval against the flutter F–F cycle length (~200 ms for 300 bpm typical flutter) to determine conduction ratio.',
+      heartRate: 'Approximately 140 beats/min by median ventricular cycle length.',
+      finalInterpretation: 'Atrial flutter with a median ventricular cycle length of 430 ms.',
     },
   }),
   buildPilotEcgQuestion({

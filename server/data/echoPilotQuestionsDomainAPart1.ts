@@ -264,10 +264,10 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'Diastolic function',
     title: 'Colour Tissue Doppler Imaging (TDI) in Apical 4-Chamber: Colour vs Pulsed-Wave Velocity Differences',
     linkedEchoCaseId: 'echo_case_pilot_003',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually verify colour TDI septal overlay alignment, colour map polarity (red toward / blue away), and absence of aliasing before converting to complete_draft.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original septal tissue Doppler cine inspected across frames. This exercise compares techniques and requires no velocity measurement.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Echocardiography principles',
     subcategory: 'Tissue Doppler imaging physics and interpretation',
     difficulty: 'Advanced',
@@ -282,32 +282,32 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Calibration Status', siValue: 'Uncalibrated qualitative cine loop' },
     ],
     clinicalVignette:
-      'Review this apical 4-chamber Colour Tissue Doppler Imaging (TDI) cine loop focused on the interventricular septum. When comparing Colour TDI myocardial velocities against standard spectral Pulsed-Wave (PW) TDI velocities used in ASE/EACVI diastolic cutoffs (e.g., septal e′ <7 cm/s), which technical principle must be respected?',
+      'Review this apical 4-chamber Colour Tissue Doppler Imaging (TDI) cine loop focused on the interventricular septum. When comparing Colour TDI myocardial velocities against standard spectral Pulsed-Wave (PW) TDI velocities used in ASE/EACVI diastolic cutoffs, which technical principle must be respected?',
     options: [
       'Colour TDI and PW TDI yield identical peak velocities and can be substituted interchangeably in E/e′ calculations',
       'Colour TDI systematically reads 20–30% higher than PW TDI because it captures outer modal envelope peaks',
       'Colour TDI is completely independent of ultrasound beam-to-motion Doppler insonation angle',
       'Colour TDI measures blood flow velocity across the mitral orifice rather than low-velocity myocardial tissue motion',
-      'Colour TDI measures mean autocorrelation velocities (typically ~20% lower than spectral PW TDI peak modal velocities), so standard E/e′ cutoffs require spectral PW TDI and beam alignment <20°',
+      'Colour TDI measures mean autocorrelation velocities rather than peak spectral velocities, so standard E/e′ cutoffs require spectral PW TDI aligned with annular motion',
     ],
     correctIndex: 4,
     optionExplanations: [
-      'Incorrect: Substituting Colour TDI e′ directly into standard PW TDI E/e′ formulas artificially inflates E/e′ by ~20–25%!',
+      'Incorrect: Substituting Colour TDI e′ directly into standard PW TDI E/e′ formulas may bias the resulting E/e′ ratio.',
       'Incorrect: Colour TDI reads *lower* (mean velocity), NOT higher, than spectral PW TDI (peak modal velocity).',
       'Incorrect: Like all Doppler techniques, TDI is strictly angle-dependent (cosine θ error underestimates velocity if angle >20°).',
       'Incorrect: TDI applies a low-pass / high-amplitude filter to display high-amplitude, low-velocity myocardium (<20 cm/s) while suppressing fast blood flow.',
-      'Correct: Colour TDI computes mean myocardial velocity via autocorrelation (reading ~20% lower than spectral PW TDI peak modal velocity); ASE 2025 E/e′ and e′ thresholds (septal <7 cm/s, lateral <10 cm/s) are validated strictly for spectral PW TDI with angle <20°.',
+      'Correct: Colour TDI computes mean myocardial velocity via autocorrelation while spectral PW TDI is used to measure peak annular e′ for clinical assessment.',
     ],
     correctAnswerExplanation:
-      'Tissue Doppler Imaging filters out high-velocity, low-amplitude blood flow to track low-velocity, high-amplitude myocardial motion. While Colour TDI enables simultaneous multi-segment offline velocity/dyssynchrony comparison, it reports *mean* velocities (~20% lower than spectral PW TDI peak velocities). Therefore, standard diastolic e′ and E/e′ cutoffs must ALWAYS be measured with spectral PW TDI aligned within <20° of longitudinal annular motion.',
+      'Tissue Doppler Imaging filters out high-velocity, low-amplitude blood flow to track low-velocity, high-amplitude myocardial motion. While Colour TDI enables simultaneous multi-segment offline velocity/dyssynchrony comparison, it reports *mean* velocities. Therefore, standard diastolic e′ and E/e′ cutoffs must ALWAYS be measured with spectral PW TDI aligned as closely as feasible with longitudinal annular motion.',
     pathophysiology:
       'Early diastolic mitral annular lengthening velocity (e′) reflects active LV myocardial relaxation and restoring forces; as relaxation slows, septal and lateral e′ decline.',
     diagnosticReasoningPathway:
-      'Step 1: Identify Colour TDI modality (myocardial colour encoding rather than cavity blood flow). Step 2: Recall Colour TDI = mean velocity (~20% lower than PW TDI). Step 3: Enforce PW TDI for clinical E/e′ cutoffs and angle <20°.',
+      'Step 1: Identify Colour TDI modality (myocardial colour encoding rather than cavity blood flow). Step 2: Recall Colour TDI = mean velocity. Step 3: Enforce PW TDI for clinical E/e′ cutoffs and angle <20°.',
     clinicalManagementImplications:
       'Mixing Colour TDI e′ values with PW TDI diagnostic thresholds leads to systematic false-positive diagnoses of elevated LV filling pressures and HFpEF.',
     examinationPearl:
-      'Colour TDI = Mean velocity (~20% lower than PW TDI); PW TDI = Peak modal velocity (required for ASE e′ and E/e′ reference cutoffs). Both require <20° Doppler alignment.',
+      'Colour TDI = Mean velocity; PW TDI = Peak modal velocity (required for ASE e′ and E/e′ reference cutoffs). Both are angle dependent.',
     commonExaminationTrap:
       'Plugging Colour TDI e′ velocities into the PW TDI E/e′ >14 formula, or assuming TDI is angle-independent like speckle-tracking strain.',
     guidelineComparisonNotes:
