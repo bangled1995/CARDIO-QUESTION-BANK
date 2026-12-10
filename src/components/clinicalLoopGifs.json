@@ -58,5 +58,12 @@
   "/clinical-examples/echopedia-03.webm": "/clinical-loops/echopedia-03.gif",
   "/clinical-examples/echopedia-04.webm": "/clinical-loops/echopedia-04.gif",
   "/clinical-examples/echo-kim-mr.mp4": "/clinical-loops/echo-kim-mr.gif",
-  "/clinical-examples/echo-jaarsma-cmr.mp4": "/clinical-loops/echo-jaarsma-cmr.gif"
+  "/clinical-examples/echo-jaarsma-cmr.mp4": "/clinical-loops/echo-jaarsma-cmr.gif",
+  "/clinical-examples/echo-a4c-3d.mp4": "/clinical-loops/echo-a4c-3d.gif",
+  "/clinical-examples/echo-septal-hypertrophy.mp4": "/clinical-loops/echo-septal-hypertrophy.gif",
+  "/clinical-examples/echo-sam.mp4": "/clinical-loops/echo-sam.gif",
+  "/clinical-examples/echo-stress-apical.mp4": "/clinical-loops/echo-stress-apical.gif",
+  "/clinical-examples/echo-aortic-bioprosthesis.mp4": "/clinical-loops/echo-aortic-bioprosthesis.gif",
+  "/clinical-examples/echo-hernia-plax.mp4": "/clinical-loops/echo-hernia-plax.gif",
+  "/clinical-examples/echo-hernia-a4c.mp4": "/clinical-loops/echo-hernia-a4c.gif"
 }

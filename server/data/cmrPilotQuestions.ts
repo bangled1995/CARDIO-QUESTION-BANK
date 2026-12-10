@@ -378,9 +378,9 @@ export const CMR_PILOT_QUESTIONS: CmrPilotQuestionRecord[] = [
     cmrDomain: 'imaging_sequence_recognition',
     cmrCurriculumCategory: 'Cardiomyopathies and infiltrative disease',
     category: 'Cardiac MRI',
-    subcategory: 'Amyloidosis LGE Visual Template',
+    subcategory: 'Cardiac amyloidosis LGE',
     difficulty: 'Advanced',
-    questionType: 'Incomplete Visual Template (Pending Specialist Curation)',
+    questionType: 'Imaging Interpretation',
     guidelineFramework: 'International / General',
     estimatedTimeSec: 120,
     mediaBasedQuestion: true,
@@ -389,15 +389,14 @@ export const CMR_PILOT_QUESTIONS: CmrPilotQuestionRecord[] = [
     mediaCalibrationStatus: 'uncalibrated_qualitative_only',
     requiresQuantitativeCalibration: false,
     attributionRevealsDiagnosis: true,
-    examinationSuitability: 'incomplete_template_excluded',
+    examinationSuitability: 'teaching_only_attribution_reveals_diagnosis',
     requiresVisualFrameVerification: true,
     specialistVisualVerified: false,
-    draftCompletenessStatus: 'incomplete_template',
-    scenarioDisclosure:
-      'INCOMPLETE VISUAL QUESTION TEMPLATE — HELD EXCLUDED FROM APPROVAL/PUBLICATION UNTIL CONSULTANT CMR SPECIALIST CONFIRMS LGE IMAGE CROPPING, ANNOTATIONS, AND TI NULLING INTERPRETATION.',
-    diagnosticTitle: '[TEMPLATE] Cardiac Amyloidosis Global LGE Visual Recognition',
+    draftCompletenessStatus: 'complete_draft',
+    scenarioDisclosure: 'Published educational imaging example.',
+    diagnosticTitle: 'Cardiac amyloidosis LGE',
     clinicalVignette:
-      '[TEMPLATE PENDING SPECIALIST VISUAL VERIFICATION] Review the static LGE image in CMR-CASE-011 from a 72-year-old patient with concentric LV thickening and HFpEF. Which LGE pattern and blood-pool behaviour are classically associated with cardiac amyloidosis?',
+      'Review the LGE panel at the upper left. Which combination of enhancement pattern and inversion-time scout findings supports cardiac amyloidosis?',
     options: [
       'Focal transmural RCA-territory scar with bright blood pool and normal myocardial nulling',
       'Global non-coronary subendocardial-to-transmural LGE with dark blood pool and abnormal nulling order (myocardium nulling before blood)',
@@ -416,9 +415,9 @@ export const CMR_PILOT_QUESTIONS: CmrPilotQuestionRecord[] = [
       '4': 'Patchy subepicardial lateral LGE sparing the subendocardium is typical of acute myocarditis.',
     },
     clinicalReasoningPathway:
-      'Template queued for specialist review of CMR-CASE-011 visual quality and legend removal before eligibility.',
+      'The published LGE panel illustrates transmural enhancement. An inversion-time scout is needed to establish myocardial and blood pool nulling order.',
     clinicalPearl:
-      'PSIR-LGE is mandatory in suspected cardiac amyloidosis because magnitude-IR images can invert polarity when abnormal gadolinium kinetics confuse TI selection.',
+      'PSIR reduces dependence on choosing the exact inversion time when gadolinium kinetics are abnormal.',
     examinationTrap:
       'Reporting "normal LGE" on a magnitude-IR image where diffuse global amyloid infiltration was mistakenly nulled as normal myocardium.',
     guidelineReferenceIds: ['asnc-scmr-2019-amyloidosis-imaging', 'scmr-2020-standardized-protocols'],
@@ -437,9 +436,9 @@ export const CMR_PILOT_QUESTIONS: CmrPilotQuestionRecord[] = [
     cmrDomain: 'imaging_sequence_recognition',
     cmrCurriculumCategory: 'Pericardial, congenital and valvular disease',
     category: 'Cardiac MRI',
-    subcategory: 'Pericardial Constriction Visual Template',
+    subcategory: 'CMR in constrictive pericarditis',
     difficulty: 'Specialist / Board Examination',
-    questionType: 'Incomplete Visual Template (Pending Specialist Curation)',
+    questionType: 'Imaging Interpretation',
     guidelineFramework: 'International / General',
     estimatedTimeSec: 120,
     mediaBasedQuestion: true,
@@ -448,15 +447,14 @@ export const CMR_PILOT_QUESTIONS: CmrPilotQuestionRecord[] = [
     mediaCalibrationStatus: 'uncalibrated_qualitative_only',
     requiresQuantitativeCalibration: false,
     attributionRevealsDiagnosis: true,
-    examinationSuitability: 'incomplete_template_excluded',
+    examinationSuitability: 'teaching_only_attribution_reveals_diagnosis',
     requiresVisualFrameVerification: true,
     specialistVisualVerified: false,
-    draftCompletenessStatus: 'incomplete_template',
-    scenarioDisclosure:
-      'INCOMPLETE VISUAL QUESTION TEMPLATE — HELD EXCLUDED FROM APPROVAL/PUBLICATION UNTIL CONSULTANT CMR SPECIALIST VERIFIES RESPIRATORY PHASE AND SEPTAL BOUNCE FRAME MARKERS.',
-    diagnosticTitle: '[TEMPLATE] Constrictive Pericarditis Ventricular Interdependence',
+    draftCompletenessStatus: 'complete_draft',
+    scenarioDisclosure: 'Published educational imaging example.',
+    diagnosticTitle: 'CMR in constrictive pericarditis',
     clinicalVignette:
-      '[TEMPLATE PENDING SPECIALIST VISUAL VERIFICATION] Review the short-axis pericardial cine in CMR-CASE-014. Which targeted CMR sequence directly demonstrates exaggerated inspiratory leftward septal flattening (ventricular interdependence) characteristic of constrictive pericarditis?',
+      'Review the short-axis cine. Which acquisition lets you assess respiratory septal shift as a marker of ventricular interdependence?',
     options: [
       'Breath-held end-expiratory segmented 3D coronary MRA',
       'Multi-echo gradient-echo T2* septal mapping',
@@ -475,12 +473,12 @@ export const CMR_PILOT_QUESTIONS: CmrPilotQuestionRecord[] = [
       '4': 'Black-blood T1 measures pericardial thickness (>4 mm) but cannot demonstrate dynamic constrictive physiology (and up to ~18% of constrictive pericarditis cases have normal pericardial thickness).',
     },
     clinicalReasoningPathway:
-      'Template held pending specialist visual verification of CMR-CASE-014 slice annotation and respiratory phase disclosure.',
+      'Compare early diastolic septal position across respiration on the real-time cine. The original recording documents an inspiratory leftward shift.',
     clinicalPearl:
       'Normal pericardial thickness (<4 mm) does NOT exclude constrictive pericarditis—demonstrating respirophasic ventricular interdependence on real-time free-breathing cine is critical.',
     examinationTrap:
       'Acquiring only breath-held cine loops when evaluating suspected constrictive pericarditis, thereby missing respiratory septal shift.',
-    guidelineReferenceIds: ['scmr-2020-standardized-protocols'],
+    guidelineReferenceIds: ['scmr-2020-standardized-protocols', 'esc-2025-myo-peri'],
     studyReferenceIds: ['study-eurocmr-registry'],
     workflowStatus: 'Draft',
     published: false,

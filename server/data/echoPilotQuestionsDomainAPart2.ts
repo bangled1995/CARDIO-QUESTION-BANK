@@ -378,12 +378,11 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     learnerSafeCode: 'ECHO-Q-027',
     echoDomain: 'authentic_video_interpretation',
     echoCurriculumCategory: 'Valvular heart disease',
-    title: 'PLAX Colour Doppler of an Aortic Bioprosthesis: Acoustic Shadowing and Paravalvular vs Transvalvular Jets',
+    title: "Aortic bioprosthesis and localisation of regurgitation",
     linkedEchoCaseId: 'echo_case_pilot_014',
     requiresVisualFrameVerification: true,
-    visualVerificationNotes:
-      'Specialist must visually verify PLAX Carpentier-Edwards aortic bioprosthesis sewing-ring echo signature, acoustic shadowing cone, and colour flow alignment before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+    visualVerificationNotes: "Minardi et al., supplement 1 shows a normally functioning surgical bioprosthesis in greyscale. Colour imaging is required when investigating leakage.",
+    draftCompletenessStatus: "complete_draft",
     category: 'Valvular heart disease',
     subcategory: 'Aortic bioprosthesis TTE evaluation',
     difficulty: 'Advanced',
@@ -394,14 +393,13 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     medicalHistory: 'Stented pericardial aortic bioprosthesis implanted 3 years ago; routine surveillance echocardiography.',
     clinicalExamination: 'BP 126/74 mmHg, HR 68 bpm, soft grade 2/6 systolic flow murmur, no diastolic murmur.',
     investigations: [
-      { parameter: 'View / Modality', siValue: 'Parasternal Long-Axis (PLAX) Colour Doppler cine loop' },
+      { parameter: 'View / Modality', siValue: 'Parasternal long-axis greyscale cine' },
       { parameter: 'Calibration Status', siValue: 'Uncalibrated qualitative cine loop' },
     ],
-    clinicalVignette:
-      'Review this parasternal long-axis (PLAX) Colour Doppler cine loop of a stented aortic bioprosthesis. According to the 2024 ASE Prosthetic Valve Imaging Guidelines, which anatomic feature distinguishes a **paravalvular** aortic regurgitant leak from a **transvalvular** (intraprosthetic) regurgitant jet, and which complementary TTE plane is mandatory to map its circumferential extent?',
+    clinicalVignette: "Review the greyscale long-axis cine of the surgical aortic bioprosthesis. If regurgitation is suspected, where does a paravalvular jet originate and which colour Doppler view helps map its circumferential extent?",
     options: [
       'Paravalvular leaks arise strictly at the central cusp coaptation point; subcostal IVC view maps circumferential extent',
-      'Paravalvular leaks originate *outside* the prosthetic sewing ring (between the ring and native aortic annulus); parasternal short-axis (PSAX) aortic-level colour Doppler (plus TOE/3D when shadowed) is mandatory to define circumferential percentage (<10% mild, ≥30% severe)',
+      'Paravalvular leaks originate *outside* the prosthetic sewing ring (between the ring and native aortic annulus); parasternal short-axis (PSAX) aortic-level colour Doppler (plus TOE/3D when shadowed) helps map the circumferential extent',
       'Bioprosthetic valves routinely exhibit large eccentric paravalvular washing jets as a normal design feature',
       'PLAX colour Doppler alone completely excludes posterior paravalvular regurgitation because acoustic shadowing never affects bioprostheses',
       'Paravalvular regurgitation is graded solely by measuring left ventricular wall thickness',
@@ -409,21 +407,20 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     correctIndex: 1,
     optionExplanations: [
       'Incorrect: Central cusp coaptation jets are *transvalvular* (intraprosthetic), not paravalvular.',
-      'Correct: Per ASE 2024 Prosthetic Valve Guidelines, paravalvular leaks arise outside the sewing ring along the native annular interface; PSAX at the aortic valve level maps the jet’s clock-face location and circumferential extent (<10% mild, 10–29% moderate, ≥30% severe), supplemented by TOE/3D or CMR whenever acoustic shadowing obscures the posterior ring.',
+      'Correct: Per ASE 2024 Prosthetic Valve Guidelines, paravalvular leaks arise outside the sewing ring along the native annular interface; PSAX at the aortic valve level maps the jet’s clock-face location and circumferential extent, supplemented by TOE/3D or CMR whenever acoustic shadowing obscures the posterior ring.',
       'Incorrect: Physiologic trivial closing/washing jets are small, central, low-momentum *transvalvular* jets—never large paravalvular jets (which are always pathologic).',
       'Incorrect: Stented bioprosthetic sewing rings and struts cast posterior acoustic shadows that frequently mask posterior paravalvular leaks on PLAX TTE.',
       'Incorrect: LV wall thickness does not grade prosthetic regurgitation.',
     ],
     correctAnswerExplanation:
-      'Differentiating transvalvular regurgitation (structural cusp tear, degeneration, prolapse) from paravalvular leak (dehiscence, suture-line gap, annular calcification, endocarditis) fundamentally changes therapy (valve-in-valve/redo replacement vs paravalvular plug closure or endocarditis surgery). Under ASE 2024 Prosthetic Valve Guidelines, colour Doppler across PLAX, PSAX (mapping circumferential extent: <10% mild, ≥30% severe), and apical views is essential, with low threshold for TOE or CMR phase-contrast imaging when prosthetic shadowing obscures jets.',
+      'Differentiating transvalvular regurgitation (structural cusp tear, degeneration, prolapse) from paravalvular leak (dehiscence, suture-line gap, annular calcification, endocarditis) fundamentally changes therapy (valve-in-valve/redo replacement vs paravalvular plug closure or endocarditis surgery). Under ASE 2024 Prosthetic Valve Guidelines, colour Doppler across PLAX, PSAX to map circumferential extent, and apical views is essential, with low threshold for TOE or CMR phase-contrast imaging when prosthetic shadowing obscures jets.',
     pathophysiology:
       'Bioprosthetic stents and sewing rings strongly reflect ultrasound, casting distal acoustic shadows that hide posterior jets on TTE (whereas TOE interrogates from the posterior oesophagus, unmasking posterior prosthetic pathology).',
     diagnosticReasoningPathway:
       'Step 1: Identify stented aortic bioprosthesis in PLAX and recognise posterior shadowing zone. Step 2: Distinguish origin inside (transvalvular) vs outside (paravalvular) sewing ring. Step 3: Add PSAX circumferential mapping + holodiastolic descending aortic flow reversal + TOE/CMR if shadowed.',
     clinicalManagementImplications:
       'Moderate-to-severe paravalvular regurgitation carries high risk of heart failure and mechanical haemolytic anaemia and requires Heart Team assessment for percutaneous closure or surgical revision (after excluding infective endocarditis).',
-    examinationPearl:
-      'Prosthetic AR circumferential extent on PSAX (ASE 2024): <10% mild, 10–29% moderate, ≥30% severe; ALWAYS check descending thoracic aortic holodiastolic flow reversal as an unshadowed haemodynamic anchor!',
+    examinationPearl: "Use prosthetic short-axis colour Doppler to map jet origin and extent. Grade regurgitation using multiple Doppler and structural findings.",
     commonExaminationTrap:
       'Missing a severe posterior paravalvular aortic leak on TTE due to sewing-ring acoustic shadowing because suprasternal descending aortic Doppler and TOE were omitted.',
     guidelineComparisonNotes:
@@ -982,31 +979,29 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     learnerSafeCode: 'ECHO-Q-037',
     echoDomain: 'authentic_video_interpretation',
     echoCurriculumCategory: 'Endocarditis and cardiac masses',
-    title: 'Multi-View PLAX & A4C Posterior Left Atrial Extracardiac Mass: Hiatal Hernia Mimic & Carbonated Beverage Test',
+    title: "Hiatal hernia mimicking a left atrial mass",
     linkedEchoCaseId: 'echo_case_pilot_019',
     requiresVisualFrameVerification: true,
-    visualVerificationNotes:
-      'Specialist must visually verify paired PLAX and A4C views showing an echogenic mass compressing the posterior left atrial wall (extracardiac hiatal hernia) before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+    visualVerificationNotes: "Dencker and Missios, supplements 1 and 2 are the parasternal long-axis and apical four-chamber recordings from one case.",
+    draftCompletenessStatus: "complete_draft",
     category: 'Echocardiography principles',
     subcategory: 'Extracardiac left atrial mass mimics (multi-view)',
     difficulty: 'Foundation',
     questionType: 'Echocardiography interpretation',
     guidelineFramework: 'International / General',
     estimatedTimeSec: 95,
-    patientDemographics: '74-year-old female with gastro-oesophageal reflux and post-prandial dyspnoea',
+    patientDemographics: '80-year-old woman with worsening dyspnoea',
     medicalHistory: 'Incidental echogenic mass indenting the posterior left atrium seen across both PLAX and A4C views.',
     clinicalExamination: 'BP 132/78 mmHg, HR 72 bpm, normal heart sounds, afebrile.',
     investigations: [
       { parameter: 'Views / Modality', siValue: 'Multi-View PLAX + A4C 2D TTE cine loops (confirmed same-patient pair)' },
       { parameter: 'Calibration Status', siValue: 'Uncalibrated qualitative cine loops' },
     ],
-    clinicalVignette:
-      'Inspect this matched multi-view (PLAX and A4C) echocardiographic study from a 74-year-old woman showing a large amorphous echogenic mass located immediately posterior to and indenting the left atrium. Which simple, non-invasive bedside echocardiography manoeuvre immediately confirms a **hiatal hernia** as the extracardiac mimic rather than an intracardiac LA myxoma or thrombus?',
+    clinicalVignette: "Review the two transthoracic views of an apparent left atrial mass. In the source case, which investigations clarified that the left atrium was normal and identified a hiatal hernia?",
     options: [
       'Administering intravenous adenosine to transiently arrest the left atrium',
       'Performing high-dose dobutamine infusion to test mass contractility',
-      'Having the patient swallow a carbonated beverage (or agitated oral contrast/water) during live TTE imaging, demonstrating immediate swirling echogenic microbubbles inside the posterior mass outside the LA cavity',
+      'Transoesophageal echocardiography with an adequate transgastric view, followed by gastroscopy',
       'Initiating empiric intravenous heparin and repeating TTE in 6 months',
       'Measuring the descending thoracic aorta pulse-wave velocity alone',
     ],
@@ -1014,20 +1009,16 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     optionExplanations: [
       'Incorrect: Adenosine does not distinguish an extracardiac gastrointestinal structure from an intracardiac tumour.',
       'Incorrect: Dobutamine plays no role in cardiac mass differentiation.',
-      'Correct: A large hiatal hernia sits immediately posterior to the left atrium and frequently mimics an LA myxoma, thrombus, or posterior pericardial mass on TTE. Swallowing a carbonated beverage (or oral echo contrast) fills the herniated gastric fundus with swirling echogenic microbubbles in real time, immediately confirming its extracardiac gastrointestinal origin without radiation or invasive testing (corroborated by CT if needed).',
+      'Correct: The transgastric view showed a normal left atrium. Gastroscopy demonstrated a 5 cm hiatal hernia.',
       'Incorrect: Empiric anticoagulation is inappropriate for an uncharacterised posterior extracardiac mass.',
       'Incorrect: Descending aortic velocity does not characterise a posterior retrocardiac mass.',
     ],
-    correctAnswerExplanation:
-      'Because the oesophagus and diaphragmatic hiatus lie directly posterior to the left atrium, a sliding or paraoesophageal hiatal hernia frequently appears on PLAX and A4C views as a large, heterogeneous, occasionally swirling mass indenting the posterior LA wall—mimicking LA myxoma, thrombus, abscess, or loculated pericardial effusion. Demonstrating respiratory/peristaltic motion, tracking continuity across the diaphragm, and observing immediate intraluminal swirling echogenicity after swallowing a carbonated beverage (followed by CT/CMR if equivocal) definitively identifies a hiatal hernia.',
+    correctAnswerExplanation: "The mass appeared to arise in or compress the left atrium on TTE. A transgastric TOE view showed a normal left atrium, and gastroscopy identified the hiatal hernia. Intravenous contrast on TTE had initially made the finding look more like a tumour.",
     pathophysiology:
       'Gastric fundus herniation into the posterior mediastinum externally compresses the thin-walled left atrium, occasionally causing post-prandial dyspnoea or transient inflow obstruction.',
-    diagnosticReasoningPathway:
-      'Step 1: Correlate mass position across BOTH orthogonal views (PLAX + A4C) → posterior to LA wall. Step 2: Consider hiatal hernia mimic alongside LA tumour/thrombus/descending aortic aneurysm. Step 3: Confirm bedside with carbonated beverage swallow (or chest CT).',
-    clinicalManagementImplications:
-      'Recognising a hiatal hernia avoids unnecessary anticoagulation, invasive TOE (which carries elevated perforation/discomfort risk in large paraoesophageal hernias!), or inappropriate cardiac surgery.',
-    examinationPearl:
-      'Retrocardiac mass posterior to the LA on PLAX + A4C? Always think of Hiatal Hernia and confirm with the carbonated drink ("cola/soda") swallow test—before jumping to TOE or anticoagulation!',
+    diagnosticReasoningPathway: "Use orthogonal views to determine the relationship to the left atrium. If the origin remains uncertain, obtain additional imaging to distinguish an extracardiac mimic from a true intracardiac mass.",
+    clinicalManagementImplications: "Establish the anatomical origin before choosing treatment. Additional imaging depends on the suspected diagnosis and the quality of the available images.",
+    examinationPearl: "An apparent left atrial mass seen in two views can still be extracardiac.",
     commonExaminationTrap:
       'Mistaking a hiatal hernia for a left atrial myxoma or thrombus and proceeding straight to anticoagulation or unnecessary invasive TOE.',
     guidelineComparisonNotes:

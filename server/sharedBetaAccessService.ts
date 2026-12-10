@@ -2152,6 +2152,30 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
 }
 
 const QUESTION_CLINICAL_MEDIA: Record<string, NonNullable<UnifiedSanitizedQuestion['clinicalMedia']>> = {
+  cardio_echo_q_003: [
+    { kind: 'video', src: '/clinical-examples/echo-a4c-3d.mp4', label: 'Resting apical plane · Pratali et al. · CC BY 2.0' },
+  ],
+  cardio_echo_q_013: [
+    { kind: 'video', src: '/clinical-examples/echo-septal-hypertrophy.mp4', label: 'Parasternal long axis · Hanneman et al. · CC BY 3.0' },
+  ],
+  cardio_echo_q_017: [
+    { kind: 'video', src: '/clinical-examples/echo-sam.mp4', label: 'Parasternal long axis · Ksheka · CC BY-SA 3.0' },
+  ],
+  cardio_echo_q_019: [
+    { kind: 'video', src: '/clinical-examples/echo-stress-apical.mp4', label: 'Exercise apical Doppler recording · Cotrim et al. · CC BY 2.0' },
+    { kind: 'image', src: '/clinical-examples/echo-stress-cw.png', label: 'Companion CW tracing, Figure 3 · Cotrim et al. · CC BY 2.0' },
+  ],
+  cardio_echo_q_027: [
+    { kind: 'video', src: '/clinical-examples/echo-aortic-bioprosthesis.mp4', label: 'Parasternal long axis · Minardi et al. · CC BY 2.0' },
+  ],
+  cardio_echo_q_037: [
+    { kind: 'video', src: '/clinical-examples/echo-hernia-plax.mp4', label: 'Parasternal long axis · Dencker and Missios · CC BY 2.0' },
+    { kind: 'video', src: '/clinical-examples/echo-hernia-a4c.mp4', label: 'Apical four chamber · Dencker and Missios · CC BY 2.0' },
+  ],
+  cardio_cmr_q_007: [{ kind: 'image', src: '/clinical-examples/cmr-amyloid-lge.png', label: 'LGE at upper left · Treibel et al. · CC BY 4.0' }],
+  cardio_cmr_q_008: [{ kind: 'video', src: '/clinical-examples/cmr-pericardial-cine.mp4', label: 'Free-breathing short-axis cine · Bogaert and Francone · CC BY 2.0' }],
+  ct_pilot_q_009: [{ kind: 'image', src: '/clinical-examples/ct-pericardial-calcification.png', label: 'Preoperative axial CT at left · Ünal et al., Figure 11 · CC BY 4.0' }],
+  ct_pilot_q_010: [{ kind: 'image', src: '/clinical-examples/ct-laa-occluder.jpg', label: 'Axial and coronal CT · Hellerhoff · CC BY-SA 4.0' }],
   cardio_echo_q_029: [
     { kind: 'video', src: '/clinical-examples/echo-15.mp4', label: 'Parasternal long-axis cine · Nikolic et al.' },
   ],
