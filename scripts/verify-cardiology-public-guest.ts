@@ -2,7 +2,7 @@
  * Cardiology Masterclass — Public Guest Access Verification Suite
  *
  * Verifies unauthenticated guest learning mode, 9-bank eligibility counts
- * (3,050 authored / 3,006 eligible / 44 incomplete excluded / 0 published),
+ * (3,050 authored / 3,008 eligible / 42 incomplete excluded / 0 published),
  * cryptographic in-memory guest tokens, answer-free pre-submission payloads,
  * post-submission explanation delivery, cross-guest session isolation,
  * bulk extraction rate protection, Primary Admin guest pause/resume controls,
@@ -102,8 +102,8 @@ try {
       status.betaNotice === expectedDisclaimer &&
       EDUCATIONAL_BETA_NOTICE === expectedDisclaimer &&
       status.catalogOverview.totalAuthoredQuestions === 3050 &&
-      status.catalogOverview.totalBetaEligibleDrafts === 3006 &&
-      status.catalogOverview.totalIncompleteExcluded === 44 &&
+      status.catalogOverview.totalBetaEligibleDrafts === 3008 &&
+      status.catalogOverview.totalIncompleteExcluded === 42 &&
       status.catalogOverview.totalHeldForSpecialistReview === 0 &&
       status.catalogOverview.totalPublished === 0 &&
       allBanksMatch &&
@@ -154,7 +154,7 @@ try {
     'Bounded Pagination & Answer-Free Browse Payload',
     browsePage.limit === 20 &&
       browsePage.items.length === 20 &&
-      browsePage.total === 3006 &&
+      browsePage.total === 3008 &&
       !hasAnswerLeak &&
       !hasIncompleteTemplate,
     `cappedLimit=${browsePage.limit}, returned=${browsePage.items.length}, total=${browsePage.total}, answerLeak=${hasAnswerLeak}`
@@ -398,10 +398,10 @@ try {
     auditExport.readOnly === true &&
       auditExport.manifest.totalBanks === 9 &&
       auditExport.manifest.totalAuthored === 3050 &&
-      auditExport.manifest.totalCompleteDrafts === 3006 &&
-      auditExport.manifest.totalIncompleteTemplates === 44 &&
+      auditExport.manifest.totalCompleteDrafts === 3008 &&
+      auditExport.manifest.totalIncompleteTemplates === 42 &&
       auditExport.manifest.totalHeldForSpecialistReview === 0 &&
-      auditExport.manifest.totalGuestEligible === 3006 &&
+      auditExport.manifest.totalGuestEligible === 3008 &&
       auditExport.manifest.totalPublished === 0 &&
       auditExport.questions.length === 3050 &&
       auditExport.questionsSha256 === recomputedQuestionsSha &&

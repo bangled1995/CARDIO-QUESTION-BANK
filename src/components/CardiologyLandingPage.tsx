@@ -225,7 +225,7 @@ export const CardiologyLandingPage: React.FC = () => {
               <div className="rounded-lg bg-slate-50 dark:bg-[#091426] p-3.5 border border-slate-200/80 dark:border-slate-800">
                 <dt className="text-xs text-slate-500 dark:text-slate-400">Beta-Eligible Drafts</dt>
                 <dd className="text-2xl font-bold font-display tabular-nums text-[#0B1F3A] dark:text-white mt-1">
-                  {(overview?.totalBetaEligibleDrafts ?? 3006).toLocaleString()}
+                  {(overview?.totalBetaEligibleDrafts ?? 3008).toLocaleString()}
                 </dd>
               </div>
               <div className="rounded-lg bg-slate-50 dark:bg-[#091426] p-3.5 border border-slate-200/80 dark:border-slate-800">

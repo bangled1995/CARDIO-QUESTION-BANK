@@ -401,7 +401,7 @@ export const BetaAccessAdminConsole: React.FC = () => {
               }`}
             >
               {settings?.publicGuestAccessEnabled
-                ? `OPEN (${(eligibility?.totalBetaAccessEligible ?? 3006).toLocaleString()} Qs)`
+                ? `OPEN (${(eligibility?.totalBetaAccessEligible ?? 3008).toLocaleString()} Qs)`
                 : 'PAUSED'}
             </div>
           </div>
@@ -734,7 +734,7 @@ export const BetaAccessAdminConsole: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Allows visitors with the shared application link to study eligible educational drafts ({eligibility?.totalBetaAccessEligible.toLocaleString() ?? '3,006'} eligible drafts across 9 banks; excludes {eligibility?.totalIncompleteTemplates ?? 44} incomplete templates) without mandatory registration. Progress is stored locally in the visitor&apos;s browser. Never publishes questions (0 published) and keeps scored production examinations disabled.
+                  Allows visitors with the shared application link to study eligible educational drafts ({eligibility?.totalBetaAccessEligible.toLocaleString() ?? '3,008'} eligible drafts across 9 banks; excludes {eligibility?.totalIncompleteTemplates ?? 42} incomplete templates) without mandatory registration. Progress is stored locally in the visitor&apos;s browser. Never publishes questions (0 published) and keeps scored production examinations disabled.
                 </p>
                 {settings?.publicGuestDraftAccessActivatedAtIso && (
                   <p className="text-[11px] text-slate-500 tabular-nums">

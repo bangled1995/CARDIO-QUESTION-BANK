@@ -2,7 +2,7 @@
  * Cardiology Masterclass — Phase 7H Verification Suite
  *
  * Automated verification of Shared Learning Beta RBAC, cryptographic invitations,
- * 3,050-question eligibility filtering (3,006 complete / 44 incomplete excluded),
+ * 3,050-question eligibility filtering (3,008 complete / 42 incomplete excluded),
  * cross-user session isolation, community question reporting, aggregate analytics
  * safeguards, QR generator, deterministic study planner, Firestore rules integrity,
  * and preservation of all 39 cardio_* collections & 61 cm_* storage keys.
@@ -96,16 +96,16 @@ try {
     `collections=${collectionCount}, storageKeys=${storageKeyCount}`
   );
 
-  // 2. 3,050-question Beta Content Eligibility Audit (3,006 complete / 44 incomplete / 0 held in Specialist Review / 3,006 eligible / 0 published)
+  // 2. 3,050-question Beta Content Eligibility Audit (3,008 complete / 42 incomplete / 0 held in Specialist Review / 3,008 eligible / 0 published)
   const audit = getBetaInventoryEligibilityAudit();
   record(
     '7H-02',
     'Beta eligibility audit counts across all 9 banks',
     audit.totalAuthored === 3050 &&
-      audit.totalCompleteDrafts === 3006 &&
-      audit.totalIncompleteTemplates === 44 &&
+      audit.totalCompleteDrafts === 3008 &&
+      audit.totalIncompleteTemplates === 42 &&
       audit.totalHeldForSpecialistReview === 0 &&
-      audit.totalBetaAccessEligible === 3006 &&
+      audit.totalBetaAccessEligible === 3008 &&
       audit.totalPublished === 0 &&
       audit.totalExaminationEligible === 0 &&
       audit.scoredLearnerExamsEnabled === false &&
@@ -313,7 +313,7 @@ try {
   record(
     '7H-12',
     'Clinical safety flag dynamically excludes flagged question from betaAccessEligible',
-    auditAfterFlag.totalBetaAccessEligible === 3005 &&
+    auditAfterFlag.totalBetaAccessEligible === 3007 &&
       auditAfterFlag.exclusionTotals.clinical_safety_concern === 1,
     `eligibleWhileFlagged=${auditAfterFlag.totalBetaAccessEligible}, safetyExclusions=${auditAfterFlag.exclusionTotals.clinical_safety_concern}`
   );
@@ -452,7 +452,7 @@ try {
       questionsPerDay: 25,
     },
     attempts: {},
-    totalEligibleQuestions: 3006,
+    totalEligibleQuestions: 3008,
     weakestTopics: [],
     dueRevisionCount: 8,
   });
