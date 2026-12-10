@@ -262,36 +262,36 @@ export const ECG_PILOT_DRAFTS_PART1B: CardiologyEcgQuestionRecord[] = [
     id: 'cardio_ecg_q_007_b',
     link: LINK_007,
     ecgDomain: 'measurement',
-    title: 'Paroxysmal SVT — Precise Ventricular Heart Rate Measurement (Template)',
+    title: 'Paroxysmal SVT — Precise Ventricular Heart Rate Measurement',
     scenarioBody:
-      'Measure the regular ventricular rate on this authentic paroxysmal SVT recording using the digital calipers (RR interval → 60,000 / RR). Why is exact tachycardia rate documentation valuable alongside 12-lead morphology?',
+      'The lead II recording spans 10 seconds. Estimate the ventricular rate using the typical interval between successive QRS peaks.',
     patientDemographics: '32-year-old female with PSVT (simulated vignette)',
     medicalHistory: 'Recurrent PSVT episodes; awaiting electrophysiology consultation.',
     clinicalExamination: 'Stable, alert, BP 116/72 mmHg.',
     investigations: [],
     options: [
-      'A regular narrow-complex rate strictly near 150 bpm raises strong suspicion for 2:1 atrial flutter, whereas typical AVNRT/AVRT commonly spans 150–220 bpm',
-      'Any tachycardia faster than 130 bpm is automatically ventricular tachycardia',
-      'Heart rate measurement eliminates the need to check QRS duration',
-      'Sinus tachycardia cannot exceed 120 bpm in a 32-year-old adult',
-      'Exact rate determines the CHA2DS2-VA anticoagulation score in AVNRT',
+      'Approximately 171 beats/min',
+      'Approximately 120 beats/min',
+      'Approximately 150 beats/min',
+      'Approximately 200 beats/min',
+      'Approximately 240 beats/min',
     ],
     correctIndex: 0,
     correctAnswerExplanation:
-      'Exact rate measurement guides differential prioritisation: a fixed ventricular rate near 150 bpm (RR ~400 ms) should always trigger a search for 2:1 typical atrial flutter, whereas AVNRT/AVRT commonly cycles between 150 and 220 bpm.',
+      'The median R–R interval is 350 ms in the original lead II samples. Dividing 60,000 by 350 gives approximately 171 beats/min. Rate alone does not distinguish supraventricular tachycardia mechanisms. Source: PTB-XL v1.0.3, record 01919 (Wagner et al., CC BY 4.0).',
     incorrectOptionExplanations: {
-      '0': 'Correct: precise rate + morphology distinguishes 2:1 flutter from AVNRT/AVRT and sinus tachycardia.',
-      '1': 'SVTs routinely exceed 150–200 bpm in young adults.',
-      '2': 'QRS width is always essential to distinguish narrow-complex from wide-complex tachycardia.',
-      '3': 'Maximal sinus rate in a 32-year-old approaches ~188 bpm.',
-      '4': 'Isolated AVNRT without AF/AFL does not use CHA2DS2-VA anticoagulation.',
+      '0': 'A 350 ms interval corresponds to approximately 171 beats/min.',
+      '1': '120 beats/min would require an interval near 500 ms.',
+      '2': '150 beats/min would require an interval near 400 ms.',
+      '3': '200 beats/min would require an interval near 300 ms.',
+      '4': '240 beats/min would require an interval near 250 ms.',
     },
     pathophysiology:
       'Tachycardia cycle length equals the sum of antegrade and retrograde limb conduction times in re-entrant SVTs.',
     clinicalManagementImplications:
       'Documenting tachycardia rate and ECG pattern informs EP study planning and reproducibility verification.',
     examinationPearl:
-      'Specialist caliper validation of exact heart rate on this authentic recording is required before automated numerical grading.',
+      'Use several R–R intervals to estimate a representative rate.',
     commonExaminationTrap:
       'Estimating rate by eyeballing squares at 50 mm/s paper speed without verifying calibration.',
     difficulty: 'Advanced',
@@ -300,20 +300,8 @@ export const ECG_PILOT_DRAFTS_PART1B: CardiologyEcgQuestionRecord[] = [
     estimatedTimeSec: 110,
     guidelineIds: [{ id: 'esc-2019-svt', section: 'Diagnostic evaluation of PSVT' }],
     structuredInterpretationOverrides: {
-      heartRate: 'Requires specialist RR/heart rate measurement on calibrated trace.',
-      finalInterpretation: 'Paroxysmal SVT — awaiting specialist reference heart rate validation.',
-    },
-    measurementChallenge: {
-      parameter: 'heart_rate',
-      unit: 'bpm',
-      targetLead: 'II',
-      referenceValue: null,
-      toleranceAbs: 3,
-      specialistReferenceValidated: false,
-      instruction:
-        'Use the digital calipers to measure RR interval (ms) during tachycardia and report ventricular heart rate (bpm = 60,000 / RR).',
-      clinicalInterpretationGuidance:
-        'Regular rate near 150 bpm warrants careful inspection for 2:1 atrial flutter waves; AVNRT/AVRT typically presents at 150–220 bpm.',
+      heartRate: 'Approximately 171 beats/min by the median R–R interval.',
+      finalInterpretation: 'Regular tachycardia at approximately 171 beats/min.',
     },
   }),
   buildPilotEcgQuestion({

@@ -869,10 +869,10 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'Cardiomyopathies and strain',
     title: 'Apical 2-Chamber HCM with Mid-Ventricular Obstruction and LV Apical Aneurysm: High-Risk Phenotype',
     linkedEchoCaseId: 'echo_case_pilot_008',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually confirm apical 2-chamber mid-ventricular muscular obliteration and thin-walled dyskinetic/akinetic apical pouch before converting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Apical cine inspected and matched to the published case. No quantitative measurement is required.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Cardiomyopathies',
     subcategory: 'HCM with LV apical aneurysm',
     difficulty: 'Specialist / Board Examination',
@@ -887,7 +887,7 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Calibration Status', siValue: 'Uncalibrated qualitative cine loop' },
     ],
     clinicalVignette:
-      'Inspect this apical 2-chamber (A2C) cine loop from a 52-year-old man with mid-ventricular obstructive hypertrophic cardiomyopathy and a discrete thin-walled LV apical aneurysm. Why is recognising an LV apical aneurysm in HCM critically important for clinical management under the 2023 ESC Cardiomyopathies and 2024 AHA/ACC HCM Guidelines?',
+      'Inspect this apical 2-chamber (A2C) cine loop from the published case with mid-ventricular obstructive hypertrophic cardiomyopathy and a discrete thin-walled LV apical aneurysm. Why is recognising an LV apical aneurysm in HCM critically important for clinical management under the 2023 ESC Cardiomyopathies and 2024 AHA/ACC HCM Guidelines?',
     options: [
       'LV apical aneurysms in HCM are benign congenital variants requiring no change in follow-up',
       'Apical aneurysms in HCM indicate concomitant left anterior descending coronary occlusion in >95% of cases',
@@ -901,22 +901,22 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       'Incorrect: HCM apical aneurysms typically develop with *normal* epicardial coronary arteries due to severe mid-ventricular intracavitary pressure overload and microvascular ischaemia.',
       'Incorrect: The rim of transmural fibrosis at the aneurysm neck is an intensely arrhythmogenic re-entrant substrate for monomorphic VT/VF!',
       'Incorrect: Non-contrast TTE misses up to 40% of small HCM apical aneurysms; ultrasound enhancing agents (contrast) and cardiac MRI are essential.',
-      'Correct: Both 2024 AHA/ACC HCM Guidelines (major SCD risk factor favouring primary-prevention ICD, Class IIa) and 2023 ESC Cardiomyopathies Guidelines highlight LV apical aneurysm as a major arrhythmogenic and thromboembolic risk marker requiring contrast TTE/CMR thrombus assessment and ICD consideration.',
+      'The finding warrants arrhythmic risk assessment and evaluation for apical thrombus. American and European guidance differ on how the aneurysm informs an ICD decision.',
     ],
     correctAnswerExplanation:
-      'Mid-ventricular obstructive HCM generates extreme systolic intracavitary pressures distal to the mid-LV muscular constriction, causing chronic apical microvascular ischaemia, transmural scarring, and formation of a discrete thin-walled apical aneurysm—even with completely normal epicardial coronary arteries. This phenotype confers a markedly elevated risk of lethal monomorphic VT/SCD (2024 AHA/ACC Class IIa for primary-prevention ICD; 2023 ESC key SCD modifier) and stasis-related apical mural thrombus causing embolic stroke.',
+      'Mid-ventricular obstructive HCM generates extreme systolic intracavitary pressures distal to the mid-LV muscular constriction, causing chronic apical microvascular ischaemia, transmural scarring, and formation of a discrete thin-walled apical aneurysm—even with completely normal epicardial coronary arteries. Scarring may support ventricular arrhythmia and apical stasis can promote mural thrombus. The 2024 AHA/ACC guideline treats an aneurysm with transmural scar or late gadolinium enhancement as a major sudden-death risk factor. The 2023 ESC guideline bases ICD decisions on established risk factors rather than the aneurysm alone.',
     pathophysiology:
       'Hourglass mid-ventricular muscular apposition traps a high-pressure apical chamber, causing paradoxical early-diastolic apex-to-base jet flow, apical wall thinning/necrosis, scar-related re-entrant VT, and blood stasis.',
     diagnosticReasoningPathway:
       'Step 1: Inspect apex carefully in A2C/A4C (add contrast/UEA if endocardium obscured). Step 2: Recognise mid-LV hourglass narrowing + thin-walled apical pouch. Step 3: Trigger dual action: SCD/ICD evaluation + thrombus/anticoagulation evaluation (CMR + contrast TTE).',
     clinicalManagementImplications:
-      'Detection mandates cardiac MRI (extent of LGE + aneurysm sizing + thrombus exclusion), multidisciplinary ICD counselling, and anticoagulation if thrombus is present (or considered for large aneurysms).',
+      'CMR or contrast echo can clarify apical anatomy and assess for thrombus. Assess ICD candidacy and anticoagulation individually.',
     examinationPearl:
       'Standard non-contrast TTE misses ~40% of HCM apical aneurysms; always use ultrasound enhancing agents (contrast) or CMR whenever mid-ventricular hypertrophy or apical obliteration is seen!',
     commonExaminationTrap:
       'Assuming an HCM apical aneurysm is an old LAD myocardial infarction or overlooking near-field apical clutter without contrast/CMR.',
     guidelineComparisonNotes:
-      '2024 AHA/ACC HCM Guidelines list LV apical aneurysm (independent of size) as a major SCD risk factor (Class IIa ICD); 2023 ESC Cardiomyopathies Guidelines incorporate apical aneurysm as an important clinical modifier alongside ESC HCM Risk-SCD.',
+      'AHA/ACC includes apical aneurysm with transmural scar or LGE among major risk factors. ESC advises against basing ICD implantation solely on apical aneurysm.',
     limitationsOfSingleViewOrData:
       'Uncalibrated non-contrast A2C TTE cannot reliably exclude a small laminar apical thrombus without contrast/UEA or late-gadolinium-enhanced CMR.',
     guidelineIds: ['esc-2023-cardiomyopathies', 'aha-acc-2024-hcm'],

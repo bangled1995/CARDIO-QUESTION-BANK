@@ -2152,6 +2152,12 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
 }
 
 const QUESTION_CLINICAL_MEDIA: Record<string, NonNullable<UnifiedSanitizedQuestion['clinicalMedia']>> = {
+  cardio_ecg_q_007_b: [
+    { kind: 'image', src: '/clinical-examples/ptbxl-01919-lead-ii.png', label: 'Lead II, 10 seconds · PTB-XL 01919, Wagner et al. · CC BY 4.0' },
+  ],
+  cardio_echo_q_015: [
+    { kind: 'video', src: '/clinical-examples/echo-08.mp4', label: 'Apical echocardiography cine · Efthimiadis et al.' },
+  ],
   cardio_ecg_q_003_b: [
     { kind: 'image', src: '/clinical-examples/ptbxl-04117-lead-ii.png', label: 'Lead II, 10 seconds · PTB-XL 04117, Wagner et al. · CC BY 4.0' },
   ],
