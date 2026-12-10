@@ -862,10 +862,10 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'RV function and pulmonary hypertension',
     title: 'Subclinical RV Free-Wall Strain Impairment in Systemic Sclerosis Despite Normal Resting PASP',
     linkedEchoCaseId: 'echo_case_pilot_018',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually confirm A4C RV 2D speckle-tracking strain colour/tracking display in systemic sclerosis before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original control and systemic sclerosis cine pairs inspected. Compare the reported deformation without recalculating strain from compressed frames.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Pulmonary hypertension',
     subcategory: 'Systemic sclerosis early RV deformation screening',
     difficulty: 'Advanced',
@@ -880,10 +880,10 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: 'Resting TAPSE / TRV', siValue: '20 mm (normal) / 2.5 m/s (low resting PH probability)' },
     ],
     clinicalVignette:
-      'Review this apical 4-chamber 2D speckle-tracking RV strain cine loop from a 51-year-old woman with systemic sclerosis whose conventional resting TAPSE (20 mm) and TR velocity (2.5 m/s) remain within normal limits. What clinical insight does impaired RV free-wall longitudinal strain (e.g. less negative than −20%) provide in systemic sclerosis?',
+      'Compare the published control and systemic sclerosis strain displays. What can reduced right ventricular longitudinal deformation add to a systemic sclerosis assessment when conventional parameters are preserved?',
     options: [
       'It is a technical artefact whenever TAPSE is ≥17 mm and should be ignored',
-      'It detects early subclinical primary myocardial/RV microvascular fibrosis or incipient pulmonary vascular stiffening before global RV failure or resting PH becomes manifest, warranting structured annual PAH screening (DETECT algorithm, DLCO, NT-proBNP, serial TTE)',
+      'It can show changes in RV systolic deformation despite preserved conventional indices. Continue structured PAH risk assessment and use DETECT when the eligibility criteria are met.',
       'It immediately establishes Group 1 PAH without need for right heart catheterisation',
       'It indicates acute left anterior descending coronary artery occlusion',
       'It proves normal RV contractile reserve and allows stopping annual PAH surveillance permanently',
@@ -891,13 +891,13 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     correctIndex: 1,
     optionExplanations: [
       'Incorrect: RV free-wall longitudinal strain is more sensitive than basal-only TAPSE and legitimately detects early subclinical myocardial/vascular disease while TAPSE is still preserved.',
-      'Correct: In systemic sclerosis (lifetime PAH prevalence ~8–12%), impaired RV free-wall strain reflects early subclinical RV myocardial fibrosis or incipient elevated pulmonary vascular load prior to resting PH—reinforcing annual structured PAH screening (2022 ESC/ERS PH Guidelines: DETECT algorithm, PFTs/FVC:DLCO ratio, NT-proBNP, and annual TTE).',
+      'Reduced strain is a finding of altered deformation. It cannot distinguish primary myocardial involvement from increased RV loading by itself.',
       'Incorrect: PAH diagnosis always requires invasive right heart catheterisation (mPAP >20 mmHg, PAWP ≤15 mmHg, PVR >2 WU).',
       'Incorrect: Isolated subclinical RV free-wall strain decline in systemic sclerosis does not signify acute LAD occlusion.',
       'Incorrect: Systemic sclerosis requires *lifelong annual* PAH screening (Class I), never cessation of surveillance.',
     ],
     correctAnswerExplanation:
-      'Systemic sclerosis carries one of the highest risks of developing pulmonary arterial hypertension (PAH) and primary myocardial fibrosis. Conventional basal-only indices like TAPSE often remain preserved early on due to translational motion or preserved basal compensation, whereas 2D RV free-wall longitudinal strain detects early regional and global subclinical RV impairment. Under the 2022 ESC/ERS PH Guidelines, asymptomatic systemic sclerosis patients require annual structured screening (TTE, DLCO/FVC ratio, NT-proBNP, DETECT score) to catch PAH early when survival outcomes are vastly superior.',
+      'The published study found reduced RV systolic deformation in systemic sclerosis. The recordings illustrate the technique and a relative difference. Strain alone does not establish pulmonary hypertension or its cause. ESC/ERS recommends annual PAH risk assessment in systemic sclerosis, with DETECT for eligible adults.',
     pathophysiology:
       'Microvascular obliterative vasculopathy and interstitial collagen deposition in systemic sclerosis stiffen both the pulmonary arteriolar bed and RV free-wall myocardium simultaneously.',
     diagnosticReasoningPathway:

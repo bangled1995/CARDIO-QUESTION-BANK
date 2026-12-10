@@ -733,36 +733,30 @@ export const ECG_PILOT_DRAFTS_PART1B: CardiologyEcgQuestionRecord[] = [
     id: 'cardio_ecg_q_010_b',
     link: LINK_010,
     ecgDomain: 'measurement',
-    title: 'First-Degree AV Block — Caliper PR Interval Measurement (Template)',
+    title: 'First-Degree AV Block — Caliper PR Interval Measurement',
     scenarioBody:
-      'Use the digital calipers in lead II to measure the PR interval from earliest P-wave onset to earliest QRS deflection on this authentic recording. Which time threshold defines first-degree AV block and which threshold flags symptomatic "pseudo-pacemaker syndrome" risk?',
+      'This lead II strip spans 10 seconds. Estimate the PR interval from P-wave onset to the first QRS deflection across several clearly visible beats.',
     patientDemographics: '64-year-old male outpatient (simulated vignette)',
     medicalHistory: 'Hypertension on non-DHP calcium channel blocker.',
     clinicalExamination: 'Asymptomatic, normotensive.',
     investigations: [],
-    options: [
-      'PR >200 ms (>5 small squares at 25 mm/s) defines first-degree AV block; marked PR ≥300 ms may cause symptomatic AV dyssynchrony ("pseudo-pacemaker syndrome")',
-      'PR >120 ms defines first-degree AV block and requires urgent pacing',
-      'PR interval is measured from the END of the P wave to the peak of the R wave',
-      'At 25 mm/s paper speed, 200 ms equals 2 small squares',
-      'PR interval shortens physiologically when verapamil is added',
-    ],
+    options: ['About 240 ms', 'About 120 ms', 'About 160 ms', 'About 320 ms', 'About 480 ms'],
     correctIndex: 0,
     correctAnswerExplanation:
-      'Normal adult PR interval is 120–200 ms (3–5 small squares at 25 mm/s). PR >200 ms defines first-degree AV block, and marked prolongation (≥300 ms) can cause atrial systole against closed AV valves, producing fatigue, dyspnoea, and cannon A waves.',
+      'The clearly visible early beats have a PR interval of approximately 240 to 250 ms in the original 500 Hz lead II recording. The measurement is from P-wave onset to QRS onset. With 1:1 conduction, a PR greater than 200 ms meets the definition of first-degree AV delay. Source: PTB-XL v1.0.3 record 00102, Wagner et al., CC BY 4.0.',
     incorrectOptionExplanations: {
-      '0': 'Correct: >200 ms is diagnostic of first-degree AV block, and ≥300 ms is the threshold for potential AV-dyssynchrony symptoms.',
-      '1': '120 ms is the LOWER limit of normal PR.',
-      '2': 'PR interval spans from P-wave ONSET to QRS ONSET.',
-      '3': 'At 25 mm/s, 200 ms = 5 small squares (1 large square).',
-      '4': 'Verapamil slows AV nodal conduction and prolongs the PR interval.',
+      '0': 'Correct: the interval is approximately 0.24 seconds.',
+      '1': '120 ms is roughly half the measured interval.',
+      '2': '160 ms underestimates the visible P-onset to QRS-onset interval.',
+      '3': '320 ms overestimates the interval in the supplied strip.',
+      '4': '480 ms is approximately twice the measured interval.',
     },
     pathophysiology:
       'Excessive PR delay shifts atrial systole prematurely into late ventricular systole, impairing ventricular preload.',
     clinicalManagementImplications:
       'Measure exact PR interval with calipers and review reversible AV nodal blockers before considering pacing.',
     examinationPearl:
-      'Specialist caliper validation of exact PR interval on this authentic recording is required before automated numerical grading.',
+      'Repeat measurements across clearly defined beats because onset estimates vary slightly with the baseline.',
     commonExaminationTrap:
       'Measuring the PR segment (end of P to QRS) instead of the PR interval (onset of P to QRS).',
     difficulty: 'Foundation',
@@ -774,20 +768,8 @@ export const ECG_PILOT_DRAFTS_PART1B: CardiologyEcgQuestionRecord[] = [
       { id: 'acc-aha-hrs-2018-bradycardia', section: 'First-degree AV block thresholds' },
     ],
     structuredInterpretationOverrides: {
-      prInterval: 'Requires specialist caliper measurement (ms) on calibrated trace.',
-      finalInterpretation: 'First-degree AV block — awaiting specialist reference PR interval validation.',
-    },
-    measurementChallenge: {
-      parameter: 'pr_interval',
-      unit: 'ms',
-      targetLead: 'II',
-      referenceValue: null,
-      toleranceAbs: 15,
-      specialistReferenceValidated: false,
-      instruction:
-        'Measure the PR interval in lead II from P-wave onset to QRS onset using the digital calipers (ms).',
-      clinicalInterpretationGuidance:
-        'Normal PR is 120–200 ms; >200 ms confirms first-degree AV block, and ≥300 ms with exertional fatigue/dyspnoea merits evaluation for AV dyssynchrony.',
+      prInterval: 'Approximately 240 to 250 ms in lead II.',
+      finalInterpretation: 'First-degree AV delay with 1:1 conduction.',
     },
   }),
   buildPilotEcgQuestion({
