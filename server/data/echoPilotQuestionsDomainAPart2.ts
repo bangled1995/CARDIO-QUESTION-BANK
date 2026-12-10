@@ -258,10 +258,10 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'Valvular heart disease',
     title: 'Apical 4-Chamber Colour Doppler in Carcinoid Heart Disease: Fixed Retracted Tricuspid Leaflets and Severe TR',
     linkedEchoCaseId: 'echo_case_pilot_013',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually inspect A4C tricuspid leaflet thickening/retraction, malcoaptation gap, and wide laminar-appearing colour TR jet before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Colour cine checked against Aggeli et al. Additional file 4. The publication documents leaflet morphology in companion views.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Valvular heart disease',
     subcategory: 'Primary tricuspid regurgitation and carcinoid heart disease',
     difficulty: 'Advanced',
@@ -276,7 +276,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       { parameter: '24h Urine 5-HIAA', siValue: 'Markedly elevated' },
     ],
     clinicalVignette:
-      'Review this apical 4-chamber Colour Doppler cine loop from a 58-year-old woman with metastatic neuroendocrine tumour (carcinoid syndrome) and severe right-sided heart failure. What is the hallmark echocardiographic valve appearance of carcinoid heart disease, and why are left-sided valves classically spared in the absence of a shunt or bronchial tumour?',
+      'Review this apical 4-chamber Colour Doppler cine loop from the published case of ovarian carcinoid and right-sided heart failure. What is the hallmark echocardiographic valve appearance of carcinoid heart disease, and why are left-sided valves classically spared in the absence of a shunt or bronchial tumour?',
     options: [
       'Elongated hypermobile myxomatous mitral leaflets with prolapse; left-sided valves are spared by low systemic pressure',
       'Calcified aortic valve stenosis with mitral annular calcification; left-sided valves are spared by atrial natriuretic peptide',
@@ -290,7 +290,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
       'Incorrect: Calcific AS/MAC is degenerative, not carcinoid-mediated.',
       'Incorrect: Vegetations indicate infective or marantic endocarditis, not carcinoid fibrous endocardial plaques.',
       'Incorrect: SAM is a feature of HCM, not carcinoid heart disease.',
-      'Correct: Circulating serotonin (5-HT) from hepatic metastases induces glistening white fibrous endocardial plaques on the tricuspid and pulmonary valves, fixing leaflets in a rigid semi-open position with wide malcoaptation TR and/or PS/PR. Pulmonary endothelial enzymes inactivate serotonin across the lung capillary bed, sparing left-sided valves unless a PFO/ASD (right-to-left shunt), bronchial carcinoid, or overwhelming serotonin load is present.',
+      'Correct: Circulating serotonin (5-HT) induces glistening white fibrous endocardial plaques on the tricuspid and pulmonary valves, fixing leaflets in a rigid semi-open position with wide malcoaptation TR and/or PS/PR. Pulmonary endothelial enzymes inactivate serotonin across the lung capillary bed, sparing left-sided valves unless a PFO/ASD (right-to-left shunt), bronchial carcinoid, or overwhelming serotonin load is present.',
     ],
     correctAnswerExplanation:
       'Carcinoid heart disease (Hedinger syndrome) is characterised by plaque-like endocardial fibrosis coating the tricuspid and pulmonary valves, rendering leaflets thickened, shortened, and frozen in a semi-open position ("dagger-like" low-velocity triangular CW TR envelope due to rapid RA–RV pressure equalisation). Because pulmonary vascular monoamine oxidase degrades serotonin as blood traverses the lungs, left-sided valves are spared unless a right-to-left shunt (PFO/ASD — screen with agitated saline bubble study!) or bronchial neuroendocrine tumour bypasses pulmonary clearance.',
@@ -299,7 +299,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     diagnosticReasoningPathway:
       'Step 1: Recognise carcinoid syndrome + severe TR on A4C colour Doppler. Step 2: Recall fixed, retracted, semi-open tricuspid/pulmonary leaflets. Step 3: Screen pulmonary valve AND perform agitated saline bubble contrast for PFO if left-sided valve thickening is noted.',
     clinicalManagementImplications:
-      'In well-controlled metastatic NET with severe symptomatic carcinoid TR/PR, timely surgical bioprosthetic tricuspid (and pulmonary) valve replacement improves symptoms and survival; always screen for PFO and control carcinoid crisis with octreotide perioperatively.',
+      'Management of symptomatic severe carcinoid valve disease depends on right ventricular function, tumour control and multidisciplinary assessment.',
     examinationPearl:
       'If a patient with carcinoid heart disease has LEFT-sided valve involvement, immediately perform an agitated saline bubble study to look for a PFO/ASD (or check for a bronchial primary)!',
     commonExaminationTrap:

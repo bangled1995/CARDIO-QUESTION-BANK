@@ -426,36 +426,36 @@ export const ECG_PILOT_DRAFTS_PART1A: CardiologyEcgQuestionRecord[] = [
     id: 'cardio_ecg_q_003_b',
     link: LINK_003,
     ecgDomain: 'measurement',
-    title: 'Atrial Fibrillation — Average Ventricular Rate Measurement Across 10-Second Strip (Template)',
+    title: 'Atrial Fibrillation — Average Ventricular Rate Measurement Across 10-Second Strip',
     scenarioBody:
-      'A 68-year-old man with newly diagnosed atrial fibrillation is being evaluated for rate-control therapy. Use the continuous 10-second rhythm strip to determine his average ventricular rate. Which method is clinically most accurate for quantifying ventricular rate in atrial fibrillation?',
+      'The lead II strip spans exactly 10 seconds. Count the QRS complexes to estimate the average ventricular rate.',
     patientDemographics: '68-year-old male with newly diagnosed AF (simulated vignette)',
     medicalHistory: 'Hypertension; starting rate control evaluation.',
     clinicalExamination: 'Irregularly irregular pulse, BP 136/82 mmHg, no heart failure signs.',
     investigations: [],
     options: [
-      'Count all QRS complexes across the full 10-second rhythm strip and multiply by 6 (at standard 25 mm/s paper speed)',
-      'Measure only the single shortest RR interval and report 60,000 / RR as the mean ventricular rate',
-      'Measure only the single longest RR interval because it predicts symptomatic bradycardia',
-      'Divide 300 by the number of large squares between the first two QRS complexes',
-      'Count the fibrillatory wave frequency in lead V1 and divide by 2',
+      '126 beats/min',
+      '156 beats/min',
+      '90 beats/min',
+      '108 beats/min',
+      '63 beats/min',
     ],
     correctIndex: 0,
     correctAnswerExplanation:
-      'Because RR intervals vary continuously in atrial fibrillation, single-beat RR calculations either drastically overestimate or underestimate mean rate. Counting all QRS complexes over the standard 10-second strip (50 large squares at 25 mm/s) and multiplying by 6 yields the reliable mean ventricular rate in bpm.',
+      'There are 21 QRS complexes in the 10-second lead II strip. Multiplying by 6 gives an estimated ventricular rate of 126 beats/min. The irregular RR intervals make a single-interval estimate unrepresentative. Source: Wagner et al., PTB-XL v1.0.3, record 04117, plotted from the original samples under CC BY 4.0.',
     incorrectOptionExplanations: {
-      '0': 'Correct: 10-second beat count × 6 averages beat-to-beat irregularity accurately.',
-      '1': 'Using only the shortest RR interval reports instantaneous peak rate, not average rate.',
-      '2': 'Using only the longest RR interval underestimates true average ventricular rate.',
-      '3': 'The "300 divided by large squares" shortcut is valid only for regular rhythms.',
-      '4': 'Atrial fibrillatory frequency (350–600/min) does not determine ventricular rate due to variable AV nodal filtering.',
+      '0': 'Correct: 21 beats in 10 seconds × 6 = 126 beats/min.',
+      '1': '156 beats/min would require 26 QRS complexes in 10 seconds.',
+      '2': '90 beats/min would require 15 QRS complexes in 10 seconds.',
+      '3': '108 beats/min would require 18 QRS complexes in 10 seconds.',
+      '4': '63 beats/min halves the rate measured over the full strip.',
     },
     pathophysiology:
       'AV nodal decremental conduction and concealed conduction produce wide beat-to-beat RR dispersion in AF.',
     clinicalManagementImplications:
       'Accurate mean resting heart rate guides lenient (<110 bpm) versus strict (<80 bpm) rate-control targets based on symptoms and LV systolic function.',
     examinationPearl:
-      'Verify paper speed is 25 mm/s before multiplying a 10-second rhythm strip count by 6.',
+      'Confirm the strip duration before converting its beat count to beats per minute.',
     commonExaminationTrap:
       'Applying the 300/large-squares rule to two closely spaced beats in AF and falsely diagnosing uncontrolled rapid ventricular response.',
     difficulty: 'Advanced',
@@ -464,21 +464,9 @@ export const ECG_PILOT_DRAFTS_PART1A: CardiologyEcgQuestionRecord[] = [
     estimatedTimeSec: 120,
     guidelineIds: [{ id: 'esc-2024-af', section: 'Rate control targets in AF' }],
     structuredInterpretationOverrides: {
-      heartRate: 'Requires specialist 10-second QRS count × 6 on calibrated trace.',
+      heartRate: '126 beats/min by 10-second QRS count.',
       rhythm: 'Atrial fibrillation (irregularly irregular RR intervals).',
-      finalInterpretation: 'Atrial fibrillation — awaiting specialist ventricular rate confirmation.',
-    },
-    measurementChallenge: {
-      parameter: 'heart_rate',
-      unit: 'bpm',
-      targetLead: 'II',
-      referenceValue: null,
-      toleranceAbs: 3,
-      specialistReferenceValidated: false,
-      instruction:
-        'Count QRS complexes across the continuous 10-second rhythm strip (at 25 mm/s) × 6 to report mean ventricular heart rate (bpm).',
-      clinicalInterpretationGuidance:
-        'Lenient resting rate control (<110 bpm) is acceptable initially in asymptomatic AF with preserved LVEF; tighter control (<80 bpm) is warranted if symptomatic or if tachycardia-induced cardiomyopathy is suspected.',
+      finalInterpretation: 'Atrial fibrillation with an estimated ventricular rate of 126 beats/min.',
     },
   }),
   buildPilotEcgQuestion({

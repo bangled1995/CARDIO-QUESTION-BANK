@@ -2,7 +2,7 @@
  * Cardiology Masterclass — Public Guest Access Verification Suite
  *
  * Verifies unauthenticated guest learning mode, 9-bank eligibility counts
- * (3,050 authored / 3,010 eligible / 40 incomplete excluded / 0 published),
+ * (3,050 authored / 3,012 eligible / 38 incomplete excluded / 0 published),
  * cryptographic in-memory guest tokens, answer-free pre-submission payloads,
  * post-submission explanation delivery, cross-guest session isolation,
  * bulk extraction rate protection, Primary Admin guest pause/resume controls,
@@ -102,8 +102,8 @@ try {
       status.betaNotice === expectedDisclaimer &&
       EDUCATIONAL_BETA_NOTICE === expectedDisclaimer &&
       status.catalogOverview.totalAuthoredQuestions === 3050 &&
-      status.catalogOverview.totalBetaEligibleDrafts === 3010 &&
-      status.catalogOverview.totalIncompleteExcluded === 40 &&
+      status.catalogOverview.totalBetaEligibleDrafts === 3012 &&
+      status.catalogOverview.totalIncompleteExcluded === 38 &&
       status.catalogOverview.totalHeldForSpecialistReview === 0 &&
       status.catalogOverview.totalPublished === 0 &&
       allBanksMatch &&
@@ -154,7 +154,7 @@ try {
     'Bounded Pagination & Answer-Free Browse Payload',
     browsePage.limit === 20 &&
       browsePage.items.length === 20 &&
-      browsePage.total === 3010 &&
+      browsePage.total === 3012 &&
       !hasAnswerLeak &&
       !hasIncompleteTemplate,
     `cappedLimit=${browsePage.limit}, returned=${browsePage.items.length}, total=${browsePage.total}, answerLeak=${hasAnswerLeak}`
@@ -398,10 +398,10 @@ try {
     auditExport.readOnly === true &&
       auditExport.manifest.totalBanks === 9 &&
       auditExport.manifest.totalAuthored === 3050 &&
-      auditExport.manifest.totalCompleteDrafts === 3010 &&
-      auditExport.manifest.totalIncompleteTemplates === 40 &&
+      auditExport.manifest.totalCompleteDrafts === 3012 &&
+      auditExport.manifest.totalIncompleteTemplates === 38 &&
       auditExport.manifest.totalHeldForSpecialistReview === 0 &&
-      auditExport.manifest.totalGuestEligible === 3010 &&
+      auditExport.manifest.totalGuestEligible === 3012 &&
       auditExport.manifest.totalPublished === 0 &&
       auditExport.questions.length === 3050 &&
       auditExport.questionsSha256 === recomputedQuestionsSha &&
@@ -554,7 +554,7 @@ try {
   const visualTestIp = '192.0.2.41';
   const { guestToken: visualTestToken } = issuePublicGuestToken(visualTestIp);
   const matchedMediaIds = [
-    'cardio_echo_q_021', 'cardio_echo_q_031', 'cardio_echo_q_009', 'cardio_echo_q_033', 'cardio_echo_q_001', 'cardio_angio_q_009', 'cardio_angio_q_010',
+    'cardio_ecg_q_003_b', 'cardio_echo_q_025', 'cardio_echo_q_021', 'cardio_echo_q_031', 'cardio_echo_q_009', 'cardio_echo_q_033', 'cardio_echo_q_001', 'cardio_angio_q_009', 'cardio_angio_q_010',
     'cardio_echo_q_002', 'cardio_echo_exp_002', 'cardio_echo_exp_003', 'cardio_echo_exp_020',
     'cardio_angio_q_006', 'cardio_angio_q_007', 'cardio_echo_q_010', 'cardio_echo_q_032',
     'cardio_echo_q_034', 'ECG-EXP-048', 'ECG-EXP-049',
@@ -573,7 +573,7 @@ try {
     visualQuestions.length === matchedMediaIds.length &&
       visualQuestions.every((question) =>
         matchedMediaIds.includes(question.id) &&
-        question.clinicalMedia?.every(({ kind, src }) => kind === 'video'
+        question.clinicalMedia?.every(({ src }) => src.startsWith('/clinical-examples/')
           ? fs.existsSync(path.join('public', src))
           : src.startsWith('https://litfl.com/wp-content/uploads/')) &&
         question.clinicalMedia.length > 0 &&
