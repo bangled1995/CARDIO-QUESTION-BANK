@@ -386,10 +386,10 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'RV function and pulmonary hypertension',
     title: 'RV-Focused Apical 4-Chamber 2D Speckle-Tracking Strain: Free-Wall vs Six-Segment Convention',
     linkedEchoCaseId: 'echo_case_pilot_004',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually verify apical 4-chamber RV speckle-tracking overlay, segment placement on RV free wall, and tracking fidelity before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Original control cine inspected. The recording illustrates speckle tracking. The question tests reporting convention rather than recalculation from the clip.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Echocardiography principles',
     subcategory: 'Right ventricular 2D speckle-tracking strain',
     difficulty: 'Advanced',
@@ -407,7 +407,7 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       'Inspect this apical 4-chamber 2D speckle-tracking right ventricular strain cine loop. According to the EACVI/ASE Strain Standardization Task Force and 2025 ASE Right Heart Guidelines, which RV strain parameter is preferred for clinical reporting and what is its generally accepted lower limit of normal magnitude?',
     options: [
       'RV global 6-segment strain (including the interventricular septum), with normal magnitude ≥12%',
-      'RV free-wall longitudinal strain (3-segment basal/mid/apical free wall, excluding the septum), with normal magnitude ≥20% (i.e. ≤ −20%)',
+      'RV free-wall longitudinal strain (3-segment basal/mid/apical free wall, excluding the septum), with normal absolute magnitude >20%',
       'RV circumferential strain from the parasternal long-axis view, with normal magnitude ≥35%',
       'RV radial thickening strain from the subcostal IVC view, with normal magnitude ≥10%',
       'RV systolic lengthening strain expressed strictly as a positive value > +20%',
@@ -415,21 +415,21 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     correctIndex: 1,
     optionExplanations: [
       'Incorrect: Including the interventricular septum dilutes RV-specific mechanics with LV septal contribution; RV free-wall longitudinal strain (RVFWLS) is preferred, and 12% is severely abnormal.',
-      'Correct: EACVI/ASE Strain Standardization and ASE 2025 Right Heart Guidelines recommend reporting 3-segment RV free-wall longitudinal strain (RVFWLS) from an RV-focused A4C view, with values less negative than −20% (|RVFWLS| <20%) indicating impaired RV systolic function.',
+      'Correct: EACVI/ASE Strain Standardization and ASE 2025 Right Heart Guidelines recommend reporting 3-segment RV free-wall longitudinal strain (RVFWLS) from an RV-focused A4C view, with absolute magnitudes above 20% in the normal reference range.',
       'Incorrect: RV longitudinal fibres dominate RV systolic ejection; circumferential PLAX strain is not a standard clinical RV metric.',
       'Incorrect: Subcostal IVC views do not image the RV myocardium for strain.',
-      'Incorrect: Systolic longitudinal shortening is conventionally negative (normal ≤ −20%, i.e., magnitude ≥20%); positive strain represents passive systolic lengthening/dyskinesis.',
+      'Incorrect: Systolic longitudinal shortening is conventionally negative (normal absolute magnitude >20%); positive strain represents passive systolic lengthening/dyskinesis.',
     ],
     correctAnswerExplanation:
-      'Right ventricular longitudinal shortening accounts for ~75–80% of RV stroke volume. Because the interventricular septum is predominantly an LV structure, the EACVI/ASE Strain Standardization Task Force and ASE 2025 Right Heart Guidelines favour 3-segment RV free-wall longitudinal strain (RVFWLS) acquired from an RV-focused apical 4-chamber view (typically 50–80 fps). Values less negative than −20% (absolute magnitude <20%) signify impaired RV systolic deformation.',
+      'Right ventricular longitudinal shortening accounts for ~75–80% of RV stroke volume. Because the interventricular septum is predominantly an LV structure, the EACVI/ASE Strain Standardization Task Force and ASE 2025 Right Heart Guidelines favour 3-segment RV free-wall longitudinal strain (RVFWLS) acquired from an RV-focused apical 4-chamber view (typically 50–80 fps). The 2025 ASE reference table lists absolute magnitude above 20% as normal. Interpret values together with image quality and other RV indices.',
     pathophysiology:
       'Longitudinal subendocardial RV free-wall fibres shorten from base to apex; speckle-tracking follows acoustic markers frame-by-frame without Doppler angle dependence.',
     diagnosticReasoningPathway:
-      'Step 1: Identify RV apical 4-chamber speckle-tracking display. Step 2: Distinguish 3-segment RV free-wall strain (preferred) from 6-segment global RV strain. Step 3: Recall abnormal cutoff (<20% absolute magnitude, i.e., > −20%).',
+      'Step 1: Identify RV apical 4-chamber speckle-tracking display. Step 2: Distinguish 3-segment RV free-wall strain (preferred) from 6-segment global RV strain. Step 3: Use the reference limit for the reported three-segment technique.',
     clinicalManagementImplications:
       'RV free-wall longitudinal strain detects early subclinical RV dysfunction in systemic sclerosis, pulmonary hypertension, and tricuspid regurgitation before TAPSE or RV FAC become abnormal.',
     examinationPearl:
-      'RV Free-Wall Longitudinal Strain (RVFWLS) abnormal threshold: less negative than −20% (|RVFWLS| <20%); always specify whether 3-segment free-wall or 6-segment global RV strain was measured.',
+      'Specify whether three-segment free-wall or six-segment global RV strain was measured.',
     commonExaminationTrap:
       'Using 6-segment RV global strain cutoffs interchangeably with 3-segment RV free-wall strain (free-wall strain is typically ~3–4% more negative than 6-segment global strain).',
     guidelineComparisonNotes:

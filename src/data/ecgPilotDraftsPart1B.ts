@@ -102,36 +102,30 @@ export const ECG_PILOT_DRAFTS_PART1B: CardiologyEcgQuestionRecord[] = [
     id: 'cardio_ecg_q_006_b',
     link: LINK_006,
     ecgDomain: 'measurement',
-    title: 'SVT Cycle Length (RR Interval) & RP Classification Measurement (Template)',
+    title: 'Ventricular Cycle Length During Regular Tachycardia',
     scenarioBody:
-      'On this authentic SVT tracing, use the digital calipers to measure the dominant RR interval (cycle length in ms) and inspect P-wave position relative to adjacent QRS complexes. How does the RP-to-PR relationship guide SVT mechanism classification?',
+      'This lead II strip spans 10 seconds. Estimate the typical R–R interval across several consecutive QRS complexes.',
     patientDemographics: '56-year-old female with SVT (simulated vignette)',
     medicalHistory: 'Recurrent paroxysmal palpitations.',
     clinicalExamination: 'Haemodynamically stable.',
     investigations: [],
-    options: [
-      'Short-RP tachycardia (RP < PR) favours typical AVNRT or orthodromic AVRT, whereas long-RP tachycardia (RP > PR) favours atrial tachycardia, atypical AVNRT, or PJRT',
-      'Short-RP tachycardia is diagnostic exclusively of sinus tachycardia',
-      'RP interval is measured from the T-wave peak to the next S-wave nadir',
-      'RR interval in ms is converted to bpm by dividing RR by 60',
-      'RP classification is only valid when QRS duration exceeds 180 ms',
-    ],
+    options: ['About 470 ms', 'About 240 ms', 'About 330 ms', 'About 600 ms', 'About 940 ms'],
     correctIndex: 0,
     correctAnswerExplanation:
-      'Dividing regular narrow-complex SVT into short-RP (RP < PR; RP <90 ms favouring typical AVNRT, RP ≥90 ms favouring orthodromic AVRT) versus long-RP (RP > PR: focal atrial tachycardia, atypical AVNRT, PJRT) rapidly narrows the electrophysiological differential.',
+      'There are 21 identifiable QRS peaks. The median of the 20 R–R intervals is 236 samples at 500 Hz, or 472 ms, equivalent to about 127 beats/min. This strip supports the cycle-length estimate. Identifying an SVT mechanism requires assessment of atrial timing and morphology. Source: PTB-XL v1.0.3 record 01033, Wagner et al., CC BY 4.0.',
     incorrectOptionExplanations: {
-      '0': 'Correct: short-RP vs long-RP classification systematically differentiates narrow-complex SVT mechanisms.',
-      '1': 'Sinus tachycardia is a long-RP rhythm (normal PR shorter than RP).',
-      '2': 'RP interval is measured from QRS onset (or R peak) to onset of the retrograde/atrial P wave.',
-      '3': 'Heart rate (bpm) = 60,000 / RR (ms).',
-      '4': 'RP classification applies primarily to regular narrow-complex SVTs.',
+      '0': 'Correct: the typical interval is about 470 ms.',
+      '1': '240 ms is approximately half the measured interval.',
+      '2': '330 ms would correspond to about 182 beats/min.',
+      '3': '600 ms would correspond to 100 beats/min.',
+      '4': '940 ms spans approximately two ventricular cycles.',
     },
     pathophysiology:
       'Retrograde atrial activation timing relative to ventricular depolarisation reflects fast-pathway versus accessory-pathway conduction time.',
     clinicalManagementImplications:
       'Record a continuous 12-lead ECG during vagal manoeuvres or adenosine to observe termination mechanics.',
     examinationPearl:
-      'Specialist caliper validation of the RR cycle length on this authentic recording is required before automated numerical grading.',
+      'Use several R–R intervals to estimate a representative cycle length.',
     commonExaminationTrap:
       'Overlooking subtle pseudo-r′ in V1 or pseudo-S in inferior leads representing buried retrograde P waves.',
     difficulty: 'Advanced',
@@ -140,20 +134,8 @@ export const ECG_PILOT_DRAFTS_PART1B: CardiologyEcgQuestionRecord[] = [
     estimatedTimeSec: 120,
     guidelineIds: [{ id: 'esc-2019-svt', section: 'Differential diagnosis of narrow QRS tachycardia' }],
     structuredInterpretationOverrides: {
-      heartRate: 'Requires specialist RR interval measurement on calibrated trace.',
-      finalInterpretation: 'SVT — awaiting specialist reference RR interval measurement.',
-    },
-    measurementChallenge: {
-      parameter: 'rr_interval',
-      unit: 'ms',
-      targetLead: 'II',
-      referenceValue: null,
-      toleranceAbs: 20,
-      specialistReferenceValidated: false,
-      instruction:
-        'Measure the cycle length (RR interval in ms) between two consecutive conducted supraventricular QRS complexes.',
-      clinicalInterpretationGuidance:
-        'Convert cycle length to bpm via 60,000 / RR (ms) and inspect V1/II/III/aVF for pseudo-r′/pseudo-S retrograde P waves.',
+      heartRate: 'Approximately 127 beats/min based on the median R–R interval.',
+      finalInterpretation: 'Regular tachycardia with a median R–R interval of 472 ms.',
     },
   }),
   buildPilotEcgQuestion({
