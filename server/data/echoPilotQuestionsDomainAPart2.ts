@@ -741,10 +741,10 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'RV function and pulmonary hypertension',
     title: 'Peak-Exercise PSAX Septal D-Shaping and RV Dilatation in Exercise-Induced CTEPH',
     linkedEchoCaseId: 'echo_case_pilot_017',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually verify peak-exercise PSAX RV dilatation and systolic interventricular septal flattening (D-shaped LV) compared against resting Case 001 before promoting from incomplete_template.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Cotrim et al., Additional files 1 and 2. Interpret the resting and peak-exercise clips qualitatively.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Pulmonary hypertension',
     subcategory: 'Exercise RV pressure overload and septal D-shaping',
     difficulty: 'Advanced',
@@ -782,7 +782,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     diagnosticReasoningPathway:
       'Step 1: Compare peak-exercise PSAX (RV enlarged + systolic D-shaped septum) against resting circular LV (Case 001). Step 2: Identify acute RV systolic pressure overload + ventricular interdependence. Step 3: Correlate with exercise TRV and refer for V/Q + invasive exercise RHC.',
     clinicalManagementImplications:
-      'Confirms haemodynamically significant pulmonary vascular limitation explaining exertional dyspnoea and supports referral to an expert PH/CTEPH centre for RHC and PEA/BPA evaluation.',
+      'The comparison supports increased RV loading with exercise. The cine alone cannot diagnose exercise pulmonary hypertension or establish its cause.',
     examinationPearl:
       '2022 ESC/ERS PH Guidelines formally reintroduced Exercise Pulmonary Hypertension, defined invasively as an mPAP/CO slope >3 mmHg/L/min between rest and exercise!',
     commonExaminationTrap:
@@ -790,7 +790,7 @@ export const ECHO_PILOT_DOMAIN_A_PART2_QUESTIONS: CardiologyEchoQuestionRecord[]
     guidelineComparisonNotes:
       '2022 ESC/ERS PH Guidelines and ASE 2025 Right Heart Guidelines recognise exercise stress echocardiography as a valuable non-invasive tool to unmask RV reserve impairment and exercise PH.',
     limitationsOfSingleViewOrData:
-      'Qualitative PSAX D-shaping must be paired with exercise TR CW velocity, TAPSE/sPAP reserve, and confirmatory right heart catheterisation.',
+      'The cine shows septal geometry. Exercise right heart catheterisation is used when invasive confirmation is needed.',
     guidelineIds: ['esc-ers-2022-ph', 'ase-2025-right-heart-ph', 'ase-2020-stress-echo'],
   }),
 

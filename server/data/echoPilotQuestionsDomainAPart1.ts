@@ -507,10 +507,10 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
     echoCurriculumCategory: 'LV systolic function and wall motion',
     title: 'PLAX Qualitative LV Systolic Function Assessment and Reversible Cardiomyopathy Recognition',
     linkedEchoCaseId: 'echo_case_pilot_005',
-    requiresVisualFrameVerification: true,
+    requiresVisualFrameVerification: false,
     visualVerificationNotes:
-      'Specialist must visually inspect PLAX endocardial wall thickening, LV cavity size, and mitral E-point septal separation (EPSS) before moving from incomplete_template to complete_draft.',
-    draftCompletenessStatus: 'incomplete_template',
+      'Mine et al., Additional file 1. This item tests qualitative myocardial motion without calipers.',
+    draftCompletenessStatus: 'complete_draft',
     category: 'Cardiac emergencies and critical care',
     subcategory: 'Bedside PLAX qualitative LV systolic assessment',
     difficulty: 'Foundation',
@@ -530,7 +530,7 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       'Calculating an exact biplane Simpson LVEF to one decimal place from this single uncalibrated PLAX loop',
       'Measuring LVOT cross-sectional area in cm² using uncalibrated screen pixels',
       'Diagnosing severe aortic stenosis solely from subjective aortic leaflet brightness',
-      'Reduced radial systolic wall thickening of the septum and inferolateral wall, minimal endocardial inward excursion, and wide separation between the anterior mitral leaflet tip and the septum in early diastole (qualitative EPSS)',
+      'Reduced radial systolic wall thickening of the septum and inferolateral wall, minimal endocardial inward excursion',
       'Confirming normal diastolic filling pressures from visual left atrial motion alone',
     ],
     correctIndex: 3,
@@ -538,11 +538,11 @@ export const ECHO_PILOT_DOMAIN_A_PART1_QUESTIONS: CardiologyEchoQuestionRecord[]
       'Incorrect: Biplane Simpson LVEF requires calibrated orthogonal apical 4- and 2-chamber views—never a single uncalibrated PLAX view.',
       'Incorrect: Uncalibrated screen pixels cannot yield valid metric (mm/cm) measurements.',
       'Incorrect: Leaflet calcification brightness alone cannot grade AS severity without multi-window Doppler haemodynamics.',
-      'Correct: In an uncalibrated bedside PLAX loop, global systolic impairment is qualitatively recognised by poor systolic myocardial thickening, sluggish endocardial excursion, and wide early-diastolic separation between the anterior mitral leaflet tip and the interventricular septum (increased qualitative EPSS).',
+      'Correct: In an uncalibrated bedside PLAX loop, global systolic impairment is qualitatively recognised by poor systolic myocardial thickening, sluggish endocardial excursion.',
       'Incorrect: Diastolic filling pressure grading requires spectral mitral inflow, tissue Doppler e′, LAVI, and TR velocity.',
     ],
     correctAnswerExplanation:
-      'In acute critical care or uncalibrated PLAX imaging, valid qualitative assessment of LV systolic function integrates radial myocardial wall thickening (normally >30–40%), inward endocardial excursion, and visual E-point septal separation (EPSS — normally the anterior mitral leaflet closely approaches the septum in early diastole; wide separation indicates low forward stroke volume / reduced EF, provided mitral stenosis and severe AR are absent). Exact metric LVEF requires calibrated apical biplane views.',
+      'Reduced systolic wall thickening and inward endocardial motion suggest impaired LV contraction in this view. Quantify ejection fraction with suitable apical four- and two-chamber views using the biplane method of disks.',
     pathophysiology:
       'Severe accidental hypothermia depresses myocardial calcium handling and ATPase activity, inducing acute, frequently reversible global LV systolic dysfunction that recovers upon controlled rewarming.',
     diagnosticReasoningPathway:
